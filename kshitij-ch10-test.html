@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 10 – राम-लक्ष्मण-परशुराम संवाद - तुलसीदास| Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  10 – राम-लक्ष्मण-परशुराम संवाद - तुलसीदास(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘राम-लक्ष्मण-परशुराम संवाद’ किस ग्रंथ से लिया गया है?",opts:["रामचरितमानस","विनयपत्रिका","गीतावली","कवितावली"],ans:0},
+ {q:"इस रचना के कवि कौन हैं?",opts:["तुलसीदास","सूरदास","कबीरदास","मीराबाई"],ans:0},
+ {q:"यह रचना किस कांड से संबंधित है?",opts:["बालकांड","अयोध्याकांड","वनकांड","लंकाकांड"],ans:0},
+ {q:"परशुराम किस कारण क्रोधित होते हैं?",opts:["शिव धनुष टूटने पर","यज्ञ भंग होने पर","तपस्या भंग होने पर","अपमान होने पर"],ans:0},
+ {q:"राम ने शिव धनुष कहाँ तोड़ा?",opts:["जनकपुर में","अयोध्या में","मिथिला में","काशी में"],ans:0},
+ {q:"परशुराम किस देवता के अवतार माने जाते हैं?",opts:["विष्णु","शिव","ब्रह्मा","इंद्र"],ans:0},
+ {q:"लक्ष्मण का स्वभाव कैसा है?",opts:["वीर और व्यंग्यपूर्ण","शांत और विनम्र","डरपोक","उदास"],ans:0},
+ {q:"राम का स्वभाव किस रूप में चित्रित है?",opts:["मर्यादित और विनम्र","अहंकारी","क्रोधी","उग्र"],ans:0},
+ {q:"इस संवाद में मुख्य रस कौन-सा है?",opts:["वीर रस","शांत रस","करुण रस","श्रृंगार रस"],ans:0},
+ {q:"यह रचना किस भाषा में लिखी गई है?",opts:["अवधी","ब्रजभाषा","खड़ी बोली","संस्कृत"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"लक्ष्मण परशुराम से कैसे बोलते हैं?",opts:["व्यंग्य और तर्क के साथ","भय के साथ","मौन रहकर","आदरपूर्वक"],ans:0},
+ {q:"परशुराम स्वयं को किस कुल का मानते हैं?",opts:["भृगुकुल","इक्ष्वाकु","सूर्यवंश","चंद्रवंश"],ans:0},
+ {q:"परशुराम के हाथ में कौन-सा शस्त्र है?",opts:["परशु","धनुष","त्रिशूल","गदा"],ans:0},
+ {q:"राम लक्ष्मण को परशुराम के क्रोध से क्यों नहीं रोकते?",opts:["उन्हें धैर्य से समझाने के लिए","क्योंकि डरते हैं","क्योंकि क्रोधित हैं","क्योंकि मौन हैं"],ans:0},
+ {q:"लक्ष्मण का व्यंग्य किस उद्देश्य से है?",opts:["परशुराम के अहंकार को तोड़ने के लिए","अपमान करने के लिए","डराने के लिए","हँसी के लिए"],ans:0},
+ {q:"परशुराम के क्रोध का कारण क्या दर्शाता है?",opts:["उनका अहंकार","उनकी भक्ति","उनकी करुणा","उनकी शांति"],ans:0},
+ {q:"राम की विनम्रता का क्या प्रभाव पड़ता है?",opts:["परशुराम शांत हो जाते हैं","युद्ध हो जाता है","लक्ष्मण डर जाते हैं","सभा समाप्त हो जाती है"],ans:0},
+ {q:"इस संवाद में लक्ष्मण किस रस के वाहक हैं?",opts:["वीर और हास्य","करुण","श्रृंगार","शांत"],ans:0},
+ {q:"राम का व्यवहार किस आदर्श को प्रस्तुत करता है?",opts:["मर्यादा पुरुषोत्तम","वीर योद्धा","राजा","तपस्वी"],ans:0},
+ {q:"यह संवाद किस गुण को प्रमुख करता है?",opts:["धैर्य और मर्यादा","क्रोध","घमंड","भय"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"परशुराम को अंत में सत्य का बोध कैसे होता है?",opts:["राम की दिव्यता पहचानकर","युद्ध करके","लक्ष्मण से डरकर","सभा छोड़कर"],ans:0},
+ {q:"लक्ष्मण का व्यंग्य किसकी रक्षा करता है?",opts:["राम की मर्यादा की","अपनी प्रतिष्ठा की","सभा की","राजा की"],ans:0},
+ {q:"राम-लक्ष्मण-परशुराम संवाद से क्या शिक्षा मिलती है?",opts:["विनम्रता और संयम","क्रोध","घमंड","हिंसा"],ans:0},
+ {q:"इस संवाद में परशुराम किस रस का प्रतीक हैं?",opts:["रौद्र रस","शांत रस","श्रृंगार रस","करुण रस"],ans:0},
+ {q:"राम किस गुण के कारण महान माने जाते हैं?",opts:["विनम्रता और धैर्य","क्रोध","बल","चालाकी"],ans:0},
+ {q:"लक्ष्मण का चरित्र किस रूप में उभरता है?",opts:["वीर और स्पष्ट वक्ता","डरपोक","उदास","संकोची"],ans:0},
+ {q:"यह रचना तुलसीदास की किस विशेषता को दर्शाती है?",opts:["चरित्र चित्रण की कुशलता","कठिन भाषा","व्यंग्य","दार्शनिकता"],ans:0},
+ {q:"परशुराम का अहंकार किससे समाप्त होता है?",opts:["राम की मर्यादा से","युद्ध से","सभा से","राजा से"],ans:0},
+ {q:"इस संवाद में किसका आदर्श प्रस्तुत हुआ है?",opts:["मर्यादित व्यवहार","उग्रता","प्रतिशोध","अहंकार"],ans:0},
+ {q:"इस पाठ का केंद्रीय संदेश क्या है?",opts:["संयम और विनम्रता से ही विजय","बल से विजय","क्रोध से सम्मान","अहंकार से शक्ति"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

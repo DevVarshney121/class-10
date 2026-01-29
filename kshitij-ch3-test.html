@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 3 – लखनवी अंदाज़ - यशपाल | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  3 – लखनवी अंदाज़ - यशपाल(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘लखनवी अंदाज़’ पाठ के लेखक कौन हैं?",opts:["यशपाल","प्रेमचंद","फणीश्वरनाथ रेणु","शरद जोशी"],ans:0},
+ {q:"‘लखनवी अंदाज़’ किस विधा की रचना है?",opts:["कहानी","व्यंग्य","निबंध","रेखाचित्र"],ans:0},
+ {q:"कहानी का मुख्य परिवेश कहाँ का है?",opts:["लखनऊ","दिल्ली","कानपुर","इलाहाबाद"],ans:0},
+ {q:"कहानी में ‘लखनवी अंदाज़’ से क्या तात्पर्य है?",opts:["शिष्टाचार और नज़ाकत","धन","सत्ता","वीरता"],ans:0},
+ {q:"कहानी का मुख्य पात्र किस बात पर ज़ोर देता है?",opts:["तहज़ीब और अदब पर","धन पर","शक्ति पर","शिक्षा पर"],ans:0},
+ {q:"लखनवी लोगों की सबसे बड़ी विशेषता क्या दिखाई गई है?",opts:["नम्र व्यवहार","क्रूरता","स्वार्थ","आक्रामकता"],ans:0},
+ {q:"कहानी का स्वर कैसा है?",opts:["हास्य-व्यंग्यात्मक","दुखद","रोमांचक","आक्रामक"],ans:0},
+ {q:"लेखक किस प्रवृत्ति पर व्यंग्य करता है?",opts:["दिखावटी शिष्टाचार","गरीबी","अशिक्षा","देशभक्ति"],ans:0},
+ {q:"कहानी का मुख्य भाव क्या है?",opts:["बाहरी शिष्टता और आंतरिक सच्चाई","संघर्ष","प्रेम","बलिदान"],ans:0},
+ {q:"‘अंदाज़’ शब्द यहाँ किस अर्थ में प्रयुक्त है?",opts:["व्यवहार की शैली","कपड़ों की शैली","भाषा","भोजन"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"कहानी में लखनवी तहज़ीब किस रूप में सामने आती है?",opts:["अतिशय शिष्टाचार","सादगी","कठोरता","उदासीनता"],ans:0},
+ {q:"मुख्य पात्र की बातचीत कैसी होती है?",opts:["अत्यंत विनम्र","रूखी","आक्रामक","संक्षिप्त"],ans:0},
+ {q:"लेखक ने लखनवी अंदाज़ को किस दृष्टि से देखा है?",opts:["आलोचनात्मक और हास्यात्मक","प्रशंसात्मक","भावुक","तटस्थ"],ans:0},
+ {q:"कहानी में हास्य किस माध्यम से उत्पन्न होता है?",opts:["अति शिष्ट व्यवहार से","घटनाओं से","संघर्ष से","संवादहीनता से"],ans:0},
+ {q:"कहानी किस सामाजिक वर्ग को दर्शाती है?",opts:["मध्यवर्गीय समाज","ग्रामीण समाज","श्रमिक वर्ग","किसान वर्ग"],ans:0},
+ {q:"लखनवी अंदाज़ की एक सीमा क्या बताई गई है?",opts:["व्यवहारिकता की कमी","संवेदनशीलता","ईमानदारी","सादगी"],ans:0},
+ {q:"कहानी में लेखक क्या संकेत देता है?",opts:["दिखावे से बचना चाहिए","शिष्टाचार व्यर्थ है","संघर्ष ज़रूरी है","शक्ति आवश्यक है"],ans:0},
+ {q:"कहानी की भाषा शैली कैसी है?",opts:["सरल और व्यंग्यात्मक","कठिन","आडंबरपूर्ण","शुष्क"],ans:0},
+ {q:"कहानी का उद्देश्य क्या है?",opts:["सामाजिक ढोंग उजागर करना","मनोरंजन","इतिहास बताना","नैतिक उपदेश देना"],ans:0},
+ {q:"कहानी का प्रभाव पाठक पर कैसा पड़ता है?",opts:["हँसाते हुए सोचने पर मजबूर करता है","उदास करता है","क्रोधित करता है","भयभीत करता है"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"‘लखनवी अंदाज़’ का केंद्रीय विचार क्या है?",opts:["अतिशय शिष्टाचार की विडंबना","लखनऊ की महिमा","संस्कृति का गौरव","इतिहास वर्णन"],ans:0},
+ {q:"यशपाल किस प्रकार के लेखक माने जाते हैं?",opts:["यथार्थवादी","रोमांटिक","आध्यात्मिक","आदर्शवादी"],ans:0},
+ {q:"कहानी में शिष्टाचार का कौन-सा रूप उभरा है?",opts:["दिखावटी","स्वाभाविक","सरल","निष्कलंक"],ans:0},
+ {q:"लेखक किस मानसिकता पर चोट करता है?",opts:["बातों में उलझाने वाली तहज़ीब","संघर्षशील सोच","देशभक्ति","क्रांतिकारी सोच"],ans:0},
+ {q:"कहानी आज भी प्रासंगिक क्यों है?",opts:["दिखावे की प्रवृत्ति आज भी है","लखनऊ वही है","भाषा वही है","समाज नहीं बदला"],ans:0},
+ {q:"कहानी का हास्य किस प्रकार का है?",opts:["सूक्ष्म और व्यंग्यात्मक","फूहड़","बाल हास्य","रोमांटिक"],ans:0},
+ {q:"लेखक का दृष्टिकोण कैसा है?",opts:["तटस्थ लेकिन आलोचनात्मक","पूरी तरह प्रशंसात्मक","भावुक","उग्र"],ans:0},
+ {q:"कहानी हमें क्या सोचने पर मजबूर करती है?",opts:["व्यवहार में संतुलन ज़रूरी है","शिष्टाचार व्यर्थ है","संस्कृति छोड़ देनी चाहिए","आधुनिकता ही श्रेष्ठ है"],ans:0},
+ {q:"‘लखनवी अंदाज़’ किस बात का प्रतीक बन जाता है?",opts:["बाहरी शालीनता","आंतरिक सच्चाई","संघर्ष","ईमानदारी"],ans:0},
+ {q:"इस पाठ से हमें क्या सीख मिलती है?",opts:["दिखावे से अधिक सच्चाई महत्वपूर्ण है","शिष्टाचार ही सब कुछ है","संस्कृति बोझ है","व्यवहार महत्वहीन है"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

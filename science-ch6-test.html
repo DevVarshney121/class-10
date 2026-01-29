@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 6: Control & Coordination (Biology) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 6: Control & Coordination (Biology) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"Which part of brain controls voluntary actions?", opts:["Cerebrum","Medulla","Cerebellum","Hypothalamus"], ans:0},
+{q:"Which part of brain controls balance and coordination?", opts:["Cerebellum","Cerebrum","Medulla","Hypothalamus"], ans:0},
+{q:"Which part of brain controls involuntary actions?", opts:["Medulla","Cerebrum","Cerebellum","Hypothalamus"], ans:0},
+{q:"Which system carries messages in the body?", opts:["Nervous system","Circulatory system","Respiratory system","Digestive system"], ans:0},
+{q:"Neurons are also called?", opts:["Nerve cells","Brain cells","Muscle cells","Blood cells"], ans:0},
+{q:"Which part of neuron receives impulses?", opts:["Dendrites","Axon","Cell body","Synapse"], ans:0},
+{q:"Which part of neuron transmits impulses?", opts:["Axon","Dendrites","Cell body","Synapse"], ans:0},
+{q:"Synapse is the junction between?", opts:["Two neurons","Neuron and muscle","Two muscles","Two bones"], ans:0},
+{q:"Which is a chemical messenger?", opts:["Hormone","Neuron","Enzyme","Antibody"], ans:0},
+{q:"Which gland is called the master gland?", opts:["Pituitary","Thyroid","Adrenal","Pancreas"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Which hormone regulates blood sugar?", opts:["Insulin","Adrenaline","Thyroxine","Oxytocin"], ans:0},
+{q:"Which gland controls metabolism?", opts:["Thyroid","Pituitary","Adrenal","Pancreas"], ans:0},
+{q:"Which hormone prepares body for emergency?", opts:["Adrenaline","Insulin","Thyroxine","Growth hormone"], ans:0},
+{q:"Which gland regulates growth?", opts:["Pituitary","Thyroid","Adrenal","Pancreas"], ans:0},
+{q:"Which part of brain controls body temperature?", opts:["Hypothalamus","Cerebrum","Cerebellum","Medulla"], ans:0},
+{q:"Which part of brain is largest?", opts:["Cerebrum","Cerebellum","Medulla","Hypothalamus"], ans:0},
+{q:"Reflex action is controlled by?", opts:["Spinal cord","Brain","Heart","Liver"], ans:0},
+{q:"Which hormone is secreted during stress?", opts:["Adrenaline","Insulin","Thyroxine","Oxytocin"], ans:0},
+{q:"Which system controls both voluntary and involuntary actions?", opts:["Nervous system","Endocrine system","Circulatory system","Respiratory system"], ans:0},
+{q:"Which endocrine gland is present in neck?", opts:["Thyroid","Pituitary","Adrenal","Pancreas"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"Which hormone regulates calcium level in blood?", opts:["Parathyroid hormone","Insulin","Thyroxine","Adrenaline"], ans:0},
+{q:"Which gland secretes digestive enzymes and hormones?", opts:["Pancreas","Thyroid","Pituitary","Adrenal"], ans:0},
+{q:"Which hormone regulates metabolism in cells?", opts:["Thyroxine","Insulin","Adrenaline","Oxytocin"], ans:0},
+{q:"Which hormone is involved in fight or flight response?", opts:["Adrenaline","Insulin","Thyroxine","Growth hormone"], ans:0},
+{q:"Which part of brain controls sleep and wakefulness?", opts:["Hypothalamus","Cerebrum","Cerebellum","Medulla"], ans:0},
+{q:"Which gland is located above kidneys?", opts:["Adrenal","Pituitary","Thyroid","Pancreas"], ans:0},
+{q:"Which hormone regulates water balance in body?", opts:["ADH","Insulin","Thyroxine","Adrenaline"], ans:0},
+{q:"Which system controls body by hormones?", opts:["Endocrine system","Nervous system","Circulatory system","Respiratory system"], ans:0},
+{q:"Which is faster: hormonal control or nervous control?", opts:["Nervous control","Hormonal control","Both same","Depends"], ans:0},
+{q:"Which hormone stimulates milk production?", opts:["Prolactin","Adrenaline","Insulin","Thyroxine"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}" data-img="${item.img}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+    const imgUrl = q.dataset.img;
+
+    let isCorrect = false;
+    if(sel && sel.value===ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct<br><img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b><br>
+      <img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

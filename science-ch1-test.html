@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 10 - The Book That Saved the Earth | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 10 - The Book That Saved the Earth (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"Which type of reaction is 2H₂ + O₂ → 2H₂O?", opts:["Combination","Decomposition","Displacement","Redox"], ans:0},
+{q:"What is a decomposition reaction?", opts:["Single compound breaks into simpler substances","Two compounds combine","One element replaces another","Electron transfer occurs"], ans:0},
+{q:"Which is an example of a displacement reaction?", opts:["Zn + CuSO₄ → ZnSO₄ + Cu","2H₂ + O₂ → 2H₂O","CaCO₃ → CaO + CO₂","CH₄ + 2O₂ → CO₂ + 2H₂O"], ans:0},
+{q:"Rusting of iron is an example of?", opts:["Oxidation","Reduction","Neutralization","Precipitation"], ans:0},
+{q:"Which gas is evolved when an acid reacts with a metal?", opts:["Hydrogen","Oxygen","Carbon dioxide","Nitrogen"], ans:0},
+{q:"CH₄ + Cl₂ → CH₃Cl + HCl is an example of?", opts:["Substitution reaction","Combination","Decomposition","Displacement"], ans:0},
+{q:"Which type of reaction releases energy?", opts:["Exothermic","Endothermic","Neutralization","Precipitation"], ans:0},
+{q:"Which reaction absorbs energy?", opts:["Endothermic","Exothermic","Redox","Displacement"], ans:0},
+{q:"Combustion of methane produces?", opts:["CO₂ and H₂O","CO and H₂","O₂","CH₄"], ans:0},
+{q:"Which is a redox reaction?", opts:["Zn + CuSO₄ → ZnSO₄ + Cu","2H₂O → 2H₂ + O₂","CaCO₃ → CaO + CO₂","NaOH + HCl → NaCl + H₂O"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Which reaction is called neutralization?", opts:["Acid + Base → Salt + Water","Acid + Metal → Salt + Gas","Metal + Water → Base + Gas","Oxidation reaction"], ans:0},
+{q:"2KClO₃ → 2KCl + 3O₂ is an example of?", opts:["Decomposition","Combination","Displacement","Substitution"], ans:0},
+{q:"What type of reaction is photosynthesis?", opts:["Endothermic","Exothermic","Neutralization","Displacement"], ans:0},
+{q:"Which reaction is used to produce oxygen in the lab?", opts:["Decomposition of KClO₃","Combustion of methane","Zn + HCl","NaOH + HCl"], ans:0},
+{q:"When iron reacts with steam, which gas is formed?", opts:["Hydrogen","Oxygen","Nitrogen","Carbon dioxide"], ans:0},
+{q:"Reaction: Fe + CuSO₄ → FeSO₄ + Cu is a?", opts:["Displacement","Combination","Decomposition","Substitution"], ans:0},
+{q:"Which is an exothermic reaction?", opts:["Combustion of fuels","Photosynthesis","Dissolving salt in water","Electrolysis"], ans:0},
+{q:"Which is an endothermic reaction?", opts:["Photosynthesis","Combustion of fuels","Rusting","Neutralization"], ans:0},
+{q:"Double displacement reaction occurs between?", opts:["Two ionic compounds in solution","Two elements","Element and compound","Gas and solid"], ans:0},
+{q:"Which reaction forms a precipitate?", opts:["BaCl₂ + Na₂SO₄ → BaSO₄ + 2NaCl","Zn + HCl","H₂ + O₂","CaCO₃ → CaO + CO₂"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"What is the catalyst in the reaction 2H₂O₂ → 2H₂O + O₂?", opts:["MnO₂","H₂SO₄","NaOH","Fe"], ans:0},
+{q:"Which gas is evolved in reaction of NaHCO₃ with acid?", opts:["CO₂","H₂","O₂","N₂"], ans:0},
+{q:"Which reaction is called redox?", opts:["One substance is oxidized, another is reduced","Acid + Base","Decomposition","Combustion"], ans:0},
+{q:"CaO + H₂O → Ca(OH)₂ is an example of?", opts:["Combination","Decomposition","Displacement","Redox"], ans:0},
+{q:"Which is true about combustion reactions?", opts:["They are exothermic","They are endothermic","They absorb water","They form salts"], ans:0},
+{q:"Electrolysis of water produces?", opts:["H₂ and O₂","CO₂","HCl","NaCl"], ans:0},
+{q:"What is observed when AgNO₃ reacts with NaCl?", opts:["White precipitate","Gas evolved","Color change","Explosion"], ans:0},
+{q:"Which type of reaction occurs in batteries?", opts:["Redox","Combustion","Neutralization","Precipitation"], ans:0},
+{q:"Which of the following is a decomposition reaction?", opts:["CaCO₃ → CaO + CO₂","HCl + NaOH","Fe + CuSO₄","CH₄ + Cl₂"], ans:0},
+{q:"Which is a combination reaction?", opts:["N₂ + 3H₂ → 2NH₃","2KClO₃ → 2KCl + 3O₂","Zn + CuSO₄ → ZnSO₄ + Cu","CaCO₃ → CaO + CO₂"], ans:0}
+]
+
+];
+
+
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}" data-img="${item.img}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+    const imgUrl = q.dataset.img;
+
+    let isCorrect = false;
+    if(sel && sel.value===ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct<br><img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b><br>
+      <img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

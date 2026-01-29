@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 15: Management of Natural Resources (Biology)| Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 15: Management of Natural Resources (Biology) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"Natural resources include?", opts:["Air, Water, Soil, Forests, Minerals","Only Air and Water","Only Soil","Only Plants"], ans:0},
+{q:"Sustainable management means?", opts:["Using resources without depleting them","Excessive use","Ignoring environment","Deforestation"], ans:0},
+{q:"Water harvesting helps in?", opts:["Recharge of groundwater","Water wastage","Soil erosion","Air pollution"], ans:0},
+{q:"Deforestation leads to?", opts:["Loss of biodiversity and soil erosion","Increase in water table","Air purification","Renewable energy"], ans:0},
+{q:"Forest conservation methods include?", opts:["Afforestation and reforestation","Excess logging","Mining","Urbanization"], ans:0},
+{q:"Overgrazing causes?", opts:["Soil degradation","Air purification","Forest growth","Water conservation"], ans:0},
+{q:"Energy resources can be?", opts:["Renewable and Non-renewable","Only Renewable","Only Non-renewable","None"], ans:0},
+{q:"Biogas is a?", opts:["Renewable energy source","Non-renewable","Fossil fuel","None"], ans:0},
+{q:"Alternative to coal and petroleum is?", opts:["Solar and Wind energy","Natural gas only","Hydro only","None"], ans:0},
+{q:"Integrated management of resources aims at?", opts:["Sustainable use of all resources","Excess exploitation","Pollution increase","None"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Ozone layer depletion is caused by?", opts:["CFCs","CO₂","Methane","O₂"], ans:0},
+{q:"Soil conservation methods include?", opts:["Contour ploughing, terrace farming, wind breaks","Deforestation","Overgrazing","Mining"], ans:0},
+{q:"Rainwater harvesting involves?", opts:["Collecting and storing rainwater","Using rivers only","Groundwater pumping","None"], ans:0},
+{q:"Sustainable forestry means?", opts:["Controlled use and replanting","Excess logging","Urbanization","Deforestation"], ans:0},
+{q:"Overfishing affects?", opts:["Aquatic biodiversity","Air quality","Soil fertility","Forest cover"], ans:0},
+{q:"Management of mineral resources involves?", opts:["Recycling and judicious use","Excess mining","Waste disposal","Deforestation"], ans:0},
+{q:"Environmental protection helps in?", opts:["Maintaining ecological balance","Increasing pollution","Soil erosion","Deforestation"], ans:0},
+{q:"Composting helps in?", opts:["Reducing organic waste","Increasing pollution","Deforestation","Soil degradation"], ans:0},
+{q:"Alternative energy sources reduce?", opts:["Dependence on fossil fuels","Forest cover","Soil fertility","Air quality"], ans:0},
+{q:"Integrated resource management ensures?", opts:["Sustainable development","Pollution increase","Soil erosion","Deforestation"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"Biodegradable waste can be?", opts:["Converted to manure","Burned safely","Stored indefinitely","None"], ans:0},
+{q:"Non-biodegradable waste includes?", opts:["Plastic, Metals, Glass","Food waste","Leaves","Paper"], ans:0},
+{q:"Efficient irrigation prevents?", opts:["Water wastage","Soil conservation","Air pollution","Forest growth"], ans:0},
+{q:"Afforestation means?", opts:["Planting new trees","Cutting old trees","Urbanization","Mining"], ans:0},
+{q:"Reforestation means?", opts:["Replanting of trees in deforested areas","Cutting forests","Mining","Urbanization"], ans:0},
+{q:"Wind energy is?", opts:["Renewable and clean","Non-renewable","Polluting","Exhaustible"], ans:0},
+{q:"Solar energy is?", opts:["Renewable and clean","Non-renewable","Polluting","Exhaustible"], ans:0},
+{q:"Hydroelectric energy uses?", opts:["Water flow","Sunlight","Wind","Coal"], ans:0},
+{q:"Sustainable resource management helps in?", opts:["Maintaining balance between consumption and conservation","Pollution increase","Deforestation","Overexploitation"], ans:0},
+{q:"Environment-friendly practices include?", opts:["Recycling, Composting, Energy saving","Deforestation, Mining, Pollution","Overfishing, Overgrazing, Deforestation","None"], ans:0}
+]
+
+];
+
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}" data-img="${item.img}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+    const imgUrl = q.dataset.img;
+
+    let isCorrect = false;
+    if(sel && sel.value===ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct<br><img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b><br>
+      <img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

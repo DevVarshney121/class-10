@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 7: Outcomes of Democracy (Civics) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(0,100,0,0.85),rgba(0,100,0,0.85)),
+  url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#006400;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#006400;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #006400;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#006400;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 7: Outcomes of Democracy (Civics) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+  <button onclick="loadTest(3)">Test 4</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"What is the most basic outcome of democracy?", opts:["Accountable government","Economic growth","Military strength","Technological advancement"], ans:0},
+{q:"Democracy ensures that?", opts:["Decisions are taken by leaders chosen by people","Decisions are taken by kings","Decisions are taken by dictators","Decisions are taken by foreigners"], ans:0},
+{q:"Which of the following is a non-democratic regime?", opts:["Dictatorship","Monarchy","Democracy","Republic"], ans:0},
+{q:"Democracy provides a method to?", opts:["Resolve conflicts peacefully","Start wars","Ignore conflicts","Escalate conflicts"], ans:0},
+{q:"In a democracy, the government is?", opts:["Accountable to the citizens","Accountable to foreign powers","Not accountable","Accountable only to elites"], ans:0},
+{q:"What does 'responsive government' mean?", opts:["Government responds to the needs of citizens","Government ignores citizens","Government responds only to rich","Government responds to enemies"], ans:0},
+{q:"Democracy promotes?", opts:["Dignity and freedom of citizens","Slavery","Inequality","Oppression"], ans:0},
+{q:"Which outcome of democracy is related to economic development?", opts:["Stable government leads to growth","Unstable government leads to growth","No relation","Growth only in dictatorships"], ans:0},
+{q:"Democracy accommodates?", opts:["Social diversity","Only one culture","No diversity","Cultural uniformity"], ans:0},
+{q:"The legitimacy of democracy comes from?", opts:["People's consent","Force","Heredity","Wealth"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"What is the challenge of democracy in terms of decision-making?", opts:["Delayed decisions due to consultations","Quick decisions","No decisions","Decisions by one person"], ans:0},
+{q:"Democracy reduces the chances of?", opts:["Civil war and dictatorship","Peace","Wars","Democracy itself"], ans:0},
+{q:"In democracy, rulers have to?", opts:["Follow procedures and rules","Ignore rules","Break laws","Rule without limits"], ans:0},
+{q:"Which of the following is a democratic outcome?", opts:["Freedom of expression","Censorship","Propaganda","Suppression"], ans:0},
+{q:"Democracy is better than other forms because?", opts:["It allows corrections and improvements","It is perfect","It never changes","It promotes corruption"], ans:0},
+{q:"What does 'transparency' in democracy mean?", opts:["Decisions and actions are open to scrutiny","Decisions are secret","Actions are hidden","No accountability"], ans:0},
+{q:"Democracy helps in?", opts:["Reducing inequality and poverty","Increasing inequality","Promoting poverty","Ignoring poor"], ans:0},
+{q:"The success of democracy depends on?", opts:["An aware and active citizenry","Passive citizens","Uneducated people","Foreign interference"], ans:0},
+{q:"In non-democratic regimes, power is?", opts:["Concentrated in few hands","Distributed equally","Given to all","Shared with citizens"], ans:0},
+{q:"Democracy enhances?", opts:["Human development","Human degradation","Inequality","Division"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"What is the economic outcome of democracy?", opts:["Sustainable development","Rapid but unstable growth","No growth","Negative growth"], ans:0},
+{q:"Democracy ensures?", opts:["Rule of law","Rule of force","Rule of money","Rule of family"], ans:0},
+{q:"Which of the following is not an outcome of democracy?", opts:["Corruption","Accountability","Freedom","Equality"], ans:0},
+{q:"Democracy promotes?", opts:["Peace and stability","War and instability","Dictatorship","Monarchy"], ans:0},
+{q:"In democracy, conflicts are resolved through?", opts:["Discussions and negotiations","Violence","Ignoring","Suppression"], ans:0},
+{q:"What is the social outcome of democracy?", opts:["Accommodation of diverse groups","Exclusion of minorities","Cultural homogeneity","Division"], ans:0},
+{q:"Democracy provides?", opts:["Right to choose leaders","No choice","Forced leaders","Hereditary leaders"], ans:0},
+{q:"The democratic government is?", opts:["Formed by elected representatives","Appointed by kings","Chosen by army","Selected by foreigners"], ans:0},
+{q:"Democracy leads to?", opts:["Better delivery of services","Poor services","No services","Services only for rich"], ans:0},
+{q:"What is the political outcome of democracy?", opts:["Stable and legitimate government","Unstable and illegitimate","No government","Military rule"], ans:0}
+],
+
+/* ================= TEST 4 ================= */
+[
+{q:"Democracy is preferred because?", opts:["It allows self-correction","It is static","It promotes errors","It ignores mistakes"], ans:0},
+{q:"In democracy, the power is?", opts:["Distributed among institutions","Concentrated in one","Given to outsiders","Shared unequally"], ans:0},
+{q:"What is the role of citizens in democracy?", opts:["To participate and hold government accountable","To obey blindly","To rebel","To ignore"], ans:0},
+{q:"Democracy reduces?", opts:["The feeling of alienation","Belongingness","Unity","Diversity"], ans:0},
+{q:"Which of the following is a limitation of democracy?", opts:["Slow decision-making","Quick actions","No limitations","Perfect system"], ans:0},
+{q:"Democracy ensures?", opts:["Equal treatment before law","Unequal treatment","No law","Law only for rich"], ans:0},
+{q:"The outcome of democracy in terms of security is?", opts:["Less internal conflict","More internal conflict","No security","External threats only"], ans:0},
+{q:"Democracy promotes?", opts:["Education and awareness","Ignorance","Illiteracy","Division"], ans:0},
+{q:"In democracy, leaders are?", opts:["Accountable for their actions","Not accountable","Above law","Immune"], ans:0},
+{q:"What is the ultimate goal of democracy?", opts:["Welfare of all citizens","Welfare of few","No welfare","Harm to citizens"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+
+    let isCorrect = false;
+    if(sel && sel.value==ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>Your Answer: <b>${textAns || 'No answer provided'}</b><br>✔ Correct Answer: <b>${correctText}</b>`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

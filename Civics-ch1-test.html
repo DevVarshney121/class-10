@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 1: Power Sharing (Civics) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(33, 65, 33, 0.55),rgba(0,100,0,0.75)),
+  url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#006400;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#006400;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #006400;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#006400;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 1: Power Sharing (Civics) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"What is power sharing?", opts:["Division of power among different organs of government","Concentration of power in one person","Power given only to the military","None of the above"], ans:0},
+{q:"Which of the following is a form of horizontal power sharing?", opts:["Division of power among legislature, executive, and judiciary","Division of power between central and state governments","Power sharing among different social groups","Power sharing among political parties"], ans:0},
+{q:"In which country did the ethnic composition lead to power sharing arrangements?", opts:["Belgium","India","USA","China"], ans:0},
+{q:"What was the main reason for tension in Belgium?", opts:["Language differences between Dutch and French-speaking communities","Religious differences","Economic disparities","Geographical issues"], ans:0},
+{q:"The community government in Belgium is elected by?", opts:["The people of the region","The central government","Only the majority community","International organizations"], ans:0},
+{q:"Power sharing is desirable because it?", opts:["Reduces the possibility of conflict between social groups","Increases concentration of power","Leads to dictatorship","Promotes inequality"], ans:0},
+{q:"Which principle is followed in the division of power between central and state governments?", opts:["Federalism","Unitarism","Autocracy","Oligarchy"], ans:0},
+{q:"In Sri Lanka, the Sinhala community demanded?", opts:["Official status for Sinhala language","Official status for Tamil language","Equal representation","None of the above"], ans:0},
+{q:"The majoritarianism in Sri Lanka led to?", opts:["Civil war","Peaceful coexistence","Economic growth","Technological advancement"], ans:0},
+{q:"Power sharing helps in?", opts:["Accommodating diverse groups","Suppressing minorities","Increasing conflicts","Reducing democracy"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Which of the following is an example of vertical power sharing?", opts:["Division of power between central and state governments","Division among legislature, executive, and judiciary","Power sharing among communities","Power sharing in coalition governments"], ans:0},
+{q:"In India, the Constitution provides for power sharing between?", opts:["Centre and States","Political parties","Social groups","Religious communities"], ans:0},
+{q:"The Belgian model of power sharing is based on?", opts:["Accommodating regional differences","Ignoring minorities","Centralized control","Military rule"], ans:0},
+{q:"What does the term 'federalism' mean?", opts:["Division of power between central and regional governments","Concentration of power at the center","Power in the hands of one party","None of the above"], ans:0},
+{q:"In Belgium, the capital city Brussels has?", opts:["A separate government","No government","Only French-speaking government","Only Dutch-speaking government"], ans:0},
+{q:"Power sharing in democracies ensures?", opts:["Stability and justice","Dictatorship","Inequality","Corruption"], ans:0},
+{q:"The Sri Lankan Tamils felt alienated because?", opts:["Sinhala was made the official language","Tamil was promoted","Equal rights were given","Economic policies favored them"], ans:0},
+{q:"Coalition governments are an example of?", opts:["Power sharing among political parties","Concentration of power","Autocratic rule","Monarchy"], ans:0},
+{q:"Which of the following is not a form of power sharing?", opts:["Dictatorship","Federal division","Separation of powers","Community governance"], ans:0},
+{q:"Power sharing is a key feature of?", opts:["Democracy","Monarchy","Oligarchy","Theocracy"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"In Belgium, the number of Dutch and French-speaking ministers is?", opts:["Equal","More Dutch","More French","No ministers"], ans:0},
+{q:"The main objective of power sharing is to?", opts:["Promote unity in diversity","Create divisions","Suppress voices","Increase power concentration"], ans:0},
+{q:"Which country adopted a federal structure to accommodate diversity?", opts:["India","Sri Lanka","Belgium","USA"], ans:0},
+{q:"Power sharing among different organs of government is called?", opts:["Separation of powers","Federalism","Unitarism","Centralization"], ans:0},
+{q:"In Sri Lanka, the civil war was between?", opts:["Sinhala and Tamil communities","Hindu and Muslim","Christian and Buddhist","None of the above"], ans:0},
+{q:"Belgium has how many official languages?", opts:["Two","One","Three","Four"], ans:0},
+{q:"Power sharing helps in preventing?", opts:["Tyranny of the majority","Equality","Democracy","Freedom"], ans:0},
+{q:"The Indian Constitution divides power between?", opts:["Union and States","Political parties","Social classes","Religious groups"], ans:0},
+{q:"Which of the following promotes power sharing?", opts:["Coalition governments","Single-party rule","Dictatorship","Autocracy"], ans:0},
+{q:"Power sharing is essential for?", opts:["Sustainable democracy","Authoritarianism","Inequality","Corruption"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+
+    let isCorrect = false;
+    if(sel && sel.value==ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b>`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

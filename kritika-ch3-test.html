@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 3 – साना-साना हाथ जोड़ि - मधु कांकरिया | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  3 – साना-साना हाथ जोड़ि - मधु कांकरिया (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘साना–साना हाथ जोड़ि’ पाठ की लेखिका कौन हैं?",opts:["मधु कांकरिया","महादेवी वर्मा","मन्नू भंडारी","शिवानी"],ans:0},
+ {q:"‘साना–साना हाथ जोड़ि’ किस विधा की रचना है?",opts:["यात्रा-वृत्तांत","कहानी","निबंध","संस्मरण"],ans:0},
+ {q:"यह पाठ मुख्य रूप से किस देश की यात्रा से संबंधित है?",opts:["तिब्बत","नेपाल","भूटान","चीन"],ans:0},
+ {q:"‘साना–साना हाथ जोड़ि’ शीर्षक का भावार्थ क्या है?",opts:["विनम्रता से प्रार्थना करना","डर व्यक्त करना","अभिमान दिखाना","क्रोध प्रकट करना"],ans:0},
+ {q:"लेखिका ने तिब्बत के लोगों को कैसा बताया है?",opts:["सरल और सौम्य","क्रूर","असभ्य","अहंकारी"],ans:0},
+ {q:"तिब्बती लोगों की जीवन-शैली कैसी है?",opts:["साधारण और अनुशासित","आडंबरपूर्ण","भोगवादी","अव्यवस्थित"],ans:0},
+ {q:"लेखिका किस भावना से प्रभावित होती है?",opts:["मानवीय संवेदना से","क्रोध से","घृणा से","उदासीनता से"],ans:0},
+ {q:"पाठ का मुख्य विषय क्या है?",opts:["मानवीय करुणा और संस्कृति","राजनीति","इतिहास","संघर्ष"],ans:0},
+ {q:"तिब्बत की प्राकृतिक सुंदरता का वर्णन किस रूप में हुआ है?",opts:["शांत और पवित्र","भयावह","उजाड़","अशांत"],ans:0},
+ {q:"यह पाठ हमें क्या सिखाता है?",opts:["विनम्रता और मानवता","शक्ति","सत्ता","आडंबर"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"तिब्बती लोग अभिवादन कैसे करते हैं?",opts:["हाथ जोड़कर","हाथ मिलाकर","सिर झुकाकर","मौन रहकर"],ans:0},
+ {q:"लेखिका को तिब्बत के लोग क्यों प्रिय लगते हैं?",opts:["उनकी सादगी के कारण","उनकी संपत्ति के कारण","उनकी शक्ति के कारण","उनकी प्रसिद्धि के कारण"],ans:0},
+ {q:"पाठ में किस प्रकार की संवेदना दिखाई देती है?",opts:["मानवीय और करुण","क्रूर","उदासीन","स्वार्थी"],ans:0},
+ {q:"तिब्बती समाज का मुख्य गुण क्या है?",opts:["सहिष्णुता","लालच","अहंकार","प्रतिस्पर्धा"],ans:0},
+ {q:"लेखिका की दृष्टि कैसी है?",opts:["संवेदनशील","कटु","व्यंग्यात्मक","उपेक्षापूर्ण"],ans:0},
+ {q:"तिब्बत की संस्कृति कैसी बताई गई है?",opts:["शांतिप्रिय","हिंसक","दिखावटी","जटिल"],ans:0},
+ {q:"लेखिका ने तिब्बत को किस रूप में देखा?",opts:["मानवीय मूल्यों की भूमि","राजनीतिक क्षेत्र","व्यापार केंद्र","पर्यटन स्थल"],ans:0},
+ {q:"पाठ का स्वर कैसा है?",opts:["भावनात्मक और शांत","आक्रामक","हास्यपूर्ण","कटु"],ans:0},
+ {q:"लेखिका किससे सबसे अधिक प्रभावित होती है?",opts:["तिब्बती लोगों की विनम्रता से","प्रकृति से","ठंड से","भाषा से"],ans:0},
+ {q:"‘साना–साना’ शब्द किस भाव को दर्शाता है?",opts:["नम्रता और सरलता","कमज़ोरी","भय","दीनता"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"‘साना–साना हाथ जोड़ि’ का केंद्रीय भाव क्या है?",opts:["मानवीय करुणा","संघर्ष","राजनीति","आडंबर"],ans:0},
+ {q:"लेखिका तिब्बत यात्रा से क्या सीख लेती है?",opts:["सादगी में महानता","सत्ता का महत्व","धन की उपयोगिता","शक्ति का प्रभाव"],ans:0},
+ {q:"तिब्बती लोगों का जीवन किस सिद्धांत पर आधारित है?",opts:["अहिंसा और शांति","भोग","संघर्ष","प्रतिस्पर्धा"],ans:0},
+ {q:"पाठ में किस प्रकार की संस्कृति का चित्रण है?",opts:["आध्यात्मिक","भौतिकवादी","आधुनिक","औद्योगिक"],ans:0},
+ {q:"लेखिका का उद्देश्य क्या है?",opts:["मानवीय मूल्यों को उजागर करना","यात्रा विवरण देना","राजनीति समझाना","मनोरंजन"],ans:0},
+ {q:"पाठ हमें किस दृष्टिकोण को अपनाने की प्रेरणा देता है?",opts:["विनम्र और संवेदनशील","आक्रामक","स्वार्थी","उदासीन"],ans:0},
+ {q:"लेखिका ने तिब्बती समाज को क्यों सराहा?",opts:["उनकी करुणा और सादगी के कारण","उनकी शक्ति के कारण","उनकी संपत्ति के कारण","उनकी प्रसिद्धि के कारण"],ans:0},
+ {q:"पाठ की भाषा शैली कैसी है?",opts:["सरल और भावपूर्ण","कठिन","आडंबरपूर्ण","शुष्क"],ans:0},
+ {q:"‘हाथ जोड़ि’ किस भावना का प्रतीक है?",opts:["सम्मान और विनम्रता","भय","क्रोध","अभिमान"],ans:0},
+ {q:"इस पाठ से हमें क्या सीख मिलती है?",opts:["मानवता सबसे बड़ा धर्म है","धन सर्वोपरि है","सत्ता आवश्यक है","संघर्ष ही जीवन है"],ans:0}
+]
+
+];
+
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

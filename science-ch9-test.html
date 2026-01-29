@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 9: Light – Reflection & Refraction (Physics) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 9: Light – Reflection & Refraction (Physics)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"What is the speed of light in vacuum?", opts:["3 × 10⁸ m/s","1 × 10⁶ m/s","3 × 10⁶ m/s","1 × 10⁸ m/s"], ans:0},
+{q:"Which law states 'angle of incidence = angle of reflection'?", opts:["Law of reflection","Law of refraction","Snell's law","Newton's law"], ans:0},
+{q:"The mirror that diverges light rays is called?", opts:["Concave mirror","Convex mirror","Plane mirror","None"], ans:1},
+{q:"The mirror that converges light rays is called?", opts:["Concave mirror","Convex mirror","Plane mirror","None"], ans:0},
+{q:"Real images are formed by?", opts:["Concave mirror","Convex mirror","Plane mirror","All mirrors"], ans:0},
+{q:"Virtual images are formed by?", opts:["Convex mirror","Concave mirror","Plane mirror","Both 2 & 3"], ans:3},
+{q:"Principal focus of concave mirror is where?", opts:["In front of mirror","Behind mirror","At infinity","On the surface"], ans:0},
+{q:"Principal focus of convex mirror is where?", opts:["Behind mirror","In front of mirror","At infinity","On the surface"], ans:0},
+{q:"The center of curvature is at?", opts:["Twice the focal length","Focal length","Half the focal length","At infinity"], ans:0},
+{q:"The focal length of a plane mirror is?", opts:["Infinity","Zero","Finite","Depends on size"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Refraction occurs due to?", opts:["Change in speed of light","Change in color of light","Reflection","Diffraction"], ans:0},
+{q:"Which law defines refraction?", opts:["Snell's law","Law of reflection","Fermat's principle","Newton's law"], ans:0},
+{q:"Refractive index of a medium is?", opts:["Speed of light in vacuum ÷ speed in medium","Speed in medium ÷ speed in vacuum","Density of medium","None"], ans:0},
+{q:"Which lens is thicker at the center?", opts:["Convex lens","Concave lens","Plane lens","Both"], ans:0},
+{q:"Which lens is thinner at the center?", opts:["Concave lens","Convex lens","Plane lens","Both"], ans:0},
+{q:"Real image by lens is formed on?", opts:["Opposite side of object","Same side as object","Lens surface","Depends on distance"], ans:0},
+{q:"Virtual image by lens is formed on?", opts:["Same side as object","Opposite side","Lens surface","Depends on distance"], ans:0},
+{q:"Power of a lens is measured in?", opts:["Dioptre","Watt","Newton","Joule"], ans:0},
+{q:"Concave lens forms only?", opts:["Virtual image","Real image","Both","None"], ans:0},
+{q:"Convex lens can form?", opts:["Real or virtual images","Only virtual image","Only real image","None"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"Mirror formula is?", opts:["1/f = 1/v + 1/u","f = v + u","v = u/f","None"], ans:0},
+{q:"Lens formula is?", opts:["1/f = 1/v - 1/u","1/f = 1/v + 1/u","v = u + f","f = v - u"], ans:0},
+{q:"Which mirror is used in vehicle rear-view?", opts:["Convex mirror","Concave mirror","Plane mirror","None"], ans:0},
+{q:"Which mirror is used by dentist?", opts:["Concave mirror","Convex mirror","Plane mirror","None"], ans:0},
+{q:"Which lens is used in magnifying glass?", opts:["Convex lens","Concave lens","Plane lens","Both"], ans:0},
+{q:"Which lens corrects myopia?", opts:["Concave lens","Convex lens","Plano-convex lens","None"], ans:0},
+{q:"Which lens corrects hypermetropia?", opts:["Convex lens","Concave lens","Plano-concave lens","None"], ans:0},
+{q:"Total internal reflection occurs when light goes from?", opts:["Denser to rarer medium","Rarer to denser","Any medium","Vacuum only"], ans:0},
+{q:"Critical angle is associated with?", opts:["Total internal reflection","Refraction","Reflection","Diffraction"], ans:0},
+{q:"Splitting of white light is called?", opts:["Dispersion","Refraction","Diffraction","Interference"], ans:0}
+]
+
+];
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}" data-img="${item.img}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+    const imgUrl = q.dataset.img;
+
+    let isCorrect = false;
+    if(sel && sel.value===ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct<br><img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b><br>
+      <img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

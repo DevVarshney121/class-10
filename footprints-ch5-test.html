@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 5 – Footprints Without Feet| Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter 5 – Footprints Without Feet (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"Who wrote 'Footprints Without Feet'?",opts:["H.G. Wells","Robert Arthur","Victor Canning","Ruskin Bond"],ans:0},
+ {q:"Who is the invisible man?",opts:["Griffin","Max","Ausable","Horace"],ans:0},
+ {q:"What was Griffin’s profession?",opts:["Scientist","Doctor","Teacher","Engineer"],ans:0},
+ {q:"Where does Griffin first appear?",opts:["An inn","A hotel","A market","A hospital"],ans:0},
+ {q:"Why is Griffin wrapped in bandages?",opts:["To hide invisibility","He is injured","He is sick","He is poor"],ans:0},
+ {q:"What power does Griffin possess?",opts:["Invisibility","Flying","Speed","Strength"],ans:0},
+ {q:"How does Griffin escape Iping?",opts:["By becoming invisible","By fighting","By running","By hiding"],ans:0},
+ {q:"What crime does Griffin commit?",opts:["Robbery","Murder","Kidnapping","Cheating"],ans:0},
+ {q:"What theme does the story highlight?",opts:["Misuse of science","Adventure","Magic","Friendship"],ans:0},
+ {q:"Griffin’s character shows?",opts:["Arrogance","Kindness","Honesty","Patience"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"Why did Griffin set fire to his house?",opts:["To hide his experiment","By accident","For money","Out of anger"],ans:0},
+ {q:"What happens to the clergyman?",opts:["Money is stolen","He faints","He is killed","He escapes"],ans:0},
+ {q:"Why couldn’t Griffin find clothes easily?",opts:["Clothes make him visible","He had no money","Shops were closed","He was tired"],ans:0},
+ {q:"What problem does invisibility create?",opts:["Cold and hunger","Power","Respect","Fame"],ans:0},
+ {q:"Who tries to catch Griffin?",opts:["Police","Doctor","Villagers","Friends"],ans:0},
+ {q:"What makes Griffin angry?",opts:["People’s curiosity","Kindness","Help","Praise"],ans:0},
+ {q:"Griffin stays invisible because?",opts:["He wants power","He is afraid","He is forced","He is sick"],ans:0},
+ {q:"What lesson does the story teach?",opts:["Science without ethics is dangerous","Power is good","Magic is real","Strength wins"],ans:0},
+ {q:"Griffin uses science for?",opts:["Selfish purposes","Human good","Discovery","Fame"],ans:0},
+ {q:"Griffin finally becomes?",opts:["Isolated","Respected","Happy","Successful"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"What makes Griffin a tragic figure?",opts:["Misuse of knowledge","Poverty","Illness","Fear"],ans:0},
+ {q:"Griffin’s invisibility causes?",opts:["Loneliness","Respect","Happiness","Power"],ans:0},
+ {q:"Why is Griffin unable to live normally?",opts:["He is invisible","He is poor","He is sick","He is wanted"],ans:0},
+ {q:"What does the public fear?",opts:["The unknown","Science","Doctors","Magic"],ans:0},
+ {q:"Who exposes Griffin?",opts:["Villagers","Police","Doctor","Children"],ans:0},
+ {q:"Griffin lacks?",opts:["Human values","Intelligence","Knowledge","Skill"],ans:0},
+ {q:"The story is a warning against?",opts:["Misuse of science","Education","Curiosity","Power"],ans:0},
+ {q:"Griffin’s power makes him?",opts:["Dangerous","Helpful","Kind","Famous"],ans:0},
+ {q:"What does invisibility symbolize?",opts:["Moral blindness","Freedom","Power","Escape"],ans:0},
+ {q:"Overall message of the story?",opts:["Knowledge without morality is harmful","Power brings peace","Science saves all","Strength rules"],ans:0}
+]
+
+];
+
+let currentTest=0;
+
+//
+
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+
+
+<!--  -->
+
+
+
+</body>
+</html>

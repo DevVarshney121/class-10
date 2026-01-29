@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 1 – नेताजी का चश्मा - स्वयं प्रकाश | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  1 – नेताजी का चश्मा - स्वयं प्रकाश(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘नेताजी का चश्मा’ पाठ के लेखक कौन हैं?",opts:["स्वयं प्रकाश","हरिशंकर परसाई","शरद जोशी","कमलेश्वर"],ans:0},
+ {q:"‘नेताजी का चश्मा’ किस विधा की रचना है?",opts:["व्यंग्य","कहानी","निबंध","नाटक"],ans:0},
+ {q:"पाठ का मुख्य पात्र कौन है?",opts:["नेताजी","लेखक","पुलिस अफसर","पत्रकार"],ans:0},
+ {q:"नेताजी का चश्मा किसका प्रतीक है?",opts:["दिखावे और ढोंग का","ज्ञान का","ईमानदारी का","परिश्रम का"],ans:0},
+ {q:"नेताजी किस वर्ग का प्रतिनिधित्व करते हैं?",opts:["राजनीतिक वर्ग","किसान वर्ग","मजदूर वर्ग","छात्र वर्ग"],ans:0},
+ {q:"लेखक किस प्रवृत्ति पर व्यंग्य करता है?",opts:["राजनीतिक पाखंड पर","गरीबी पर","शिक्षा पर","धर्म पर"],ans:0},
+ {q:"नेताजी का व्यवहार कैसा दिखाया गया है?",opts:["स्वार्थी और अवसरवादी","ईमानदार","त्यागी","निष्कलंक"],ans:0},
+ {q:"पाठ का स्वर कैसा है?",opts:["तीखा और व्यंग्यात्मक","भावुक","रोमांटिक","हास्यपूर्ण"],ans:0},
+ {q:"नेताजी जनता से क्या वादा करते हैं?",opts:["बड़े-बड़े खोखले वादे","सेवा","त्याग","सच्चाई"],ans:0},
+ {q:"पाठ का उद्देश्य क्या है?",opts:["राजनीतिक ढोंग उजागर करना","मनोरंजन","इतिहास बताना","कहानी सुनाना"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"नेताजी का चश्मा लगाने का कारण क्या बताया गया है?",opts:["प्रभाव जमाने के लिए","आँखों की कमजोरी","फैशन","डॉक्टर की सलाह"],ans:0},
+ {q:"नेताजी का असली रूप कब सामने आता है?",opts:["जब उनका ढोंग उजागर होता है","जब वे भाषण देते हैं","जब वे चुनाव जीतते हैं","जब वे जनता से मिलते हैं"],ans:0},
+ {q:"लेखक ने नेताजी को किस रूप में चित्रित किया है?",opts:["आडंबरी नेता","आदर्श नेता","क्रांतिकारी नेता","संघर्षशील नेता"],ans:0},
+ {q:"पाठ में व्यंग्य किस माध्यम से प्रकट होता है?",opts:["चश्मे के प्रतीक से","संवादों से","घटनाओं से","भाषण से"],ans:0},
+ {q:"नेताजी की भाषा कैसी है?",opts:["भारी और खोखली","सरल और सच्ची","भावुक","तार्किक"],ans:0},
+ {q:"लेखक जनता की किस कमजोरी पर संकेत करता है?",opts:["आसानी से प्रभावित हो जाना","सजगता","साहस","ईमानदारी"],ans:0},
+ {q:"नेताजी के भाषण का उद्देश्य क्या होता है?",opts:["अपनी छवि बनाना","समस्या हल करना","सत्य बताना","सेवा करना"],ans:0},
+ {q:"यह व्यंग्य किस विषय से जुड़ा है?",opts:["राजनीति","परिवार","शिक्षा","धर्म"],ans:0},
+ {q:"नेताजी का चश्मा किस मानसिकता को दर्शाता है?",opts:["दिखावटी सोच","स्वतंत्र सोच","वैज्ञानिक सोच","संवेदनशील सोच"],ans:0},
+ {q:"पाठ में लेखक का दृष्टिकोण कैसा है?",opts:["आलोचनात्मक","प्रशंसात्मक","तटस्थ","भावुक"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"‘नेताजी का चश्मा’ का केंद्रीय विचार क्या है?",opts:["राजनीतिक पाखंड पर व्यंग्य","देशभक्ति","नेतृत्व की प्रशंसा","इतिहास वर्णन"],ans:0},
+ {q:"लेखक किस प्रवृत्ति को बदलने का संकेत देता है?",opts:["अंधविश्वास और ढोंग","ईमानदारी","संघर्ष","अनुशासन"],ans:0},
+ {q:"नेताजी जनता को कैसे प्रभावित करते हैं?",opts:["दिखावे और भाषणों से","सेवा से","त्याग से","सच्चाई से"],ans:0},
+ {q:"चश्मा यहाँ किसका प्रतीक बन गया है?",opts:["झूठी प्रतिष्ठा","ज्ञान","अनुभव","दृष्टि"],ans:0},
+ {q:"पाठ में हास्य किस प्रकार का है?",opts:["कटु व्यंग्यात्मक","हल्का","बाल हास्य","रोमांटिक"],ans:0},
+ {q:"स्वयं प्रकाश किस शैली के लेखक हैं?",opts:["यथार्थवादी व्यंग्य","रोमांटिक","आध्यात्मिक","ऐतिहासिक"],ans:0},
+ {q:"यह पाठ आज भी प्रासंगिक क्यों है?",opts:["राजनीतिक ढोंग आज भी मौजूद है","इतिहास समान है","नेता वही हैं","भाषा वही है"],ans:0},
+ {q:"लेखक पाठक से क्या अपेक्षा करता है?",opts:["सजग और आलोचनात्मक सोच","अंधविश्वास","मौन","स्वीकृति"],ans:0},
+ {q:"पाठ किस भावना को चुनौती देता है?",opts:["नेताओं की झूठी छवि","देशप्रेम","सत्य","आदर्शवाद"],ans:0},
+ {q:"इस पाठ से हमें क्या सीख मिलती है?",opts:["दिखावे से सावधान रहना चाहिए","नेताओं पर आँख बंद कर भरोसा करना चाहिए","भाषण ही सब कुछ है","प्रतिष्ठा सबसे बड़ी है"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

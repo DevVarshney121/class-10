@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 10: The Human Eye & the Colourful World (Physics) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 10: The Human Eye & the Colourful World (Physics) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"The transparent part of the eye that refracts light is?", opts:["Cornea","Lens","Iris","Retina"], ans:0},
+{q:"The part of eye where image is formed?", opts:["Retina","Cornea","Lens","Iris"], ans:0},
+{q:"Which part controls the amount of light entering the eye?", opts:["Iris","Cornea","Lens","Retina"], ans:0},
+{q:"The lens of eye is?", opts:["Convex","Concave","Plane","Concavo-convex"], ans:0},
+{q:"The process by which eye adjusts focus for near and distant objects is?", opts:["Accommodation","Refraction","Reflection","Diffraction"], ans:0},
+{q:"Which part of eye converts light into nerve impulses?", opts:["Retina","Cornea","Lens","Iris"], ans:0},
+{q:"Blind spot is present due to?", opts:["Optic nerve exits retina","Lens curvature","Cornea thickness","Pupil size"], ans:0},
+{q:"Which lens corrects myopia (nearsightedness)?", opts:["Concave lens","Convex lens","Plane lens","Both"], ans:0},
+{q:"Which lens corrects hypermetropia (farsightedness)?", opts:["Convex lens","Concave lens","Plane lens","Both"], ans:0},
+{q:"Which part controls eye color?", opts:["Iris","Lens","Cornea","Retina"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Which phenomenon splits white light into colors?", opts:["Dispersion","Reflection","Refraction","Diffraction"], ans:0},
+{q:"Prism separates light due to?", opts:["Different refractive indices of colors","Same speed","Reflection","Diffraction"], ans:0},
+{q:"Red light bends least while passing through prism because?", opts:["Lowest refractive index","Highest refractive index","Medium density","Angle of incidence"], ans:0},
+{q:"Violet light bends most because?", opts:["Highest refractive index","Lowest refractive index","Same as red","Depends on prism"], ans:0},
+{q:"Tyndall effect explains?", opts:["Scattering of light by particles","Reflection","Refraction","Dispersion"], ans:0},
+{q:"Blue color of sky is due to?", opts:["Scattering of short wavelengths","Reflection","Refraction","Dispersion"], ans:0},
+{q:"Sun appears red at sunrise and sunset due to?", opts:["Scattering of short wavelengths","Refraction","Dispersion","Reflection"], ans:0},
+{q:"Rainbow is formed due to?", opts:["Dispersion, reflection and refraction in water droplets","Scattering","Diffraction","Interference"], ans:0},
+{q:"Which color has longest wavelength?", opts:["Red","Violet","Blue","Green"], ans:0},
+{q:"Which color has shortest wavelength?", opts:["Violet","Red","Blue","Green"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"Human eye cannot focus on object nearer than?", opts:["25 cm","10 cm","50 cm","100 cm"], ans:0},
+{q:"Power of accommodation is?", opts:["Ability to adjust lens curvature","Ability to dilate pupil","Ability to change iris color","Ability to change retina"], ans:0},
+{q:"Near point of normal eye?", opts:["25 cm","20 cm","30 cm","50 cm"], ans:0},
+{q:"Far point of normal eye?", opts:["Infinity","25 cm","30 cm","50 cm"], ans:0},
+{q:"Defect of eye in which far objects are blurry is?", opts:["Myopia","Hypermetropia","Presbyopia","Astigmatism"], ans:0},
+{q:"Defect of eye in which near objects are blurry is?", opts:["Hypermetropia","Myopia","Presbyopia","Astigmatism"], ans:0},
+{q:"Correcting lens for presbyopia?", opts:["Bifocal lens","Concave lens","Convex lens","Plano lens"], ans:0},
+{q:"Correcting lens for myopia?", opts:["Concave lens","Convex lens","Bifocal lens","None"], ans:0},
+{q:"Correcting lens for hypermetropia?", opts:["Convex lens","Concave lens","Bifocal lens","None"], ans:0},
+{q:"Phenomenon responsible for twinkling of stars?", opts:["Scattering of light","Dispersion","Refraction","Reflection"], ans:0}
+]
+
+];
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}" data-img="${item.img}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+    const imgUrl = q.dataset.img;
+
+    let isCorrect = false;
+    if(sel && sel.value===ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct<br><img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b><br>
+      <img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

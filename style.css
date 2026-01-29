@@ -1,0 +1,711 @@
+/* =====================================================
+   RESET
+===================================================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+/* =====================================================
+   ROOT COLORS
+===================================================== */
+:root{
+  /* LIGHT MODE */
+  --bg:#f4f7fc;
+  --card:#ffffff;
+  --text:#222;
+  --muted:#555;
+
+  /* BRAND */
+  --blue:#2a5298;
+  --dark-blue:#1e3c72;
+
+  /* SUBJECT COLORS */
+  --english:#2a5298;
+  --hindi:#e67e22;
+  --science:#27ae60;
+  --social:#8e44ad;
+
+  /* EFFECTS */
+  --shadow:0 6px 15px rgba(0,0,0,0.08);
+  --radius:14px;
+}
+
+/* =====================================================
+   🌙 DARK MODE (add body.dark)
+===================================================== */
+body.dark{
+  --bg:#0f172a;
+  --card:rgba(255,255,255,0.08);
+  --text:#f1f5f9;
+  --muted:#cbd5e1;
+  --shadow:0 12px 30px rgba(0,0,0,0.6);
+}
+
+/* =====================================================
+   BODY
+===================================================== */
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:0.4s;
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 8%;
+  background:linear-gradient(135deg,var(--dark-blue),var(--blue));
+  animation:slideDown .7s ease;
+}
+
+@keyframes slideDown{
+  from{transform:translateY(-30px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+.logo{
+  color:#fff;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:20px;
+}
+
+.nav-links a{
+  color:#fff;
+  text-decoration:none;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-4px;
+  width:0;
+  height:2px;
+  background:#fff;
+  transition:0.3s;
+}
+
+.nav-links a:hover::after{
+  width:100%;
+}
+
+/* =====================================================
+   HERO (GLASS)
+===================================================== */
+.hero{
+  text-align:center;
+  padding:60px 10%;
+  margin:20px 8%;
+  border-radius:var(--radius);
+  background:var(--card);
+  backdrop-filter:blur(12px);
+  box-shadow:var(--shadow);
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{transform:translateY(30px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+
+/* =====================================================
+   SUBJECT
+===================================================== */
+.subject{
+  padding:40px 8%;
+}
+
+.subject h2{
+  margin-bottom:20px;
+  color:var(--blue);
+}
+
+/* =====================================================
+   GRID
+===================================================== */
+.chapter-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+/* =====================================================
+   🪟 GLASS CHAPTER BOX + GLOW
+===================================================== */
+.chapter-box{
+  background:var(--card);
+  padding:20px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:0.35s;
+  position:relative;
+  overflow:hidden;
+}
+
+/* glow shine */
+.chapter-box::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.35),
+    transparent
+  );
+  opacity:0;
+  transition:0.4s;
+}
+
+.chapter-box:hover::before{
+  opacity:1;
+}
+
+.chapter-box:hover{
+  transform:translateY(-8px);
+  box-shadow:0 14px 35px rgba(0,0,0,0.25);
+}
+
+.chapter-box h4{
+  margin-bottom:6px;
+}
+
+.chapter-box span{
+  font-size:0.9rem;
+  color:var(--muted);
+}
+
+/* =====================================================
+   BUTTONS (SUBJECT COLORS)
+===================================================== */
+.btn{
+  display:inline-block;
+  margin-top:10px;
+  padding:8px 16px;
+  border-radius:20px;
+  color:#fff;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.08);
+}
+
+/* subject styles */
+.english{background:var(--english);}
+.hindi{background:var(--hindi);}
+.science{background:var(--science);}
+.social{background:var(--social);}
+
+/* =====================================================
+   📘 MCQ / Q&A ACCORDION (CSS ANIMATION)
+===================================================== */
+.qa-question-10{
+  width:100%;
+  padding:14px;
+  background:var(--blue);
+  color:#fff;
+  border:none;
+  border-radius:var(--radius);
+  margin-top:10px;
+  cursor:pointer;
+  text-align:left;
+  transition:0.3s;
+}
+
+.qa-question-10:hover{
+  background:var(--dark-blue);
+}
+
+/* accordion animation */
+.qa-answer-10{
+  max-height:0;
+  overflow:hidden;
+  background:var(--card);
+  padding:0 15px;
+  border-radius:var(--radius);
+  transition:max-height 0.5s ease, padding 0.4s ease;
+}
+
+/* when active (add class via JS) */
+.qa-answer-10.active{
+  max-height:300px;
+  padding:15px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer{
+  text-align:center;
+  padding:20px;
+  background:var(--dark-blue);
+  color:#fff;
+  margin-top:40px;
+}
+
+/* =====================================================
+   📱 MOBILE FRIENDLY
+===================================================== */
+@media(max-width:768px){
+
+  .navbar{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .hero{
+    margin:15px;
+    padding:40px 20px;
+  }
+
+  .chapter-box{
+    text-align:center;
+  }
+
+  .btn{
+    width:100%;
+  }
+}
+/* ======================= CHAPTER PAGE NAVBAR OPEN ===========================  */
+/* ======================= RESET ======================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI", sans-serif;
+  transition:all .3s ease;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:linear-gradient(135deg,#f2f9f2,#e6f2e6); /* soft green/mehndi background */
+  color:#1b3a2d; /* dark green text */
+}
+
+/* ======================= NAVBAR ======================= */
+.navbar-10{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  background:rgba(27,58,45,0.85); /* dark mehndi green */
+  backdrop-filter:blur(14px);
+  box-shadow:0 10px 35px rgba(0,0,0,0.4);
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+
+.nav-links-10{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-links-10 a{
+  color:#fff;
+  text-decoration:none;
+  position:relative;
+  font-weight:500;
+}
+
+.nav-links-10 a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#81b214; /* mehndi green underline */
+}
+
+.nav-links-10 a:hover::after{width:100%;}
+
+/* ======================= HERO ======================= */
+.hero-10{
+  height:300px;
+  background:url("https://images.unsplash.com/photo-1529070538774-1843cb3265df") center/cover no-repeat;
+  position:relative;
+}
+
+.hero-overlay{
+  background:rgba(0,0,0,0.55);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#fff;
+  animation:fadeUp 1s ease;
+}
+
+.hero-overlay h1{
+  font-size:2.2rem;
+  text-shadow:0 0 18px rgba(129,178,20,0.8); /* mehndi green glow */
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ======================= BUTTON GROUP ======================= */
+.container-10{
+  padding:30px;
+  text-align:center;
+}
+
+.chapter-buttons-10 button{
+  padding:10px 18px;
+  border:none;
+  margin:6px;
+  border-radius:10px;
+  cursor:pointer;
+  background:#e6f2e6; /* light green */
+  color:#1b3a2d;
+}
+
+.chapter-buttons-10 button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 18px rgba(129,178,20,0.5); /* mehndi green shadow */
+}
+
+.chapter-buttons-10 .active{
+  background:#81b214; /* main mehndi green */
+  color:#fff;
+  box-shadow:0 0 20px rgba(129,178,20,0.9);
+}
+/* ======================= SUMMARY ======================= */
+.chapter-layout-10{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  padding:40px;
+}
+
+.chapter-image-10 img{
+  width:100%;
+  border-radius:18px;
+  height:400px;
+  object-fit:cover;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+.chapter-content-10 h2{
+  margin: 20px;
+}
+.content-box-10{
+  background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(14px);
+  padding:25px;
+  border-radius:18px;
+  line-height:1.8;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* ======================= Q&A ======================= */
+.qa-section-10{padding:40px;}
+
+.qa-grid-10{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:25px;
+}
+
+.qa-image-10 img{
+  width:100%;
+  border-radius:18px;
+  height:360px;
+  object-fit:cover;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+.qa-question-10{
+  width:100%;
+  padding:14px;
+  background:linear-gradient(135deg,#81b214,#a3d86d); /* mehndi green gradient */
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  margin-top:12px;
+  cursor:pointer;
+  text-align:left;
+  box-shadow:0 0 15px rgba(129,178,20,0.7); /* mehndi green shadow */
+}
+
+.qa-question-10:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 25px rgba(129,178,20,1);
+}
+
+/* Accordion animation */
+.qa-answer-10{
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  transform:translateY(-10px);
+  background:rgba(255,255,255,0.9);
+  padding:0 15px;
+  border-radius:12px;
+}
+
+.qa-answer-10.show{
+  max-height:300px;
+  opacity:1;
+  transform:translateY(0);
+  padding:15px;
+  margin-top:6px;
+}
+
+/* ======================= EXAM ======================= */
+.exam-section-10{padding:40px;}
+
+.exam-box-10{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+
+.exam-left-10,
+.exam-right-10{
+  background:rgba(255,255,255,0.8);
+  backdrop-filter:blur(14px);
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 18px 45px rgba(0,0,0,0.2);
+}
+
+.exam-right-10 img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.price-10{
+  font-size:26px;
+  color:#81b214; /* mehndi green price */
+  font-weight:bold;
+}
+
+/* Buttons */
+.btn-buy-10,
+.btn-test-10{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  margin-top:12px;
+  cursor:pointer;
+  font-size:15px;
+}
+
+.btn-buy-10{
+  background:#81b214; /* mehndi green button */
+  color:#fff;
+  box-shadow:0 0 20px rgba(129,178,20,0.8);
+}
+
+.btn-test-10{
+  background:#a3d86d; /* lighter mehndi green */
+  color:#1b3a2d; /* dark green text */
+  box-shadow:0 0 20px rgba(129,178,20,0.8);
+}
+
+/* ======================= CHAPTER BOX ======================= */
+.chapter-box{
+  display:block;
+  background: rgb(254 255 252 / 85%); /* mehndi green glass */
+  padding:22px;
+  border-radius:16px;
+  text-decoration:none;
+  color:#0a1a0a; /* dark green text */
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  position:relative;
+  overflow:hidden;
+}
+
+.chapter-box::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent,rgba(163,216,109,0.4),transparent); /* lighter green glow */
+  transform:translateX(-100%);
+}
+
+.chapter-box:hover::before{transform:translateX(100%);}
+.chapter-box:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 20px 45px rgba(129,178,20,0.4); /* mehndi green shadow */
+}
+
+.chapter-box span{font-size:.9rem;color: #ffffff;}
+
+/* ======================= SUBJECT ======================= */
+.subject h3{margin:30px;}
+
+/* ======================= FOOTER ======================= */
+.footer-10{
+  background:rgba(20,40,20,0.95); /* dark mehndi green */
+  color:#f1f5f9;
+  text-align:center;
+  padding:18px;
+  box-shadow:0 -8px 25px rgba(0,0,0,0.5);
+}
+
+/* ======================= MOBILE ======================= */
+@media(max-width:900px){
+  .chapter-layout-10,
+  .qa-grid-10,
+  .exam-box-10{
+    grid-template-columns:1fr;
+  }
+
+  .navbar-10{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .hero-10{height:220px;}
+}
+
+/* ======================= CONTACT SECTION ======================= */
+/* Contact Section Styling */
+/* ===== Contact Section ===== */
+.contact-section-10 {
+  padding: 60px 20px;
+  background: #0B3D2E; /* Dark green background */
+}
+
+.contact-container-10 {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #114B38; /* Slightly lighter dark green */
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  text-align: center;
+  position: relative;
+  color: #ffffff;
+}
+
+.contact-container-10 h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+  color: #A5D6A7; /* Light green heading */
+}
+
+.contact-container-10 p {
+  margin-bottom: 30px;
+  color: #C8E6C9;
+  font-size: 1.1em;
+}
+
+/* ===== Form Styling ===== */
+.contact-form-10 {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.contact-form-10 input,
+.contact-form-10 textarea {
+  padding: 12px;
+  border: 1px solid #A5D6A7;
+  border-radius: 8px;
+  font-size: 16px;
+  background: #0B3D2E;
+  color: #ffffff;
+}
+
+.contact-form-10 input::placeholder,
+.contact-form-10 textarea::placeholder {
+  color: #C8E6C9;
+}
+
+.btn-send-10 {
+  padding: 12px;
+  background: #4CAF50; /* Green button */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-send-10:hover {
+  background: #66BB6A;
+}
+
+/* ===== Static Icons Styling ===== */
+.contact-icon {
+  display: inline-block;
+  font-size: 32px;
+  margin: 10px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #ffffff;
+  transition: 0.3s;
+}
+.contact-icon.instagram,
+.contact-icon.whatsapp,
+.contact-icon.call {
+  font-size: 22px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #ffffff;
+  backdrop-filter: blur(8px); /* glassy blur effect */
+  -webkit-backdrop-filter: blur(8px); /* Safari support */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: 0.3s;
+}
+
+/* Individual icon colors with transparency */
+.contact-icon.instagram { background: rgba(255, 255, 255, 0.4); }
+.contact-icon.whatsapp { background: rgba(213, 244, 224, 0.4); }
+.contact-icon.call { background: rgba(201, 227, 255, 0.4); }
+
+/* Hover effect */
+.contact-icon:hover {
+  opacity: 0.9;
+  transform: scale(1.1);
+}
+
+/* Social science OPEN  */
+
+/* Social science CLOSE  */
+
+/*======================== Contact  PAGE OPEN =======================*/
+
+
+/*======================== Contact  PAGE CLOSE =======================*/

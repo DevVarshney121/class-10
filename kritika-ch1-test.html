@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 1 – माता का अंचल | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  1 – माता का अंचल - शिवपूजन सहाय(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘माता का अंचल’ पाठ के लेखक कौन हैं?",opts:["शिवपूजन सहाय","प्रेमचंद","जयशंकर प्रसाद","महादेवी वर्मा"],ans:0},
+ {q:"‘माता का अंचल’ किस विधा की रचना है?",opts:["संस्मरण","कहानी","निबंध","नाटक"],ans:0},
+ {q:"इस पाठ में लेखक किसके प्रति गहरी भावना व्यक्त करता है?",opts:["माँ के प्रति","पिता के प्रति","गुरु के प्रति","मित्र के प्रति"],ans:0},
+ {q:"‘अंचल’ शब्द का अर्थ क्या है?",opts:["ममता की छाया","घर","गहना","आँगन"],ans:0},
+ {q:"लेखक के बचपन का सबसे सुरक्षित स्थान क्या था?",opts:["माँ का अंचल","विद्यालय","खेल का मैदान","पुस्तकालय"],ans:0},
+ {q:"माँ का स्वभाव कैसा बताया गया है?",opts:["स्नेहमयी और त्यागी","क्रूर","स्वार्थी","कठोर"],ans:0},
+ {q:"पाठ का मुख्य भाव क्या है?",opts:["मातृत्व प्रेम","देशभक्ति","नारी स्वतंत्रता","समाज सुधार"],ans:0},
+ {q:"माँ बच्चे को किससे बचाती है?",opts:["सभी दुखों से","केवल बीमारी से","शिक्षा से","काम से"],ans:0},
+ {q:"लेखक के अनुसार माँ का स्थान क्या है?",opts:["सर्वोपरि","सामान्य","सीमित","निर्भर"],ans:0},
+ {q:"यह पाठ हमें क्या सिखाता है?",opts:["माँ के प्रेम का महत्व","धन का महत्व","अनुशासन","परिश्रम"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"लेखक को माँ के अंचल में क्या अनुभव होता था?",opts:["पूर्ण सुरक्षा","डर","अकेलापन","क्रोध"],ans:0},
+ {q:"माँ का प्रेम किस रूप में व्यक्त हुआ है?",opts:["त्याग और ममता","कठोर अनुशासन","डाँट","उपेक्षा"],ans:0},
+ {q:"लेखक माँ को क्यों महान मानता है?",opts:["उसके निस्वार्थ प्रेम के कारण","उसकी संपत्ति के कारण","उसकी शिक्षा के कारण","उसकी शक्ति के कारण"],ans:0},
+ {q:"माँ बच्चे की किन भावनाओं को समझती है?",opts:["सभी","कोई नहीं","केवल खुशी","केवल दुख"],ans:0},
+ {q:"पाठ का स्वर कैसा है?",opts:["भावनात्मक","व्यंग्यात्मक","आलोचनात्मक","हास्यपूर्ण"],ans:0},
+ {q:"लेखक के जीवन पर माँ का क्या प्रभाव पड़ा?",opts:["गहरा और स्थायी","नकारात्मक","अल्पकालिक","कोई नहीं"],ans:0},
+ {q:"माँ की तुलना किससे की गई है?",opts:["छाया से","सूरज से","पर्वत से","समुद्र से"],ans:0},
+ {q:"माँ का प्रेम कैसा होता है?",opts:["निस्वार्थ","स्वार्थी","सीमित","औपचारिक"],ans:0},
+ {q:"पाठ का उद्देश्य क्या है?",opts:["मातृत्व की महिमा बताना","कहानी सुनाना","उपदेश देना","मनोरंजन"],ans:0},
+ {q:"‘माता का अंचल’ शीर्षक क्यों सार्थक है?",opts:["क्योंकि माँ का अंचल सुरक्षा का प्रतीक है","क्योंकि यह स्थान का नाम है","क्योंकि यह घटना है","क्योंकि यह कल्पना है"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"लेखक का बचपन कैसा बताया गया है?",opts:["माँ के प्रेम से भरा","कठिन","दुखद","अकेला"],ans:0},
+ {q:"माँ का सबसे बड़ा गुण क्या है?",opts:["ममता","क्रोध","अनुशासन","कठोरता"],ans:0},
+ {q:"पाठ में माँ किस रूप में दिखाई देती है?",opts:["संरक्षक","शिक्षक","शासक","दर्शक"],ans:0},
+ {q:"माँ के बिना जीवन कैसा प्रतीत होता है?",opts:["असुरक्षित","आनंदमय","स्वतंत्र","सरल"],ans:0},
+ {q:"लेखक माँ के प्रेम को किससे बड़ा मानता है?",opts:["हर सुख से","धन से","ज्ञान से","सत्ता से"],ans:0},
+ {q:"पाठ का केन्द्रीय विचार क्या है?",opts:["माँ का प्रेम सर्वोच्च है","बचपन कठिन होता है","जीवन संघर्ष है","समाज कठोर है"],ans:0},
+ {q:"माँ बच्चे को क्या देती है?",opts:["निस्वार्थ प्रेम","डर","लालच","प्रतिस्पर्धा"],ans:0},
+ {q:"लेखक माँ को क्यों याद करता है?",opts:["उसके त्याग और स्नेह के कारण","उसकी डाँट के कारण","उसकी शिक्षा के कारण","उसकी सख्ती के कारण"],ans:0},
+ {q:"यह पाठ किसके लिए प्रेरणादायक है?",opts:["हर व्यक्ति के लिए","केवल बच्चों के लिए","केवल माताओं के लिए","केवल लेखकों के लिए"],ans:0},
+ {q:"पाठ से हमें क्या सीख मिलती है?",opts:["माँ का सम्मान करना चाहिए","धन कमाना चाहिए","नाम कमाना चाहिए","यात्रा करनी चाहिए"],ans:0}
+]
+
+];
+
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

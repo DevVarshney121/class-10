@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 9 – पद - सूरदास | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  9 – पद - सूरदास(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘पद’ पाठ के कवि कौन हैं?",opts:["सूरदास","तुलसीदास","कबीरदास","मीराबाई"],ans:0},
+ {q:"सूरदास किस भक्ति धारा के कवि हैं?",opts:["सगुण भक्ति","निर्गुण भक्ति","ज्ञान मार्ग","कर्म मार्ग"],ans:0},
+ {q:"सूरदास किस देवता के भक्त कवि हैं?",opts:["श्रीकृष्ण","राम","शिव","विष्णु"],ans:0},
+ {q:"सूरदास के पदों का मुख्य विषय क्या है?",opts:["कृष्ण भक्ति","देशभक्ति","प्रकृति","वीरता"],ans:0},
+ {q:"सूरदास के पदों में किस रूप का अधिक वर्णन है?",opts:["बाल कृष्ण","योगी कृष्ण","वीर कृष्ण","राजा कृष्ण"],ans:0},
+ {q:"सूरदास की भाषा क्या है?",opts:["ब्रजभाषा","अवधी","खड़ी बोली","संस्कृत"],ans:0},
+ {q:"सूरदास किस युग के कवि माने जाते हैं?",opts:["भक्तिकाल","रीतिकाल","आधुनिक काल","आदिकाल"],ans:0},
+ {q:"सूरदास के पदों में कौन-सा रस प्रमुख है?",opts:["वात्सल्य रस","वीर रस","करुण रस","रौद्र रस"],ans:0},
+ {q:"सूरदास की रचनाएँ किस ग्रंथ में संकलित हैं?",opts:["सूरसागर","रामचरितमानस","बीजक","गीतावली"],ans:0},
+ {q:"पदों में कवि की भावना कैसी है?",opts:["भक्तिपूर्ण और प्रेममयी","आक्रामक","तार्किक","व्यंग्यात्मक"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"सूरदास के पदों में यशोदा किस रूप में चित्रित हैं?",opts:["ममतामयी माता","कठोर माता","निर्दयी माता","उदास माता"],ans:0},
+ {q:"बाल कृष्ण की कौन-सी विशेषता पदों में उभरती है?",opts:["नटखटपन","क्रूरता","गंभीरता","वीरता"],ans:0},
+ {q:"सूरदास के पदों में किस भाव की प्रधानता है?",opts:["वात्सल्य भाव","शृंगार भाव","शांत भाव","वीर भाव"],ans:0},
+ {q:"सूरदास ने बाल कृष्ण के किस स्वभाव का वर्णन किया है?",opts:["माखन चोरी","तपस्या","युद्ध","राजकार्य"],ans:0},
+ {q:"पदों में कृष्ण का कौन-सा रूप मन मोह लेता है?",opts:["बाल सुलभ","राजसी","संन्यासी","वीर"],ans:0},
+ {q:"सूरदास की काव्य शैली कैसी है?",opts:["सरल और भावपूर्ण","कठिन और दुरूह","आक्रामक","व्यंग्यात्मक"],ans:0},
+ {q:"सूरदास के पद किस परंपरा से जुड़े हैं?",opts:["भक्ति परंपरा","दरबारी परंपरा","आधुनिक परंपरा","वैज्ञानिक परंपरा"],ans:0},
+ {q:"बाल कृष्ण के प्रति यशोदा का भाव क्या है?",opts:["ममता और स्नेह","भय","क्रोध","उपेक्षा"],ans:0},
+ {q:"सूरदास के पदों में किस लोक जीवन की झलक मिलती है?",opts:["ब्रज लोक जीवन","राजसी जीवन","नगर जीवन","वन जीवन"],ans:0},
+ {q:"सूरदास की रचनाओं का उद्देश्य क्या है?",opts:["भक्ति भाव जगाना","मनोरंजन","उपदेश","आलोचना"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"सूरदास के पदों में कृष्ण किस रूप में सर्वाधिक प्रिय हैं?",opts:["बालक के रूप में","योद्धा के रूप में","राजा के रूप में","तपस्वी के रूप में"],ans:0},
+ {q:"सूरदास के काव्य में किस रस की अभिव्यक्ति श्रेष्ठ मानी जाती है?",opts:["वात्सल्य रस","करुण रस","वीर रस","रौद्र रस"],ans:0},
+ {q:"पदों में माता यशोदा का मन क्यों मोहित हो जाता है?",opts:["कृष्ण की बाल लीलाओं से","कृष्ण के बल से","कृष्ण की बुद्धि से","कृष्ण की वीरता से"],ans:0},
+ {q:"सूरदास के पदों की भाषा क्यों प्रभावशाली है?",opts:["सरल और माधुर्यपूर्ण होने से","कठिन होने से","संस्कृतनिष्ठ होने से","आक्रामक होने से"],ans:0},
+ {q:"सूरदास की भक्ति किस प्रकार की है?",opts:["सगुण साकार भक्ति","निर्गुण भक्ति","ज्ञान भक्ति","कर्म भक्ति"],ans:0},
+ {q:"सूरदास के पदों में किस संस्कृति की झलक मिलती है?",opts:["ब्रज संस्कृति","मुगल संस्कृति","वैदिक संस्कृति","आधुनिक संस्कृति"],ans:0},
+ {q:"पदों में कृष्ण की बाल चेष्टाएँ क्या दर्शाती हैं?",opts:["निर्मल प्रेम","क्रूरता","चालाकी","अहंकार"],ans:0},
+ {q:"सूरदास को किस रस का सम्राट कहा जाता है?",opts:["वात्सल्य रस","शृंगार रस","वीर रस","शांत रस"],ans:0},
+ {q:"सूरदास की कविता किससे जुड़ी है?",opts:["भक्ति और प्रेम","राजनीति","युद्ध","दर्शन"],ans:0},
+ {q:"‘पद’ पाठ से हमें क्या सीख मिलती है?",opts:["ईश्वर से प्रेम और भक्ति","धन संग्रह","शक्ति प्राप्ति","युद्ध कौशल"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

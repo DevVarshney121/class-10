@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 10 – A timuph of Surgery| Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter 10 – A Triumph of Surgery (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+
+
+<script>
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"Who wrote 'A Triumph of Surgery'?",opts:["James Herriot","Ruskin Bond","R.K. Narayan","Anton Chekhov"],ans:0},
+ {q:"Who is Tricki?",opts:["A dog","A cat","A horse","A bird"],ans:0},
+ {q:"Who is Tricki’s owner?",opts:["Mrs Pumphrey","Mrs Hall","Mrs Packletide","Mrs Slater"],ans:0},
+ {q:"What kind of dog is Tricki?",opts:["Pekingese","Bulldog","German Shepherd","Labrador"],ans:0},
+ {q:"What problem was Tricki suffering from?",opts:["Overfeeding","Injury","Infection","Old age"],ans:0},
+ {q:"Who is the veterinary surgeon?",opts:["Dr Herriot","Dr Watson","Dr Holmes","Dr James"],ans:0},
+ {q:"What made Tricki ill?",opts:["Too much food and pampering","Cold weather","Accident","Poison"],ans:0},
+ {q:"What was Tricki’s condition at first?",opts:["Lethargic and obese","Active","Aggressive","Injured"],ans:0},
+ {q:"Mrs Pumphrey fed Tricki?",opts:["Rich food and sweets","Simple diet","Vegetables","Only milk"],ans:0},
+ {q:"Theme of the story?",opts:["Overindulgence is harmful","Courage","Greed","Adventure"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"Why did Dr Herriot take Tricki to his surgery?",opts:["For proper treatment","For fun","For training","For adoption"],ans:0},
+ {q:"What treatment did Tricki actually receive?",opts:["No food and exercise","Medicines","Surgery","Injection"],ans:0},
+ {q:"What helped Tricki recover?",opts:["Exercise and normal routine","Luxury","Medicines","Rest only"],ans:0},
+ {q:"How did Tricki behave after recovery?",opts:["Active and playful","Lazy","Aggressive","Weak"],ans:0},
+ {q:"Mrs Pumphrey thought Tricki was saved by?",opts:["Surgery","Magic","Food","Luck"],ans:0},
+ {q:"What did Mrs Pumphrey send to the hospital?",opts:["Eggs, wine and food","Money","Medicine","Clothes"],ans:0},
+ {q:"Dr Herriot shared food with?",opts:["Other dogs","Mrs Pumphrey","Staff","Cats"],ans:0},
+ {q:"Tricki’s recovery proves?",opts:["Simple living is healthy","Money buys health","Food is life","Doctors need magic"],ans:0},
+ {q:"Mrs Pumphrey represents?",opts:["Overaffectionate owners","Cruel people","Poor people","Strict parents"],ans:0},
+ {q:"Story tone is?",opts:["Humorous","Tragic","Serious","Sad"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"What mistake did Mrs Pumphrey make?",opts:["Overfeeding Tricki","Ignoring him","Beating him","Leaving him alone"],ans:0},
+ {q:"What cured Tricki completely?",opts:["Balanced diet and exercise","Medicine","Surgery","Love"],ans:0},
+ {q:"Why is the title ironic?",opts:["No real surgery was done","Dog was operated","Doctor failed","Owner helped"],ans:0},
+ {q:"Dr Herriot’s nature is?",opts:["Practical and kind","Greedy","Strict","Careless"],ans:0},
+ {q:"What lesson does the story teach?",opts:["Too much love is harmful","Wealth gives health","Pets need luxury","Doctors are magicians"],ans:0},
+ {q:"Tricki enjoyed staying with?",opts:["Other dogs","Mrs Pumphrey","Cats","Children"],ans:0},
+ {q:"Mrs Pumphrey believed Tricki needed?",opts:["Rich food","Exercise","Discipline","Training"],ans:0},
+ {q:"What changed Tricki’s lifestyle?",opts:["Discipline","Pampering","Medicine","Isolation"],ans:0},
+ {q:"The story criticises?",opts:["Overindulgence","Education","Poverty","Technology"],ans:0},
+ {q:"Ending of the story is?",opts:["Happy","Tragic","Suspenseful","Sad"],ans:0}
+]
+
+];
+
+let currentTest=0;
+
+//
+
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+
+
+</script>
+
+</body>
+</html>

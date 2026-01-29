@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 2 – The Thief’s Story| Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter 2 – The Thief’s Story (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"Who wrote 'The Thief’s Story'?",opts:["Ruskin Bond","R.K. Narayan","James Herriot","Anton Chekhov"],ans:0},
+ {q:"Who is the narrator of the story?",opts:["Hari Singh","Anil","The thief","A writer"],ans:0},
+ {q:"What is Hari Singh by profession?",opts:["A thief","A cook","A teacher","A servant"],ans:0},
+ {q:"Who is Anil?",opts:["A writer","A policeman","A businessman","A farmer"],ans:0},
+ {q:"Where does Hari Singh meet Anil?",opts:["A wrestling match","A market","A school","A railway station"],ans:0},
+ {q:"Why does Hari Singh change his name?",opts:["To avoid being caught","For fun","For fame","To impress Anil"],ans:0},
+ {q:"Anil lives a life of?",opts:["Simplicity","Luxury","Poverty","Discipline"],ans:0},
+ {q:"What work does Anil give Hari Singh?",opts:["Cooking","Writing","Teaching","Cleaning"],ans:0},
+ {q:"Hari Singh’s real intention was to?",opts:["Rob Anil","Help Anil","Learn writing","Become famous"],ans:0},
+ {q:"Theme of the story?",opts:["Trust and redemption","Adventure","Crime","Fear"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"Why does Anil trust Hari Singh?",opts:["Because of his innocence","Out of kindness","Because of fear","Due to police"],ans:1},
+ {q:"What does Hari Singh steal?",opts:["Six hundred rupees","A watch","Jewellery","Food"],ans:0},
+ {q:"Where does Hari Singh plan to go after theft?",opts:["Lucknow","Delhi","Mumbai","Kolkata"],ans:0},
+ {q:"What stops Hari Singh from leaving?",opts:["His conscience","Police","Fear of jail","Rain"],ans:0},
+ {q:"What does Hari Singh realise?",opts:["Trust is valuable","Money is power","Crime is fun","Life is easy"],ans:0},
+ {q:"What does Hari do with the stolen money?",opts:["Returns it","Spends it","Hides it","Loses it"],ans:0},
+ {q:"Anil knows about the theft because?",opts:["Notes were wet","Hari confessed","Police told him","Money was missing"],ans:0},
+ {q:"Anil’s reaction to the theft was?",opts:["Forgiving","Angry","Violent","Fearful"],ans:0},
+ {q:"What reward does Anil give Hari?",opts:["Education","Punishment","Money","Food"],ans:0},
+ {q:"The story highlights the power of?",opts:["Kindness","Fear","Wealth","Punishment"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"Hari Singh decides to return because?",opts:["He values trust","He fears police","He is sick","He is hungry"],ans:0},
+ {q:"What skill does Anil promise to teach Hari?",opts:["Writing","Fighting","Stealing","Cooking"],ans:0},
+ {q:"What change occurs in Hari?",opts:["He reforms","He becomes rich","He runs away","He is arrested"],ans:0},
+ {q:"Anil represents?",opts:["Trust and goodness","Law","Fear","Greed"],ans:0},
+ {q:"Hari Singh feels happy because?",opts:["He gets a chance to change","He gets money","He escapes","He wins"],ans:0},
+ {q:"The ending of the story is?",opts:["Hopeful","Tragic","Sad","Violent"],ans:0},
+ {q:"Why does Anil forgive Hari?",opts:["He believes in reform","He is weak","He fears loss","He is careless"],ans:0},
+ {q:"What does Hari value more at the end?",opts:["Education","Money","Fame","Power"],ans:0},
+ {q:"The story suggests education brings?",opts:["Dignity","Fear","Crime","Loss"],ans:0},
+ {q:"Overall message of the story?",opts:["Goodness can change people","Crime pays","Money matters","Trust is weakness"],ans:0}
+]
+
+];
+
+let currentTest=0;
+
+//
+
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+</body>
+</html>

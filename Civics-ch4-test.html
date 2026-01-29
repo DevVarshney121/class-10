@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 4: Political Parties (Civics) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(0,100,0,0.85),rgba(0,100,0,0.85)),
+  url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#006400;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#006400;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #006400;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#006400;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 4: Political Parties (Civics) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"What is a political party?", opts:["A group of people who come together to contest elections and hold power","A group of friends","A government organization","A religious group"], ans:0},
+{q:"Why do we need political parties?", opts:["To contest elections, form government, and make policies","To organize social events","To manage daily life","To promote entertainment"], ans:0},
+{q:"Which of the following is a function of political parties?", opts:["Forming public opinion","Selling goods","Teaching students","Building roads"], ans:0},
+{q:"In a democracy, political parties are?", opts:["Essential","Not necessary","Harmful","Only for dictatorships"], ans:0},
+{q:"What is a one-party system?", opts:["Only one party is allowed to rule","Multiple parties rule","No parties exist","Parties are banned"], ans:0},
+{q:"Which party is considered a national party in India?", opts:["Bharatiya Janata Party (BJP)","Any local party","Only Congress","No such thing"], ans:0},
+{q:"State parties are recognized by?", opts:["Election Commission","President","Prime Minister","Chief Minister"], ans:0},
+{q:"Political parties are classified into?", opts:["National, state, and registered parties","Only national","Only state","Only unregistered"], ans:0},
+{q:"What is the main challenge faced by political parties?", opts:["Lack of internal democracy","Too much democracy","No challenges","External interference only"], ans:0},
+{q:"How can political parties be reformed?", opts:["By making them more democratic and transparent","By banning them","By making them bigger","By ignoring them"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"The Election Commission recognizes a party as national if?", opts:["It secures at least 6% of votes in four states and wins 4 seats","It wins only one seat","It has no members","It is new"], ans:0},
+{q:"What is dynastic succession in political parties?", opts:["Leaders' family members becoming leaders","Elections for leaders","Random selection","No succession"], ans:0},
+{q:"Which of the following is not a function of political parties?", opts:["Providing entertainment","Contesting elections","Making laws","Forming government"], ans:0},
+{q:"In India, the number of political parties is?", opts:["More than 2000","Only 2","Only 1","None"], ans:0},
+{q:"What is a coalition government?", opts:["Government formed by alliance of parties","Government by one party","No government","Military government"], ans:0},
+{q:"The symbol of a political party is allotted by?", opts:["Election Commission","Party itself","Government","Voters"], ans:0},
+{q:"Political parties help in?", opts:["Aggregating interests","Dividing society","Ignoring issues","Promoting chaos"], ans:0},
+{q:"What is the role of opposition parties?", opts:["To criticize government and offer alternatives","To support government","To do nothing","To rule"], ans:0},
+{q:"Which party was the first to be recognized as a national party?", opts:["Indian National Congress","BJP","BSP","CPI"], ans:0},
+{q:"Political parties can be reformed by?", opts:["Regular elections within parties","Banning elections","Increasing corruption","Ignoring reforms"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"What is the minimum age to become a member of a political party?", opts:["18 years","16 years","21 years","No minimum"], ans:0},
+{q:"Which of the following is a state party?", opts:["Dravida Munnetra Kazhagam (DMK)","BJP","Congress","AAP"], ans:0},
+{q:"Political parties are funded by?", opts:["Members' contributions, donations, and government grants","Only government","Only foreign aid","No funding"], ans:0},
+{q:"What is the problem with criminalization in politics?", opts:["Leaders with criminal records","No leaders","Only honest leaders","No problem"], ans:0},
+{q:"The Supreme Court has suggested?", opts:["State funding of elections","Banning parties","No suggestions","Increasing donations"], ans:0},
+{q:"What is the difference between a national and state party?", opts:["National operates across country, state in one state","No difference","State is bigger","National is smaller"], ans:0},
+{q:"Political parties provide?", opts:["Leadership and direction to government","Entertainment","Education only","No direction"], ans:0},
+{q:"Which commission suggested reforms for political parties?", opts:["Law Commission","Election Commission","Finance Commission","Planning Commission"], ans:0},
+{q:"In a multi-party system,?", opts:["Many parties exist","Only one party","No parties","Parties are banned"], ans:0},
+{q:"Political parties are important for?", opts:["Democracy","Dictatorship","Monarchy","Oligarchy"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+
+    let isCorrect = false;
+    if(sel && sel.value==ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>Your Answer: <b>${textAns || 'No answer provided'}</b><br>✔ Correct Answer: <b>${correctText}</b>`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

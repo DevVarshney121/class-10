@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 8 – संस्कृति - भदंत आनंद कौसल्यायन  | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  8 – संस्कृति - भदंत आनंद कौसल्यायन (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘संस्कृति’ पाठ के लेखक कौन हैं?",opts:["भदंत आनंद कौसल्यायन","महावीर प्रसाद द्विवेदी","रामधारी सिंह दिनकर","अज्ञेय"],ans:0},
+ {q:"यह पाठ किस विधा से संबंधित है?",opts:["निबंध","कहानी","कविता","रेखाचित्र"],ans:0},
+ {q:"पाठ का मुख्य विषय क्या है?",opts:["संस्कृति का महत्व","धर्म","राजनीति","इतिहास"],ans:0},
+ {q:"लेखक के अनुसार संस्कृति का वास्तविक अर्थ क्या है?",opts:["मानवीय संस्कारों का विकास","भौतिक उन्नति","रीति-रिवाज","धन संग्रह"],ans:0},
+ {q:"संस्कृति का संबंध मुख्य रूप से किससे है?",opts:["मानव मूल्यों से","भोग-विलास से","वेशभूषा से","भाषा से"],ans:0},
+ {q:"लेखक किस धारणा का विरोध करता है?",opts:["संस्कृति को केवल परंपरा मानने का","संस्कृति के विकास का","शिक्षा का","ज्ञान का"],ans:0},
+ {q:"लेखक के अनुसार सच्ची संस्कृति क्या सिखाती है?",opts:["संयम और सहिष्णुता","भोग","सत्ता","प्रतिस्पर्धा"],ans:0},
+ {q:"निबंध में किस जीवन-दृष्टि पर ज़ोर दिया गया है?",opts:["मानवतावादी","भौतिकवादी","संकीर्ण","स्वार्थी"],ans:0},
+ {q:"संस्कृति का उद्देश्य क्या बताया गया है?",opts:["मनुष्य को श्रेष्ठ बनाना","धन कमाना","शक्ति प्राप्त करना","परंपरा निभाना"],ans:0},
+ {q:"यह पाठ हमें किस दिशा में सोचने को प्रेरित करता है?",opts:["मानव मूल्यों की ओर","भौतिक उन्नति की ओर","प्रतिस्पर्धा की ओर","सत्ता की ओर"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"लेखक के अनुसार संस्कृति और सभ्यता में क्या अंतर है?",opts:["संस्कृति आंतरिक, सभ्यता बाहरी है","दोनों समान हैं","सभ्यता श्रेष्ठ है","संस्कृति भौतिक है"],ans:0},
+ {q:"संस्कृति का विकास किससे होता है?",opts:["संस्कारों और आचरण से","धन से","शक्ति से","तकनीक से"],ans:0},
+ {q:"लेखक किस प्रकार की संस्कृति का समर्थन करता है?",opts:["मानवीय और नैतिक","भोगवादी","संकीर्ण","आडंबरपूर्ण"],ans:0},
+ {q:"संस्कृति का पतन कब होता है?",opts:["जब नैतिक मूल्य गिरते हैं","जब धन कम होता है","जब परंपरा टूटती है","जब तकनीक बढ़ती है"],ans:0},
+ {q:"लेखक के अनुसार शिक्षा का उद्देश्य क्या होना चाहिए?",opts:["संस्कृति का विकास","केवल रोजगार","प्रतियोगिता","प्रसिद्धि"],ans:0},
+ {q:"निबंध में किस प्रवृत्ति की आलोचना की गई है?",opts:["भौतिकवाद की","संवेदनशीलता की","करुणा की","सहनशीलता की"],ans:0},
+ {q:"संस्कृति का सही मापदंड क्या है?",opts:["मनुष्य का आचरण","भवन और वस्तुएँ","वेशभूषा","भाषा"],ans:0},
+ {q:"लेखक के अनुसार संस्कृति किससे जुड़ी होती है?",opts:["जीवन मूल्यों से","धन से","शक्ति से","राजनीति से"],ans:0},
+ {q:"निबंध की भाषा शैली कैसी है?",opts:["सरल और विचारपूर्ण","कठिन","व्यंग्यात्मक","आक्रामक"],ans:0},
+ {q:"लेखक का दृष्टिकोण कैसा है?",opts:["दार्शनिक और मानवतावादी","निराशावादी","कट्टर","तटस्थ"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"लेखक के अनुसार सच्ची संस्कृति का आधार क्या है?",opts:["नैतिकता","धन","शक्ति","प्रसिद्धि"],ans:0},
+ {q:"संस्कृति का उद्देश्य मनुष्य को क्या बनाना है?",opts:["संवेदनशील और विवेकशील","धनवान","शक्तिशाली","प्रसिद्ध"],ans:0},
+ {q:"लेखक किस संस्कृति को हानिकारक मानता है?",opts:["भोगवादी संस्कृति","मानवीय संस्कृति","नैतिक संस्कृति","संस्कारयुक्त संस्कृति"],ans:0},
+ {q:"संस्कृति का संबंध किससे नहीं है?",opts:["आडंबर से","मानवता से","संस्कार से","आचरण से"],ans:0},
+ {q:"लेखक के अनुसार संस्कृति का विकास किस दिशा में होना चाहिए?",opts:["मानव कल्याण की ओर","भौतिक सुख की ओर","प्रतिस्पर्धा की ओर","सत्ता की ओर"],ans:0},
+ {q:"निबंध में लेखक किस बात पर बल देता है?",opts:["आंतरिक विकास पर","बाहरी चमक पर","धन संचय पर","तकनीकी उन्नति पर"],ans:0},
+ {q:"संस्कृति और जीवन का संबंध कैसा बताया गया है?",opts:["अटूट","औपचारिक","अस्थायी","काल्पनिक"],ans:0},
+ {q:"यह पाठ आज के समय में क्यों प्रासंगिक है?",opts:["भौतिकवाद बढ़ रहा है","संस्कृति समाप्त हो गई है","शिक्षा नहीं है","परंपरा टूट गई है"],ans:0},
+ {q:"लेखक का मुख्य उद्देश्य क्या है?",opts:["संस्कृति का सही अर्थ समझाना","इतिहास बताना","धर्म प्रचार","राजनीति"],ans:0},
+ {q:"इस पाठ से हमें क्या सीख मिलती है?",opts:["संस्कृति का विकास आचरण से होता है","धन ही संस्कृति है","परंपरा ही सब कुछ है","सभ्यता ही पर्याप्त है"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

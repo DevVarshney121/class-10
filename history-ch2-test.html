@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 2: Nationalism in India (History) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(0,100,0,0.85),rgba(0,100,0,0.85)),
+  url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#006400;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#006400;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #006400;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#006400;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 3: Nationalism in India (History) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+  <button onclick="loadTest(3)">Test 4</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"The First World War created the conditions for the growth of Indian nationalism because?", opts:["It led to economic hardships and increased defense expenditure","It brought prosperity","It reduced taxes","It ended British rule"], ans:0},
+{q:"Who founded the All India Muslim League?", opts:["Alluri Sitarama Raju","Muhammad Ali Jinnah","Sardar Vallabhbhai Patel","Rajguru"], ans:1},
+{q:"The Rowlatt Act was passed in?", opts:["1919","1920","1918","1921"], ans:0},
+{q:"The Jallianwala Bagh massacre took place in?", opts:["1919","1920","1918","1922"], ans:0},
+{q:"The Khilafat movement was led by?", opts:["Mahatma Gandhi","Ali Brothers","Sardar Vallabhbhai Patel","Rajguru"], ans:1},
+{q:"The Non-Cooperation Movement was launched in?", opts:["1920","1919","1921","1922"], ans:0},
+{q:"The Chauri Chaura incident led to?", opts:["Withdrawal of the Non-Cooperation Movement","Success of the movement","Formation of Swaraj Party","Partition of India"], ans:0},
+{q:"The Swaraj Party was formed by?", opts:["C. Rajagopalachari and Sardar Vallabhbhai Patel","Mahatma Gandhi","Ali Brothers","Rajguru"], ans:0},
+{q:"The Civil Disobedience Movement began with?", opts:["The Dandi March","Jallianwala Bagh","Chauri Chaura","Khilafat"], ans:0},
+{q:"The Gandhi-Irwin Pact was signed in?", opts:["1931","1930","1929","1932"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"The Poona Pact was signed between?", opts:["Gandhi and Ambedkar","Gandhi and Jinnah","Nehru and Patel","Bose and Gandhi"], ans:0},
+{q:"The Quit India Movement was launched in?", opts:["1942","1940","1941","1943"], ans:0},
+{q:"Who was the leader of the Indian National Army?", opts:["Subhas Chandra Bose","Mahatma Gandhi","Sardar Vallabhbhai Patel","Rajguru"], ans:0},
+{q:"The Lahore Session of Congress in 1929 demanded?", opts:["Purna Swaraj","Dominion Status","Partition","Khilafat"], ans:0},
+{q:"The Salt March was a protest against?", opts:["Salt tax","Rowlatt Act","Simon Commission","Partition"], ans:0},
+{q:"The Simon Commission was boycotted because?", opts:["It had no Indian members","It was fair","It included Indians","It was delayed"], ans:0},
+{q:"The Bardoli Satyagraha was led by?", opts:["Sardar Vallabhbhai Patel","Mahatma Gandhi","Rajguru","Ali Brothers"], ans:0},
+{q:"The Alluri Sitarama Raju led a tribal uprising in?", opts:["Andhra Pradesh","Gujarat","Punjab","Bengal"], ans:0},
+{q:"The Karachi Session of Congress in 1931 adopted?", opts:["Fundamental Rights","Purna Swaraj","Quit India","Non-Cooperation"], ans:0},
+{q:"The Second World War affected Indian nationalism by?", opts:["Increasing economic hardships and demand for independence","Bringing peace","Reducing taxes","Ending colonialism"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"The Partition of Bengal in 1905 was done by?", opts:["Lord Curzon","Lord Irwin","Lord Kitchener","Lord Dalhousie"], ans:0},
+{q:"The Swadeshi Movement was a response to?", opts:["Partition of Bengal","Rowlatt Act","Simon Commission","Salt Tax"], ans:0},
+{q:"The Home Rule League was started by?", opts:["Bal Gangadhar Tilak and Annie Besant","Mahatma Gandhi","Sardar Vallabhbhai Patel","Rajguru"], ans:0},
+{q:"The Lucknow Pact was signed in?", opts:["1916","1915","1917","1918"], ans:0},
+{q:"The Montagu-Chelmsford Reforms introduced?", opts:["Dyarchy","Purna Swaraj","Quit India","Non-Cooperation"], ans:0},
+{q:"The Jallianwala Bagh massacre was ordered by?", opts:["General Dyer","Lord Irwin","Lord Curzon","Lord Kitchener"], ans:0},
+{q:"The Khilafat Committee was formed to?", opts:["Support the Ottoman Caliph","Oppose British rule","Demand Swaraj","Boycott elections"], ans:0},
+{q:"The Civil Disobedience Movement was suspended due to?", opts:["Gandhi-Irwin Pact","Chauri Chaura","Jallianwala Bagh","Partition"], ans:0},
+{q:"The Round Table Conferences were held to?", opts:["Discuss constitutional reforms","Demand independence","Form INA","Launch movements"], ans:0},
+{q:"The Cripps Mission proposed?", opts:["Dominion Status after the war","Immediate independence","Partition","Quit India"], ans:0}
+],
+
+/* ================= TEST 4 ================= */
+[
+{q:"The Indian National Congress was founded in?", opts:["1885","1886","1884","1887"], ans:0},
+{q:"The Moderates in Congress believed in?", opts:["Constitutional methods","Revolutionary methods","Armed struggle","Boycott"], ans:0},
+{q:"The Extremists in Congress were led by?", opts:["Bal Gangadhar Tilak","Gopal Krishna Gokhale","Mahatma Gandhi","Sardar Vallabhbhai Patel"], ans:0},
+{q:"The Surat Split occurred in?", opts:["1907","1906","1908","1909"], ans:0},
+{q:"The Bengal Partition was annulled in?", opts:["1911","1910","1912","1913"], ans:0},
+{q:"The Champaran Satyagraha was related to?", opts:["Indigo planters","Salt tax","Khilafat","Partition"], ans:0},
+{q:"The Kheda Satyagraha was for?", opts:["Relief from taxes","Salt tax","Khilafat","Partition"], ans:0},
+{q:"The Ahmedabad Mill Strike was led by?", opts:["Mahatma Gandhi","Sardar Vallabhbhai Patel","Rajguru","Ali Brothers"], ans:0},
+{q:"The Hindustan Socialist Republican Association was formed by?", opts:["Sardar Bhagat Singh, Rajguru, Sukhdev","Mahatma Gandhi","Subhas Chandra Bose","Ali Brothers"], ans:0},
+{q:"The Government of India Act 1935 provided for?", opts:["Provincial autonomy","Purna Swaraj","Quit India","Non-Cooperation"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+
+    let isCorrect = false;
+    if(sel && sel.value==ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>Your Answer: <b>${textAns || 'No answer provided'}</b><br>✔ Correct Answer: <b>${correctText}</b>`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

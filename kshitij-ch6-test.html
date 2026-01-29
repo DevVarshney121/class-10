@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 6 – स्त्री शिक्षा के विरोधी कुतर्कों का खंडन - महावीर प्रसाद द्विवेदी| Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  6 – स्त्री शिक्षा के विरोधी कुतर्कों का खंडन - महावीर प्रसाद द्विवेदी(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘स्त्री शिक्षा के विरोधी कुतर्कों का खंडन’ के लेखक कौन हैं?",opts:["महावीर प्रसाद द्विवेदी","भारतेंदु हरिश्चंद्र","रामचंद्र शुक्ल","हजारीप्रसाद द्विवेदी"],ans:0},
+ {q:"यह पाठ किस विधा से संबंधित है?",opts:["निबंध","कहानी","कविता","नाटक"],ans:0},
+ {q:"इस निबंध का मुख्य विषय क्या है?",opts:["स्त्री शिक्षा का समर्थन","पुरुष शिक्षा","धार्मिक शिक्षा","तकनीकी शिक्षा"],ans:0},
+ {q:"लेखक किनका खंडन करता है?",opts:["स्त्री शिक्षा के विरोधी तर्कों का","पाश्चात्य शिक्षा का","धर्म का","पुरुषों का"],ans:0},
+ {q:"लेखक के अनुसार स्त्री शिक्षा समाज के लिए क्यों आवश्यक है?",opts:["समाज के विकास के लिए","केवल नौकरी के लिए","मनोरंजन के लिए","प्रतिस्पर्धा के लिए"],ans:0},
+ {q:"स्त्री शिक्षा के विरोधी किस आधार पर तर्क देते थे?",opts:["परंपरा और अज्ञान के आधार पर","वैज्ञानिक आधार पर","आर्थिक आधार पर","नैतिक आधार पर"],ans:0},
+ {q:"लेखक स्त्री को किस रूप में देखता है?",opts:["समाज की आधारशिला","केवल गृहिणी","कमज़ोर","आश्रित"],ans:0},
+ {q:"निबंध में लेखक किस मानसिकता की आलोचना करता है?",opts:["पुरुषप्रधान सोच","नारी सशक्तिकरण","आधुनिकता","शिक्षा"],ans:0},
+ {q:"लेखक के अनुसार शिक्षित स्त्री कैसी होती है?",opts:["समझदार और विवेकशील","अहंकारी","असंस्कारी","विद्रोही"],ans:0},
+ {q:"यह पाठ किस मूल्य को बढ़ावा देता है?",opts:["समानता","असमानता","परंपरावाद","संकीर्णता"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"लेखक के अनुसार अशिक्षित स्त्री का प्रभाव किस पर पड़ता है?",opts:["पूरे परिवार पर","केवल स्वयं पर","केवल बच्चों पर","समाज पर नहीं"],ans:0},
+ {q:"स्त्री शिक्षा के विरोधी कौन-सा भय दिखाते थे?",opts:["स्त्रियाँ बिगड़ जाएँगी","समाज सुधरेगा","परिवार मजबूत होगा","संस्कार बढ़ेंगे"],ans:0},
+ {q:"लेखक ऐसे भय को क्या मानता है?",opts:["निराधार","सत्य","वैज्ञानिक","आवश्यक"],ans:0},
+ {q:"लेखक के अनुसार शिक्षा से स्त्री में क्या विकास होता है?",opts:["विवेक और समझ का","अहंकार का","आलस्य का","स्वार्थ का"],ans:0},
+ {q:"निबंध में लेखक किस प्रकार की भाषा का प्रयोग करता है?",opts:["तर्कपूर्ण और प्रभावशाली","कठिन","भावुक","काव्यात्मक"],ans:0},
+ {q:"लेखक स्त्री-पुरुष संबंध को कैसे देखता है?",opts:["समानता के आधार पर","श्रेष्ठ-निम्न के रूप में","संघर्ष के रूप में","प्रतिस्पर्धा के रूप में"],ans:0},
+ {q:"स्त्री शिक्षा का विरोध करने वालों की सोच कैसी बताई गई है?",opts:["संकीर्ण","प्रगतिशील","उदार","वैज्ञानिक"],ans:0},
+ {q:"लेखक के अनुसार शिक्षित माता कैसी संतान तैयार करती है?",opts:["संस्कारी और जागरूक","कमज़ोर","अनुशासनहीन","स्वार्थी"],ans:0},
+ {q:"यह निबंध किस युग की सामाजिक समस्या को दर्शाता है?",opts:["औपनिवेशिक भारत","आधुनिक भारत","वैदिक युग","भविष्य"],ans:0},
+ {q:"लेखक का दृष्टिकोण कैसा है?",opts:["प्रगतिशील और सुधारवादी","रूढ़िवादी","निराशावादी","तटस्थ"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"लेखक के अनुसार स्त्री शिक्षा से समाज को क्या लाभ है?",opts:["संपूर्ण समाज का विकास","केवल आर्थिक लाभ","केवल व्यक्तिगत लाभ","कोई लाभ नहीं"],ans:0},
+ {q:"निबंध का उद्देश्य क्या है?",opts:["स्त्री शिक्षा का समर्थन करना","परंपरा बचाना","धर्म प्रचार","राजनीति"],ans:0},
+ {q:"लेखक किस प्रकार के तर्क प्रस्तुत करता है?",opts:["तार्किक और तथ्यपूर्ण","भावनात्मक","काल्पनिक","व्यंग्यात्मक"],ans:0},
+ {q:"स्त्री शिक्षा के विरोध को लेखक किससे जोड़ता है?",opts:["अज्ञान और भय से","धर्म से","संस्कार से","विज्ञान से"],ans:0},
+ {q:"लेखक के अनुसार स्त्री शिक्षा का प्रभाव किस पर पड़ता है?",opts:["राष्ट्र पर","केवल स्त्री पर","केवल परिवार पर","केवल पुरुष पर"],ans:0},
+ {q:"निबंध में लेखक किस सामाजिक बुराई पर प्रहार करता है?",opts:["लैंगिक भेदभाव","गरीबी","भ्रष्टाचार","अशिक्षा"],ans:0},
+ {q:"लेखक का लेखन-शैली कैसी है?",opts:["सरल, स्पष्ट और तर्कयुक्त","जटिल","कठोर","काव्यात्मक"],ans:0},
+ {q:"यह निबंध पाठक को किस दिशा में सोचने को प्रेरित करता है?",opts:["नारी शिक्षा और समानता","परंपरा पालन","अंधविश्वास","भय"],ans:0},
+ {q:"महावीर प्रसाद द्विवेदी किस आंदोलन से जुड़े थे?",opts:["साहित्यिक और सामाजिक सुधार","राजनीतिक आंदोलन","धार्मिक आंदोलन","किसान आंदोलन"],ans:0},
+ {q:"इस पाठ से हमें क्या सीख मिलती है?",opts:["शिक्षा सबके लिए समान होनी चाहिए","स्त्री को शिक्षित नहीं करना चाहिए","परंपरा सर्वोपरि है","परिवर्तन आवश्यक नहीं"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

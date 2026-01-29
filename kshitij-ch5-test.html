@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 5 – एक कहानी यह भी - मन्नू भंडारी| Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  5 –  एक कहानी यह भी - मन्नू भंडारी (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘एक कहानी यह भी’ पाठ की लेखिका कौन हैं?",opts:["मन्नू भंडारी","महादेवी वर्मा","उषा प्रियंवदा","कृष्णा सोबती"],ans:0},
+ {q:"यह पाठ किस विधा से संबंधित है?",opts:["आत्मकथात्मक निबंध","कहानी","रेखाचित्र","संस्मरण"],ans:0},
+ {q:"इस पाठ में लेखिका ने किस विषय पर प्रकाश डाला है?",opts:["नारी जीवन और संघर्ष","देशभक्ति","प्रकृति","बाल जीवन"],ans:0},
+ {q:"लेखिका का बचपन कैसा बताया गया है?",opts:["संघर्षपूर्ण","सुखमय","राजसी","लापरवाह"],ans:0},
+ {q:"लेखिका के व्यक्तित्व पर सबसे अधिक प्रभाव किसका पड़ा?",opts:["परिवार का","विद्यालय का","मित्रों का","समाज का"],ans:0},
+ {q:"पाठ का केंद्रीय भाव क्या है?",opts:["नारी की आत्मचेतना","धन की महत्ता","शिक्षा","संघर्ष"],ans:0},
+ {q:"लेखिका ने अपने जीवन को किस रूप में प्रस्तुत किया है?",opts:["ईमानदारी और सच्चाई से","कल्पना के रूप में","आदर्श रूप में","नाटकीय रूप में"],ans:0},
+ {q:"इस रचना में कौन-सा भाव प्रमुख है?",opts:["संघर्ष और आत्मविश्लेषण","रोमांच","व्यंग्य","हास्य"],ans:0},
+ {q:"लेखिका समाज की किस प्रवृत्ति की आलोचना करती है?",opts:["नारी भेदभाव","गरीबी","अशिक्षा","राजनीति"],ans:0},
+ {q:"पाठ हमें क्या सिखाता है?",opts:["आत्मसंघर्ष से सीख","भाग्य पर भरोसा","धन संग्रह","समाज से दूर रहना"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"लेखिका के अनुसार जीवन को समझने का सही तरीका क्या है?",opts:["स्वयं का अनुभव","उपदेश","पुस्तक ज्ञान","दूसरों की नकल"],ans:0},
+ {q:"लेखिका के जीवन में कठिनाइयों का कारण क्या था?",opts:["पारिवारिक और सामाजिक दबाव","आलस्य","अशिक्षा","धन की कमी"],ans:0},
+ {q:"रचना में लेखिका किस मानसिक स्थिति को दर्शाती है?",opts:["द्वंद्व और आत्मसंघर्ष","आनंद","उदासीनता","क्रोध"],ans:0},
+ {q:"पाठ में स्त्री की स्थिति कैसी दिखाई गई है?",opts:["संघर्षरत","सशक्त","स्वतंत्र","निश्चिंत"],ans:0},
+ {q:"लेखिका किस मूल्य को सबसे अधिक महत्व देती है?",opts:["स्वाभिमान","धन","सत्ता","लोकप्रियता"],ans:0},
+ {q:"इस पाठ की भाषा शैली कैसी है?",opts:["सरल, सहज और भावनात्मक","कठिन","आक्रामक","व्यंग्यात्मक"],ans:0},
+ {q:"लेखिका आत्मकथा लिखने का उद्देश्य क्या बताती है?",opts:["सच्चाई प्रस्तुत करना","प्रसिद्धि पाना","मनोरंजन","आलोचना"],ans:0},
+ {q:"पाठ में लेखिका का दृष्टिकोण कैसा है?",opts:["ईमानदार और आत्मविश्लेषणात्मक","निराशावादी","कट्टर","तटस्थ"],ans:0},
+ {q:"‘एक कहानी यह भी’ शीर्षक से क्या संकेत मिलता है?",opts:["जीवन की अनकही सच्चाई","काल्पनिक कथा","ऐतिहासिक घटना","मनोरंजन"],ans:0},
+ {q:"यह पाठ पाठक पर कैसा प्रभाव डालता है?",opts:["सोचने पर मजबूर करता है","हँसाता है","डराता है","उदास करता है"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"लेखिका अपने जीवन अनुभवों को क्यों साझा करती है?",opts:["दूसरों को सीख देने के लिए","आत्मप्रशंसा के लिए","मनोरंजन के लिए","आलोचना के लिए"],ans:0},
+ {q:"पाठ में नारी जीवन की सबसे बड़ी समस्या क्या दिखाई गई है?",opts:["स्वतंत्रता का अभाव","शिक्षा की कमी","धन की कमी","स्वास्थ्य"],ans:0},
+ {q:"लेखिका के अनुसार आत्मसंघर्ष का परिणाम क्या होता है?",opts:["आत्मबोध","हताशा","क्रोध","पलायन"],ans:0},
+ {q:"यह रचना किस प्रकार की सच्चाई प्रस्तुत करती है?",opts:["व्यक्तिगत और सामाजिक","काल्पनिक","ऐतिहासिक","राजनीतिक"],ans:0},
+ {q:"लेखिका समाज से क्या अपेक्षा करती है?",opts:["समझ और संवेदनशीलता","अनुशासन","आज्ञाकारिता","चुप्पी"],ans:0},
+ {q:"निबंध में लेखिका का स्वर कैसा है?",opts:["संवेदनशील और आत्मीय","कटु","व्यंग्यात्मक","उदासीन"],ans:0},
+ {q:"‘एक कहानी यह भी’ में ‘यह भी’ शब्द किस ओर संकेत करता है?",opts:["जीवन का दूसरा पक्ष","कल्पना","भविष्य","अतीत"],ans:0},
+ {q:"पाठ में लेखिका का आत्मविश्वास किससे झलकता है?",opts:["सच कहने की हिम्मत से","धन से","शिक्षा से","सत्ता से"],ans:0},
+ {q:"यह पाठ किस वर्ग के लिए प्रेरणादायक है?",opts:["नारी वर्ग","बाल वर्ग","धनी वर्ग","राजनीतिक वर्ग"],ans:0},
+ {q:"इस पाठ से हमें क्या सीख मिलती है?",opts:["स्वयं से ईमानदार रहना","समाज से डरना","संघर्ष से भागना","चुप रहना"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

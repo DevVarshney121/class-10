@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter  2 – जॉर्ज पंचम की नाक - कमलेश्वर| Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter 2 - जॉर्ज पंचम की नाक - कमलेश्वर (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘जॉर्ज पंचम की नाक’ पाठ के लेखक कौन हैं?",opts:["कमलेश्वर","हरिशंकर परसाई","शरद जोशी","भीष्म साहनी"],ans:0},
+ {q:"‘जॉर्ज पंचम की नाक’ किस विधा की रचना है?",opts:["व्यंग्य","कहानी","निबंध","नाटक"],ans:0},
+ {q:"यह पाठ किस व्यवस्था पर व्यंग्य करता है?",opts:["औपनिवेशिक मानसिकता","शिक्षा व्यवस्था","परिवार व्यवस्था","धार्मिक व्यवस्था"],ans:0},
+ {q:"जॉर्ज पंचम कौन था?",opts:["अंग्रेज़ों का राजा","भारतीय नेता","स्वतंत्रता सेनानी","लेखक"],ans:0},
+ {q:"नाक किसका प्रतीक है?",opts:["अहंकार और सत्ता","सौंदर्य","गरीबी","साहस"],ans:0},
+ {q:"पाठ में किस मानसिकता की आलोचना की गई है?",opts:["गुलाम मानसिकता","क्रांतिकारी","वैज्ञानिक","आध्यात्मिक"],ans:0},
+ {q:"जॉर्ज पंचम की मूर्ति कहाँ स्थापित थी?",opts:["भारत में","इंग्लैंड में","फ्रांस में","अमेरिका में"],ans:0},
+ {q:"व्यंग्य का मुख्य उद्देश्य क्या है?",opts:["सामाजिक सच्चाई उजागर करना","मनोरंजन","इतिहास बताना","प्रशंसा करना"],ans:0},
+ {q:"लेखक किस बात पर कटाक्ष करता है?",opts:["अंग्रेज़ी शासन की पूजा पर","गरीबी पर","शिक्षा पर","धर्म पर"],ans:0},
+ {q:"पाठ का स्वर कैसा है?",opts:["तीखा और व्यंग्यात्मक","भावुक","रोमांटिक","दुखद"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"जॉर्ज पंचम की नाक टूटने का कारण क्या था?",opts:["उपेक्षा और समय","युद्ध","भूकंप","क्रांति"],ans:0},
+ {q:"नाक टूटने की घटना क्या दर्शाती है?",opts:["सत्ता के पतन को","शक्ति की वृद्धि","सम्मान","विकास"],ans:0},
+ {q:"पाठ में किस वर्ग की मानसिकता उजागर होती है?",opts:["शासक वर्ग की","मजदूर वर्ग की","किसान वर्ग की","छात्र वर्ग की"],ans:0},
+ {q:"लेखक ने नाक को क्यों केंद्र में रखा?",opts:["प्रतीकात्मक व्यंग्य के लिए","सौंदर्य वर्णन के लिए","इतिहास बताने के लिए","कहानी सजाने के लिए"],ans:0},
+ {q:"ब्रिटिश शासन के प्रति लोगों का रवैया कैसा दिखाया गया है?",opts:["अंधभक्ति वाला","विरोधी","तटस्थ","क्रांतिकारी"],ans:0},
+ {q:"यह पाठ किस काल की याद दिलाता है?",opts:["औपनिवेशिक काल","वैदिक काल","मुगल काल","आधुनिक काल"],ans:0},
+ {q:"व्यंग्य का असर कैसा है?",opts:["तीखा और प्रभावशाली","हल्का","भावनात्मक","निरर्थक"],ans:0},
+ {q:"लेखक का दृष्टिकोण कैसा है?",opts:["आलोचनात्मक","प्रशंसात्मक","निष्पक्ष","भावुक"],ans:0},
+ {q:"पाठ में किस प्रवृत्ति पर चोट की गई है?",opts:["पराधीनता स्वीकार करने की","स्वतंत्रता","देशभक्ति","संघर्ष"],ans:0},
+ {q:"‘नाक’ शब्द यहाँ किस अर्थ में प्रयुक्त है?",opts:["सम्मान और सत्ता","शारीरिक अंग","सौंदर्य","बीमारी"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"‘जॉर्ज पंचम की नाक’ का केंद्रीय विचार क्या है?",opts:["गुलामी की मानसिकता पर व्यंग्य","इतिहास वर्णन","राजाओं की प्रशंसा","सांस्कृतिक कथा"],ans:0},
+ {q:"लेखक किस सोच को बदलने की प्रेरणा देता है?",opts:["अंधभक्ति की","देशभक्ति की","धार्मिक","पारिवारिक"],ans:0},
+ {q:"नाक टूटने के बाद भी मूर्ति का महत्व क्यों दिखाया गया?",opts:["मानसिक गुलामी के कारण","कला के कारण","धन के कारण","परंपरा के कारण"],ans:0},
+ {q:"यह पाठ पाठक को क्या सोचने पर मजबूर करता है?",opts:["स्वतंत्र सोच पर","इतिहास याद करने पर","मनोरंजन पर","भावुकता पर"],ans:0},
+ {q:"कमलेश्वर किस शैली के लेखक हैं?",opts:["व्यंग्यात्मक","आदर्शवादी","रोमांटिक","आध्यात्मिक"],ans:0},
+ {q:"पाठ में हास्य किस रूप में है?",opts:["कटु व्यंग्य के रूप में","हल्के मज़ाक के रूप में","बाल हास्य","रोमांटिक"],ans:0},
+ {q:"लेखक का उद्देश्य क्या है?",opts:["सामाजिक चेतना जगाना","कहानी कहना","इतिहास पढ़ाना","मनोरंजन"],ans:0},
+ {q:"यह पाठ आज भी प्रासंगिक क्यों है?",opts:["मानसिक गुलामी अब भी मौजूद है","इतिहास वही है","मूर्तियाँ वही हैं","राजा वही हैं"],ans:0},
+ {q:"पाठ किस भावना को चुनौती देता है?",opts:["अंग्रेज़ी शासन की प्रशंसा","स्वतंत्रता","सम्मान","साहस"],ans:0},
+ {q:"इस पाठ से हमें क्या सीख मिलती है?",opts:["स्वाभिमान बनाए रखना चाहिए","शक्ति की पूजा करनी चाहिए","इतिहास भूल जाना चाहिए","परंपरा निभानी चाहिए"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

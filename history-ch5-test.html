@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 5: Print Culture and the Modern World (History) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(0,100,0,0.85),rgba(0,100,0,0.85)),
+  url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#006400;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#006400;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #006400;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#006400;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 5: Print Culture and the Modern World (History) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+  <button onclick="loadTest(3)">Test 4</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"The printing press was invented by?", opts:["Johannes Gutenberg","Christopher Columbus","Leonardo da Vinci","Galileo"], ans:0},
+{q:"The first book printed by Gutenberg was?", opts:["The Bible","The Quran","The Vedas","The Iliad"], ans:0},
+{q:"Print culture in Europe led to?", opts:["The Reformation","The Renaissance","The Enlightenment","All of the above"], ans:3},
+{q:"The Vernacular Press Act was passed in?", opts:["1878","1857","1885","1905"], ans:0},
+{q:"The first printed book in India was?", opts:["Bhagavad Gita","Ramayana","Constitution of India","None of the above"], ans:3},
+{q:"The printing press helped in?", opts:["Spreading ideas quickly","Slowing down communication","Increasing illiteracy","None of the above"], ans:0},
+{q:"The impact of print on women was?", opts:["They became more educated","They were excluded","No change","They lost rights"], ans:0},
+{q:"The novel as a form of literature emerged due to?", opts:["Print culture","Oral traditions","Television","Radio"], ans:0},
+{q:"The Penny magazines were?", opts:["Cheap newspapers","Expensive books","Only for rich","None of the above"], ans:0},
+{q:"Print culture challenged?", opts:["Oral traditions","Written traditions","Both","None"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"The earliest kind of print technology was?", opts:["Block printing","Offset printing","Digital printing","None"], ans:0},
+{q:"The Chinese invention of paper was around?", opts:["2nd century BCE","1st century CE","5th century CE","10th century CE"], ans:0},
+{q:"The printing press in Europe was first used for?", opts:["Religious texts","Newspapers","Novels","Scientific books"], ans:0},
+{q:"The Index was a list of?", opts:["Prohibited books","Allowed books","New books","Old books"], ans:0},
+{q:"The Grimm brothers collected?", opts:["Fairy tales","Scientific facts","Historical events","Political news"], ans:0},
+{q:"The print culture in India was introduced by?", opts:["Portuguese","Dutch","British","French"], ans:0},
+{q:"The first Indian newspaper was?", opts:["Bengal Gazette","Times of India","Hindustan Times","The Hindu"], ans:0},
+{q:"The Vernacular Press Act aimed to?", opts:["Curb Indian newspapers","Promote Indian newspapers","Ban English newspapers","None"], ans:0},
+{q:"The print culture led to?", opts:["Rise of nationalism","Fall of nationalism","No change","Division"], ans:0},
+{q:"The modern novel in India was influenced by?", opts:["British literature","French literature","German literature","None"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"The movable type printing was developed in?", opts:["China","Korea","Europe","India"], ans:0},
+{q:"The print revolution in Europe began in?", opts:["15th century","16th century","17th century","18th century"], ans:0},
+{q:"The Martin Luther's 95 Theses were?", opts:["Printed and circulated","Handwritten","Oral","None"], ans:0},
+{q:"The print culture helped in?", opts:["Standardizing languages","Diversifying languages","No change","Confusing languages"], ans:0},
+{q:"The first weekly magazine in India was?", opts:["Digdarshan","Samachar Darpan","Bengal Gazette","None"], ans:0},
+{q:"The print culture in colonial India was?", opts:["Controlled by British","Free","Only in English","None"], ans:0},
+{q:"The role of print in the French Revolution was?", opts:["Spreading revolutionary ideas","Suppressing ideas","No role","Negative"], ans:0},
+{q:"The print culture affected?", opts:["Education and literacy","Illiteracy","No change","Decrease in education"], ans:0},
+{q:"The serialized novels were popular because?", opts:["Cheap and accessible","Expensive","Only for rich","None"], ans:0},
+{q:"The print culture in the modern world is?", opts:["Digital now","Only print","Declining","None"], ans:0}
+],
+
+/* ================= TEST 4 ================= */
+[
+{q:"The invention of the printing press led to?", opts:["Mass production of books","Handwritten books only","No books","Expensive books"], ans:0},
+{q:"The print culture in Europe was controlled by?", opts:["Church and state","Only church","Only state","No control"], ans:0},
+{q:"The print culture helped in the spread of?", opts:["Scientific ideas","Only religious ideas","Only political ideas","None"], ans:0},
+{q:"The first printed newspapers appeared in?", opts:["17th century","15th century","18th century","19th century"], ans:0},
+{q:"The print culture in India faced?", opts:["Censorship","Freedom","No issues","Promotion"], ans:0},
+{q:"The role of print in nationalism was?", opts:["Unifying people","Dividing people","No role","Negative"], ans:0},
+{q:"The print culture influenced?", opts:["Literature and education","Only science","Only art","None"], ans:0},
+{q:"The transition from oral to print culture was?", opts:["Gradual","Sudden","No transition","Reversed"], ans:0},
+{q:"The print culture in the 20th century saw?", opts:["Rise of magazines and comics","Only books","No change","Decline"], ans:0},
+{q:"The modern print culture includes?", opts:["Digital printing","Only manual","No print","None"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+
+    let isCorrect = false;
+    if(sel && sel.value==ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>Your Answer: <b>${textAns || 'No answer provided'}</b><br>✔ Correct Answer: <b>${correctText}</b>`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 7: Lifelines of National Economy (Geography) | Class 10</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body {
+  background: linear-gradient(135deg, #026409 0%, #1c543a 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.container {
+  background: #ffffff;
+  max-width: 1000px;
+  width: 100%;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+h2 {
+  text-align: center;
+  color: #007bff;
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #e9ecef;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #285fa7, #00287e);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+.test-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.test-buttons button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  background: #6c757d;
+  color: #fff;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+.test-buttons button.active {
+  background: #007bff;
+  transform: scale(1.1);
+}
+.test-buttons button:hover {
+  background: #0056b3;
+}
+.questions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.question {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 15px;
+  border: 2px solid #dee2e6;
+  transition: all 0.3s ease;
+}
+.question:hover {
+  border-color: #007bff;
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+}
+.question p {
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #495057;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.option-btn {
+  padding: 10px 15px;
+  border: 2px solid #dee2e6;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+.option-btn:hover {
+  background: #e9ecef;
+}
+.option-btn.selected {
+  background: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+.text-input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #dee2e6;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg, #005614, #20c931);
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+}
+.feedback {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+.correct {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+.wrong {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+#result {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 20px;
+  color: #007bff;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 7: Lifelines of National Economy (Geography) | Class 10</h2>
+<div class="progress-bar">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+  <button onclick="loadTest(3)">Test 4</button>
+</div>
+
+<div class="questions-grid" id="mcqForm"></div>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+const tests = [
+  [
+    { q: "What are the lifelines of the national economy?", opts: ["Means of transport and communication", "Agriculture", "Industry", "Mining"], ans: 0 },
+    { q: "The longest railway line in India is?", opts: ["Kanyakumari to Jammu Tawi", "Mumbai to Kolkata", "Delhi to Chennai", "Ahmedabad to Amritsar"], ans: 0 },
+    { q: "The Konkan Railway connects?", opts: ["Mumbai to Mangalore", "Delhi to Kolkata", "Chennai to Mumbai", "Kolkata to Guwahati"], ans: 0 },
+    { q: "The National Highway 1 connects?", opts: ["Delhi to Amritsar", "Mumbai to Delhi", "Kolkata to Delhi", "Chennai to Bangalore"], ans: 0 },
+    { q: "The Golden Quadrilateral connects?", opts: ["Delhi, Mumbai, Chennai, Kolkata", "Delhi, Mumbai, Kolkata, Chennai", "Mumbai, Kolkata, Chennai, Delhi", "All major cities"], ans: 0 },
+    { q: "The largest port in India is?", opts: ["Mumbai Port", "Jawaharlal Nehru Port", "Kolkata Port", "Chennai Port"], ans: 0 },
+    { q: "The Inland Waterways include?", opts: ["Ganga, Brahmaputra", "Yamuna, Sutlej", "Godavari, Krishna", "Narmada, Tapti"], ans: 0 },
+    { q: "The first metro rail in India was started in?", opts: ["Kolkata", "Delhi", "Mumbai", "Chennai"], ans: 0 },
+    { q: "The communication network includes?", opts: ["Postal, telegraph, telephone", "Only postal", "Only telephone", "Only telegraph"], ans: 0 },
+    { q: "The Indian Railways was nationalized in?", opts: ["1951", "1947", "1950", "1952"], ans: 0 }
+  ],
+  [
+    { q: "The density of railways in India is?", opts: ["High in plains, low in mountains", "High in mountains", "Low in plains", "Equal everywhere"], ans: 0 },
+    { q: "The Pipelines transport?", opts: ["Oil and gas", "Coal", "Iron ore", "Cotton"], ans: 0 },
+    { q: "The Haldia port is located on?", opts: ["Hooghly River", "Ganga River", "Brahmaputra River", "Godavari River"], ans: 0 },
+    { q: "The National Waterway 1 is?", opts: ["Allahabad to Haldia", "Kolkata to Patna", "Mumbai to Delhi", "Chennai to Bangalore"], ans: 0 },
+    { q: "The Border Roads Organization builds?", opts: ["Roads in border areas", "Railways", "Airports", "Ports"], ans: 0 },
+    { q: "The largest airport in India is?", opts: ["Indira Gandhi International Airport", "Chhatrapati Shivaji Maharaj International Airport", "Netaji Subhas Chandra Bose International Airport", "Rajiv Gandhi International Airport"], ans: 0 },
+    { q: "The postal network in India is managed by?", opts: ["India Post", "Private companies", "State governments", "Central government only"], ans: 0 },
+    { q: "The telecom revolution in India started with?", opts: ["Mobile phones", "Telegraph", "Radio", "Television"], ans: 0 },
+    { q: "The trade through sea routes is?", opts: ["Cheaper and bulk", "Expensive", "Only small goods", "None"], ans: 0 },
+    { q: "The economic significance of transport is?", opts: ["Facilitates trade", "Hinders trade", "No impact", "Only local"], ans: 0 }
+  ],
+  [
+    { q: "The railway gauge in India is mostly?", opts: ["Broad gauge", "Narrow gauge", "Metre gauge", "Standard gauge"], ans: 0 },
+    { q: "The road transport is?", opts: ["Flexible and cheap", "Only for long distance", "Expensive", "Only for goods"], ans: 0 },
+    { q: "The Kandla port is known for?", opts: ["Oil refineries", "Coal", "Iron ore", "Cotton"], ans: 0 },
+    { q: "The air transport is?", opts: ["Fastest but expensive", "Slowest", "Cheapest", "Only for goods"], ans: 0 },
+    { q: "The satellite communication is used for?", opts: ["Television and internet", "Only telephone", "Only radio", "None"], ans: 0 },
+    { q: "The trade balance of India is?", opts: ["Negative", "Positive", "Balanced", "Zero"], ans: 0 },
+    { q: "The export of India includes?", opts: ["Tea, coffee, spices", "Only machinery", "Only minerals", "None"], ans: 0 },
+    { q: "The import of India includes?", opts: ["Petroleum, machinery", "Tea, coffee", "Spices", "None"], ans: 0 },
+    { q: "The tourism industry contributes to?", opts: ["Foreign exchange", "No contribution", "Only local", "None"], ans: 0 },
+    { q: "The communication helps in?", opts: ["Spreading information", "Isolating people", "No information", "None"], ans: 0 }
+  ],
+  [
+    { q: "The railway electrification in India is?", opts: ["Increasing", "Decreasing", "Stopped", "None"], ans: 0 },
+    { q: "The Express highways are?", opts: ["Multi-lane roads", "Single lane", "Only for railways", "None"], ans: 0 },
+    { q: "The Vishakhapatnam port is?", opts: ["Deepest port", "Shallowest", "Smallest", "None"], ans: 0 },
+    { q: "The international trade is facilitated by?", opts: ["Ports and airports", "Only roads", "Only railways", "None"], ans: 0 },
+    { q: "The digital communication includes?", opts: ["Internet and mobile", "Only telegraph", "Only radio", "None"], ans: 0 },
+    { q: "The balance of payment includes?", opts: ["Trade and services", "Only trade", "Only services", "None"], ans: 0 },
+    { q: "The foreign investment in India is?", opts: ["Increasing", "Decreasing", "Stopped", "None"], ans: 0 },
+    { q: "The role of transport in development is?", opts: ["Crucial", "Not important", "Hindering", "None"], ans: 0 },
+    { q: "The communication technology has?", opts: ["Revolutionized business", "No impact", "Negative impact", "None"], ans: 0 },
+    { q: "The national economy depends on?", opts: ["Efficient lifelines", "Inefficient ones", "No lifelines", "None"], ans: 0 }
+  ]
+];
+
+let currentTest = 0;
+let selectedAnswers = [];
+
+function loadTest(i) {
+  currentTest = i;
+  document.getElementById("result").textContent = "";
+  document.getElementById("mcqForm").innerHTML = "";
+  selectedAnswers = new Array(tests[i].length).fill(null);
+
+  document.querySelectorAll(".test-buttons button").forEach((b, j) => {
+    b.classList.toggle("active", i === j);
+  });
+
+  tests[i].forEach((item, index) => {
+    const questionDiv = document.createElement("div");
+    questionDiv.className = "question";
+    questionDiv.innerHTML = `
+      <p>Q${index + 1}. ${item.q}</p>
+      <div class="options">
+        ${item.opts.map((opt, j) => `<button class="option-btn" onclick="selectOption(${index}, ${j})">${opt}</button>`).join("")}
+      </div>
+      <input type="text" class="text-input" placeholder="Or write your answer here" oninput="updateText(${index}, this.value)">
+      <div class="feedback"></div>
+    `;
+    document.getElementById("mcqForm").appendChild(questionDiv);
+  });
+  updateProgress();
+}
+
+function selectOption(qIndex, optIndex) {
+  selectedAnswers[qIndex] = { type: 'radio', value: optIndex };
+  const options = document.querySelectorAll(`.question:nth-child(${qIndex + 1}) .option-btn`);
+  options.forEach((btn, j) => btn.classList.toggle("selected", j === optIndex));
+  updateProgress();
+}
+
+function updateText(qIndex, value) {
+  selectedAnswers[qIndex] = { type: 'text', value: value.trim().toLowerCase() };
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = selectedAnswers.filter(ans => ans !== null).length;
+  const progress = (answered / tests[currentTest].length) * 100;
+  document.getElementById("progressFill").style.width = `${progress}%`;
+}
+
+function submitTest() {
+  let score = 0;
+  document.querySelectorAll(".question").forEach((q, index) => {
+    const fb = q.querySelector(".feedback");
+    const ans = selectedAnswers[index];
+    const correctIndex = tests[currentTest][index].ans;
+    const correctText = tests[currentTest][index].opts[correctIndex];
+
+    let isCorrect = false;
+    if (ans) {
+      if (ans.type === 'radio' && ans.value === correctIndex) isCorrect = true;
+      else if (ans.type === 'text' && ans.value === correctText.toLowerCase()) isCorrect = true;
+    }
+
+    if (isCorrect) {
+      score++;
+      fb.innerHTML = `✔ Correct`;
+      fb.className = "feedback correct";
+    } else {
+      fb.innerHTML = `✖ Wrong<br>Your Answer: <b>${ans ? (ans.type === 'radio' ? tests[currentTest][index].opts[ans.value] : ans.value) : 'No answer provided'}</b><br>✔ Correct Answer: <b>${correctText}</b>`;
+      fb.className = "feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent = `Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

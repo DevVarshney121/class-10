@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 14: Our Environment (Biology) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 14: Our Environment (Biology) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"The components of environment include?", opts:["Air, Water, Soil, Living organisms","Only Air and Water","Only Soil","Only Plants"], ans:0},
+{q:"The study of interactions between organisms and their environment is called?", opts:["Ecology","Biology","Zoology","Botany"], ans:0},
+{q:"Oxygen cycle is important for?", opts:["Respiration of living organisms","Photosynthesis only","Decomposition only","None"], ans:0},
+{q:"Which is a biotic component?", opts:["Animals","Water","Soil","Sunlight"], ans:0},
+{q:"Which is an abiotic component?", opts:["Sunlight","Plants","Animals","Bacteria"], ans:0},
+{q:"The green plants are called?", opts:["Producers","Consumers","Decomposers","Predators"], ans:0},
+{q:"Herbivores are?", opts:["Primary consumers","Producers","Secondary consumers","Decomposers"], ans:0},
+{q:"Carnivores are?", opts:["Secondary/Tertiary consumers","Producers","Primary consumers","Decomposers"], ans:0},
+{q:"Decomposers help in?", opts:["Nutrient recycling","Photosynthesis","Respiration","Pollination"], ans:0},
+{q:"Food chain shows?", opts:["Flow of energy","Flow of water","Flow of air","Flow of nutrients"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"The level of feeding in food chain is called?", opts:["Trophic level","Producer","Consumer","Decomposer"], ans:0},
+{q:"Energy decreases at successive trophic levels due to?", opts:["Energy loss as heat","Consumption","Photosynthesis","Respiration"], ans:0},
+{q:"Bioaccumulation refers to?", opts:["Accumulation of toxic substances in organisms","Energy accumulation","Water accumulation","Soil accumulation"], ans:0},
+{q:"Ozone layer protects us from?", opts:["Harmful UV radiation","Infrared rays","Visible light","Gamma rays"], ans:0},
+{q:"Greenhouse effect is due to?", opts:["Trapping of heat by gases","Oxygen","Nitrogen","Water"], ans:0},
+{q:"Deforestation leads to?", opts:["Soil erosion and habitat loss","Increase in oxygen","Cooling of Earth","Increase in rainfall"], ans:0},
+{q:"Eutrophication occurs due to?", opts:["Excess nutrients in water bodies","Lack of water","Deforestation","Overgrazing"], ans:0},
+{q:"Acid rain is caused by?", opts:["SO₂ and NOx gases","O₂ and N₂ gases","CO₂ only","Methane"], ans:0},
+{q:"Pollution affects?", opts:["Air, Water, Soil, Organisms","Only Air","Only Water","Only Soil"], ans:0},
+{q:"Sustainable development aims at?", opts:["Resource use without harming environment","Unlimited resource use","Pollution increase","Deforestation"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"Which gas is responsible for global warming?", opts:["CO₂","O₂","N₂","H₂"], ans:0},
+{q:"Biological magnification means?", opts:["Increase in concentration of toxins in food chain","Decrease in energy","Increase in water","Decrease in soil fertility"], ans:0},
+{q:"Noise pollution affects?", opts:["Hearing and health","Plants only","Animals only","Soil only"], ans:0},
+{q:"Thermal pollution affects?", opts:["Water bodies","Air","Soil","Plants"], ans:0},
+{q:"Ozone hole is observed at?", opts:["Stratosphere","Troposphere","Hydrosphere","Mesosphere"], ans:0},
+{q:"Major source of water pollution?", opts:["Industrial effluents","Sunlight","Air","Soil"], ans:0},
+{q:"Which is a non-biodegradable pollutant?", opts:["Plastic","Paper","Food waste","Leaves"], ans:0},
+{q:"Conservation of forests helps in?", opts:["Maintaining ecological balance","Pollution increase","Energy loss","None"], ans:0},
+{q:"Rainwater harvesting helps in?", opts:["Recharge of groundwater","Increase pollution","Deforestation","Soil erosion"], ans:0},
+{q:"Recycling helps in?", opts:["Reducing waste and conserving resources","Increasing waste","Deforestation","Energy loss"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}" data-img="${item.img}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+    const imgUrl = q.dataset.img;
+
+    let isCorrect = false;
+    if(sel && sel.value===ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct<br><img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b><br>
+      <img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

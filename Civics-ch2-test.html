@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 2: Federalism (Civics) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(0,100,0,0.85),rgba(0,100,0,0.85)),
+  url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#006400;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#006400;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #006400;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#006400;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 2: Federalism (Civics) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"What is federalism?", opts:["A system of government where power is divided between a central authority and constituent units","A system where all power is concentrated in the center","A system of monarchy","A system of dictatorship"], ans:0},
+{q:"Which of the following is a key feature of federalism?", opts:["Division of powers between central and regional governments","Concentration of power in one person","No written constitution","No judiciary"], ans:0},
+{q:"In a federal system, the powers of the government are divided into?", opts:["Three lists: Union, State, and Concurrent","Only Union list","Only State list","No lists"], ans:0},
+{q:"Which country is an example of 'coming together' federation?", opts:["USA","India","Belgium","Australia"], ans:0},
+{q:"Which country is an example of 'holding together' federation?", opts:["India","USA","Switzerland","Canada"], ans:0},
+{q:"The Union List in India includes subjects like?", opts:["Defense, Foreign Affairs, Currency","Education, Health, Agriculture","Police, Local Government","All of the above"], ans:0},
+{q:"The State List in India includes subjects like?", opts:["Police, Trade, Commerce within the state","Defense, Foreign Affairs","Currency, Banking","Atomic Energy"], ans:0},
+{q:"The Concurrent List in India is administered by?", opts:["Both Centre and States","Only Centre","Only States","Neither"], ans:0},
+{q:"What is the role of the judiciary in federalism?", opts:["To interpret the constitution and resolve disputes","To make laws","To enforce laws only","To collect taxes"], ans:0},
+{q:"Federalism helps in?", opts:["Accommodating regional diversity","Centralizing power","Ignoring local needs","Promoting inequality"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Which article of the Indian Constitution deals with the distribution of powers?", opts:["Article 1","Article 246","Article 370","Article 356"], ans:1},
+{q:"In India, the residuary powers are with?", opts:["The Centre","The States","Both","Neither"], ans:0},
+{q:"What is the main difference between federal and unitary systems?", opts:["Power is divided in federal, concentrated in unitary","No difference","Federal has no constitution","Unitary has multiple levels"], ans:0},
+{q:"Which of the following is not a federal country?", opts:["China","USA","India","Australia"], ans:0},
+{q:"The Supreme Court of India acts as?", opts:["The guardian of the Constitution","The executive head","The legislative body","The finance minister"], ans:0},
+{q:"In federalism, the central government cannot alter the boundaries of states without?", opts:["Consent of the state","Permission from Parliament","Approval from President","None of the above"], ans:0},
+{q:"What is the purpose of the Finance Commission in India?", opts:["To recommend distribution of taxes between Centre and States","To make foreign policy","To appoint judges","To conduct elections"], ans:0},
+{q:"Which amendment led to the reorganization of states on linguistic basis?", opts:["7th Amendment","24th Amendment","42nd Amendment","73rd Amendment"], ans:0},
+{q:"Federalism promotes?", opts:["Democratic decentralization","Centralized control","Autocracy","Monarchy"], ans:0},
+{q:"In Belgium, federalism was adopted to?", opts:["Accommodate linguistic diversity","Promote unitary system","Ignore minorities","Centralize power"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"What is asymmetric federalism?", opts:["Different powers to different states","Equal powers to all states","No powers to states","Powers only to center"], ans:0},
+{q:"Which of the following is a challenge to federalism in India?", opts:["Regional disparities","Strong central government","Cultural unity","Economic equality"], ans:0},
+{q:"The Sarkaria Commission was appointed to?", opts:["Review Centre-State relations","Reorganize states","Amend the Constitution","Conduct census"], ans:0},
+{q:"In India, the Governor is appointed by?", opts:["The President","The Chief Minister","The Prime Minister","The Parliament"], ans:0},
+{q:"What is the significance of the 73rd and 74th Amendments?", opts:["Empowerment of local governments","Centralization of power","Abolition of states","Creation of new states"], ans:0},
+{q:"Federalism in India ensures?", opts:["Unity in diversity","Division of the country","Supremacy of one language","Economic disparity"], ans:0},
+{q:"Which list includes subjects like education and health?", opts:["Concurrent List","Union List","State List","Residuary List"], ans:0},
+{q:"The 'coming together' federation means?", opts:["Independent states unite to form a federation","A large country divides into smaller units","No such thing","Only for unitary systems"], ans:0},
+{q:"In federalism, the constitution is?", opts:["Supreme and rigid","Flexible and changeable","Not written","Only oral"], ans:0},
+{q:"Federalism is suitable for?", opts:["Large and diverse countries","Small and homogeneous countries","Monarchies","Dictatorships"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+
+    let isCorrect = false;
+    if(sel && sel.value==ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b>`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

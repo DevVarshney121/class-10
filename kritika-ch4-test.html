@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 4 – एही ठैयाँ झुलनी हेरानी हो रामा! - शिवप्रसाद मिश्र 'रुद्र' | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  4 – एही ठैयाँ झुलनी हेरानी हो रामा! - शिवप्रसाद मिश्र 'रुद्र'(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘एही ठैयाँ झुलनी हेरानी हो रामा!’ के रचयिता कौन हैं?",opts:["शिवप्रसाद मिश्र ‘रुद्र’","नागार्जुन","विद्यापति","सूरदास"],ans:0},
+ {q:"यह रचना किस विधा से संबंधित है?",opts:["लोकगीत","कविता","नाटक","निबंध"],ans:0},
+ {q:"रचना की भाषा क्या है?",opts:["अवधी","ब्रज","खड़ी बोली","मैथिली"],ans:0},
+ {q:"गीत में ‘झुलनी’ शब्द का अर्थ क्या है?",opts:["पालना/झूला","आभूषण","वस्त्र","आँगन"],ans:0},
+ {q:"गीत का मुख्य भाव क्या है?",opts:["विरह","वीरता","भक्ति","श्रृंगार"],ans:0},
+ {q:"यह गीत किस लोक-परंपरा से जुड़ा है?",opts:["पूर्वी लोकगीत","राजस्थानी लोकगीत","पंजाबी लोकगीत","गुजराती लोकगीत"],ans:0},
+ {q:"गीत में स्त्री की स्थिति कैसी दिखाई गई है?",opts:["विरह में डूबी","स्वतंत्र","क्रोधित","उदासीन"],ans:0},
+ {q:"‘रामा’ शब्द किसके लिए प्रयुक्त हुआ है?",opts:["प्रियतम के लिए","ईश्वर के लिए","भाई के लिए","पिता के लिए"],ans:0},
+ {q:"गीत का स्वर कैसा है?",opts:["करुण और भावुक","उत्साही","हास्यपूर्ण","उग्र"],ans:0},
+ {q:"इस रचना का प्रमुख रस कौन-सा है?",opts:["करुण रस","वीर रस","हास्य रस","शांत रस"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"गीत में नायिका किसका इंतजार कर रही है?",opts:["प्रियतम का","पिता का","भाई का","पुत्र का"],ans:0},
+ {q:"नायिका की मनोदशा कैसी है?",opts:["विरह से व्याकुल","निश्चिंत","आनंदित","क्रोधित"],ans:0},
+ {q:"झुलनी का सूना होना किसका प्रतीक है?",opts:["वियोग का","उत्सव का","समृद्धि का","विवाह का"],ans:0},
+ {q:"गीत में किस प्रकार की संवेदना व्यक्त हुई है?",opts:["लोक-जीवन की","राजनीतिक","ऐतिहासिक","दार्शनिक"],ans:0},
+ {q:"रचना किस वर्ग के जीवन को दर्शाती है?",opts:["सामान्य ग्रामीण जीवन","राजसी जीवन","शहरी जीवन","आधुनिक जीवन"],ans:0},
+ {q:"गीत में प्रयुक्त भाषा का प्रभाव कैसा है?",opts:["सरल और आत्मीय","कठिन","कृत्रिम","शुष्क"],ans:0},
+ {q:"लोकगीत होने का मुख्य कारण क्या है?",opts:["लोकभाषा और लोकभाव","शास्त्रीय छंद","कठिन शब्द","दार्शनिकता"],ans:0},
+ {q:"नायिका का दुःख किससे जुड़ा है?",opts:["प्रिय से बिछुड़न","गरीबी","रोग","अभाव"],ans:0},
+ {q:"गीत में वातावरण कैसा है?",opts:["उदास और करुण","आनंदमय","उत्सवी","उग्र"],ans:0},
+ {q:"यह रचना किस पक्ष को अधिक उभारती है?",opts:["भावनात्मक पक्ष","बौद्धिक पक्ष","दार्शनिक पक्ष","राजनीतिक पक्ष"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"गीत का केंद्रीय भाव क्या है?",opts:["विरह-वेदना","देशभक्ति","भक्ति","हास्य"],ans:0},
+ {q:"नायिका का संबोधन किसे है?",opts:["प्रियतम को","मित्र को","पिता को","देवता को"],ans:0},
+ {q:"लोकगीतों की प्रमुख विशेषता क्या है?",opts:["सरलता और भावप्रवणता","कठिन भाषा","शास्त्रीयता","आडंबर"],ans:0},
+ {q:"रचना में स्त्री-मन का कौन-सा पक्ष उभरा है?",opts:["विरह और प्रतीक्षा","क्रोध","साहस","स्वतंत्रता"],ans:0},
+ {q:"‘एही ठैयाँ’ शब्द से क्या संकेत मिलता है?",opts:["उसी स्थान की स्मृति","युद्ध भूमि","मंदिर","नगर"],ans:0},
+ {q:"गीत में करुणा किस रूप में प्रकट होती है?",opts:["नायिका की पीड़ा में","प्रकृति में","संघर्ष में","उत्सव में"],ans:0},
+ {q:"शिवप्रसाद मिश्र ‘रुद्र’ किस लिए प्रसिद्ध हैं?",opts:["लोकधर्मी काव्य के लिए","आधुनिक नाटक के लिए","इतिहास लेखन के लिए","उपन्यास लेखन के लिए"],ans:0},
+ {q:"यह रचना पाठक पर क्या प्रभाव डालती है?",opts:["संवेदनशील बना देती है","क्रोधित करती है","हँसाती है","उदासीन करती है"],ans:0},
+ {q:"गीत की अभिव्यक्ति कैसी है?",opts:["सरल, सहज और मार्मिक","कठिन और दुरूह","शुष्क","तार्किक"],ans:0},
+ {q:"इस गीत से हमें क्या सीख मिलती है?",opts:["भावनाओं की सच्ची अभिव्यक्ति","सत्ता का महत्व","संघर्ष की नीति","ज्ञान का महत्व"],ans:0}
+]
+
+];
+
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

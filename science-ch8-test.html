@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 8: Heredity & Evolution (Biology) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 8: Heredity & Evolution (Biology) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"Who is called the Father of Genetics?", opts:["Gregor Mendel","Charles Darwin","Watson","Crick"], ans:0},
+{q:"Traits are passed from parents to offspring through?", opts:["Genes","Enzymes","Hormones","Proteins"], ans:0},
+{q:"Which plant did Mendel use for experiments?", opts:["Pea plant","Wheat","Maize","Rice"], ans:0},
+{q:"The physical expression of a gene is called?", opts:["Phenotype","Genotype","Allele","Chromosome"], ans:0},
+{q:"The genetic makeup of an organism is called?", opts:["Genotype","Phenotype","Allele","Trait"], ans:0},
+{q:"Which law explains segregation of alleles?", opts:["Mendel's First Law","Mendel's Second Law","Law of Evolution","Law of Natural Selection"], ans:0},
+{q:"Which law explains independent assortment of traits?", opts:["Mendel's Second Law","Mendel's First Law","Law of Evolution","Law of Segregation"], ans:0},
+{q:"Mutation results in?", opts:["Change in DNA sequence","No change","Change in protein only","Death only"], ans:0},
+{q:"Evolution is explained by?", opts:["Natural selection","Mendelian genetics","Genetic engineering","Mutation only"], ans:0},
+{q:"Fossils provide evidence for?", opts:["Evolution","Mendelian genetics","DNA replication","Photosynthesis"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Which scientist proposed theory of natural selection?", opts:["Charles Darwin","Gregor Mendel","Watson","Crick"], ans:0},
+{q:"Variation in species is essential for?", opts:["Evolution","Reproduction","Digestion","Respiration"], ans:0},
+{q:"Homologous organs indicate?", opts:["Common ancestry","Different ancestry","Mutation","Extinction"], ans:0},
+{q:"Analogous organs indicate?", opts:["Different ancestry","Common ancestry","Natural selection","Mutation"], ans:0},
+{q:"Who discovered sex-linked inheritance?", opts:["Thomas Hunt Morgan","Mendel","Darwin","Watson"], ans:0},
+{q:"Which type of evolution occurs slowly over millions of years?", opts:["Organic evolution","Artificial evolution","Rapid evolution","None"], ans:0},
+{q:"Speciation leads to?", opts:["Formation of new species","Extinction","Mutation","Variation"], ans:0},
+{q:"Which is example of adaptive evolution?", opts:["Peppered moth","Pea plant","Hydra","Bacteria"], ans:0},
+{q:"Which organelle contains DNA?", opts:["Nucleus","Mitochondria","Ribosome","Chloroplast"], ans:0},
+{q:"Which is unit of heredity?", opts:["Gene","Protein","Chromosome","Cell"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"Which type of reproduction increases variation?", opts:["Sexual reproduction","Asexual reproduction","Both","None"], ans:0},
+{q:"Crossing over occurs during?", opts:["Meiosis","Mitosis","Binary fission","Fertilisation"], ans:0},
+{q:"Who discovered linkage in genes?", opts:["Thomas Hunt Morgan","Mendel","Darwin","Watson"], ans:0},
+{q:"Which is an example of convergent evolution?", opts:["Wings of bat and bird","Forelimbs of human and horse","Fins of fish and whale","Legs of frog and lizard"], ans:0},
+{q:"Which is an example of divergent evolution?", opts:["Forelimbs of human and whale","Wings of bat and bird","Fins of fish and whale","Legs of frog and lizard"], ans:0},
+{q:"Survival of the fittest concept is given by?", opts:["Darwin","Mendel","Watson","Morgan"], ans:0},
+{q:"Which is a fossil?", opts:["Imprint of dinosaur","Pea plant","Hydra","Bacteria"], ans:0},
+{q:"Which type of evolution is artificial?", opts:["By human intervention","By nature","By mutation","By natural selection"], ans:0},
+{q:"Which gene is responsible for a particular trait?", opts:["Allele","Chromosome","Protein","Enzyme"], ans:0},
+{q:"Which process maintains species continuity?", opts:["Reproduction","Digestion","Respiration","Excretion"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}" data-img="${item.img}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+    const imgUrl = q.dataset.img;
+
+    let isCorrect = false;
+    if(sel && sel.value===ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct<br><img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b><br>
+      <img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

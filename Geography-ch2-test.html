@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 2: Forest and Wildlife Resources (Geography) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(0,100,0,0.85),rgba(0,100,0,0.85)),
+  url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#006400;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#006400;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #006400;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#006400;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 2: Forest and Wildlife Resources (Geography) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+  <button onclick="loadTest(3)">Test 4</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"The total forest cover in India is about?", opts:["21.54%","33.3%","50%","10%"], ans:0},
+{q:"Which type of forest is found in the Western Ghats?", opts:["Tropical Evergreen","Tropical Deciduous","Coniferous","Thorn"], ans:0},
+{q:"The Chipko Movement was started to?", opts:["Protect forests","Promote deforestation","Build dams","Mine minerals"], ans:0},
+{q:"The Wildlife Protection Act was enacted in?", opts:["1972","1980","1992","2002"], ans:0},
+{q:"The Asiatic Lion is found in?", opts:["Gir Forest","Kaziranga","Jim Corbett","Bandipur"], ans:0},
+{q:"The main cause of deforestation in India is?", opts:["Agriculture","Industry","Urbanization","All of the above"], ans:3},
+{q:"The Project Tiger was launched in?", opts:["1973","1980","1992","2002"], ans:0},
+{q:"The mangrove forests are found in?", opts:["Coastal areas","Himalayas","Deserts","Plains"], ans:0},
+{q:"The endangered species in India include?", opts:["Bengal Tiger","Indian Elephant","One-horned Rhinoceros","All of the above"], ans:3},
+{q:"The forest conservation in India is managed by?", opts:["Ministry of Environment","Ministry of Agriculture","Ministry of Defence","None"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"The tropical deciduous forests are also known as?", opts:["Monsoon forests","Evergreen forests","Coniferous forests","Thorn forests"], ans:0},
+{q:"The coniferous forests are found in?", opts:["Himalayas","Western Ghats","Deccan Plateau","Thar Desert"], ans:0},
+{q:"The Joint Forest Management involves?", opts:["Local communities and government","Only government","Only private companies","None"], ans:0},
+{q:"The Kaziranga National Park is famous for?", opts:["Rhinos","Tigers","Elephants","Lions"], ans:0},
+{q:"The deforestation leads to?", opts:["Soil erosion","Floods","Loss of biodiversity","All of the above"], ans:3},
+{q:"The sacred groves are protected by?", opts:["Local communities","Government","NGOs","All"], ans:0},
+{q:"The Sunderbans are known for?", opts:["Mangroves and Royal Bengal Tiger","Evergreen forests","Deciduous forests","Coniferous forests"], ans:0},
+{q:"The wildlife sanctuaries are established for?", opts:["Protection of wildlife","Hunting","Agriculture","Mining"], ans:0},
+{q:"The biodiversity in India is?", opts:["High","Low","Medium","None"], ans:0},
+{q:"The Forest Rights Act was passed in?", opts:["2006","1992","1972","1980"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"The thorn forests are found in?", opts:["Rajasthan and Gujarat","Kerala","Assam","Himachal Pradesh"], ans:0},
+{q:"The Nilgiri Biosphere Reserve is in?", opts:["Tamil Nadu, Kerala, Karnataka","Uttar Pradesh","Bihar","West Bengal"], ans:0},
+{q:"The main threat to wildlife is?", opts:["Habitat loss","Poaching","Pollution","All of the above"], ans:3},
+{q:"The Corbett National Park is the first?", opts:["Tiger reserve","Lion reserve","Elephant reserve","Rhino reserve"], ans:0},
+{q:"The forest types in India are classified based on?", opts:["Climate and soil","Only climate","Only soil","None"], ans:0},
+{q:"The medicinal plants are found in?", opts:["Forests","Deserts","Oceans","Cities"], ans:0},
+{q:"The Silent Valley is known for?", opts:["Rare plants and animals","Mining","Agriculture","Urbanization"], ans:0},
+{q:"The conservation of forests helps in?", opts:["Carbon sequestration","Global warming","Pollution","All"], ans:0},
+{q:"The endangered birds in India include?", opts:["Great Indian Bustard","Peacock","Sparrow","All"], ans:0},
+{q:"The forest cover in India has?", opts:["Increased","Decreased","Remained same","None"], ans:1}
+],
+
+/* ================= TEST 4 ================= */
+[
+{q:"The alpine forests are found in?", opts:["Higher altitudes of Himalayas","Western Ghats","Deccan Plateau","Thar Desert"], ans:0},
+{q:"The Dudhwa National Park is in?", opts:["Uttar Pradesh","Tamil Nadu","Kerala","Karnataka"], ans:0},
+{q:"The wildlife corridors are important for?", opts:["Animal migration","Human movement","Roads","Buildings"], ans:0},
+{q:"The forest fires are caused by?", opts:["Human activities","Natural causes","Both","None"], ans:2},
+{q:"The Periyar Wildlife Sanctuary is in?", opts:["Kerala","Tamil Nadu","Karnataka","Uttar Pradesh"], ans:0},
+{q:"The biodiversity hotspots in India are?", opts:["Western Ghats and Eastern Himalayas","Thar Desert","Punjab Plains","None"], ans:0},
+{q:"The conservation efforts include?", opts:["Afforestation","Deforestation","Mining","Pollution"], ans:0},
+{q:"The tiger population in India is?", opts:["Increasing","Decreasing","Stable","None"], ans:0},
+{q:"The mangrove forests act as?", opts:["Buffers against cyclones","Sources of timber","Agricultural land","None"], ans:0},
+{q:"The forest policy in India aims at?", opts:["Sustainable use","Exploitation","Destruction","None"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+
+    let isCorrect = false;
+    if(sel && sel.value==ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>Your Answer: <b>${textAns || 'No answer provided'}</b><br>✔ Correct Answer: <b>${correctText}</b>`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

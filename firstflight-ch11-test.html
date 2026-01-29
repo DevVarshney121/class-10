@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 10 – The Sermon at Benares | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter 10 – The Sermon at Benares (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<script>
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"Who wrote the play 'The Proposal'?",opts:["Anton Chekhov","William Shakespeare","George Bernard Shaw","Oscar Wilde"],ans:0},
+ {q:"Who is Ivan Lomov?",opts:["A nervous landowner","A doctor","A lawyer","A teacher"],ans:0},
+ {q:"Why does Lomov visit Chubukov?",opts:["To propose marriage","To borrow money","To settle a fight","To buy land"],ans:0},
+ {q:"Who is Natalya?",opts:["Chubukov’s daughter","Lomov’s sister","A neighbour","A servant"],ans:0},
+ {q:"What issue causes the first argument?",opts:["Oxen Meadows","Marriage","Money","Dogs"],ans:0},
+ {q:"How does Lomov react during arguments?",opts:["He panics and collapses","He laughs","He runs away","He keeps quiet"],ans:0},
+ {q:"What illness does Lomov claim to have?",opts:["Heart trouble","Fever","Asthma","Headache"],ans:0},
+ {q:"What kind of play is 'The Proposal'?",opts:["Comedy","Tragedy","Epic","Romantic"],ans:0},
+ {q:"Chubukov’s nature is best described as?",opts:["Greedy and argumentative","Kind","Silent","Wise"],ans:0},
+ {q:"The play mocks people who are?",opts:["Materialistic","Honest","Poor","Kind"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"What makes Natalya quarrel with Lomov?",opts:["Property ownership","Marriage","Money","Family"],ans:0},
+ {q:"Who supports Natalya in arguments?",opts:["Chubukov","Servants","Neighbours","Doctor"],ans:0},
+ {q:"What happens to Lomov frequently?",opts:["He faints","He laughs","He shouts","He sleeps"],ans:0},
+ {q:"Why does Chubukov agree to the marriage?",opts:["For property benefits","For love","For friendship","For respect"],ans:0},
+ {q:"What is Natalya’s personality?",opts:["Argumentative","Calm","Silent","Shy"],ans:0},
+ {q:"What is the second argument about?",opts:["Hunting dogs","Wedding date","Money","Health"],ans:0},
+ {q:"What does Lomov value most?",opts:["Property and status","Love","Friendship","Peace"],ans:0},
+ {q:"The play highlights human?",opts:["Ego and greed","Courage","Sacrifice","Honesty"],ans:0},
+ {q:"Chekhov uses exaggeration to create?",opts:["Humour","Fear","Sadness","Suspense"],ans:0},
+ {q:"The proposal finally happens when Lomov is?",opts:["Unconscious","Happy","Angry","Calm"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"What do the characters fight over repeatedly?",opts:["Trivial issues","Serious crimes","War","Religion"],ans:0},
+ {q:"What is ironic about the proposal?",opts:["Marriage happens during fights","It is romantic","It is planned","It is emotional"],ans:0},
+ {q:"Lomov represents people who are?",opts:["Weak and materialistic","Brave","Kind","Wise"],ans:0},
+ {q:"Natalya is obsessed with?",opts:["Property and status","Poetry","Music","Nature"],ans:0},
+ {q:"Chubukov changes sides because of?",opts:["Self-interest","Justice","Fear","Kindness"],ans:0},
+ {q:"What literary device dominates the play?",opts:["Comedy of manners","Tragedy","Epic","Romance"],ans:0},
+ {q:"The play shows marriage as?",opts:["A business deal","A sacred bond","A dream","A duty"],ans:0},
+ {q:"What happens after Lomov regains consciousness?",opts:["Marriage is fixed","He leaves","He argues again","He sleeps"],ans:0},
+ {q:"Chekhov criticizes society’s focus on?",opts:["Materialism","Education","Religion","Tradition"],ans:0},
+ {q:"Overall message of the play?",opts:["Greed makes people ridiculous","Love conquers all","Honesty wins","Power matters"],ans:0}
+]
+
+];
+
+let currentTest=0;
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+<!--  -->
+
+</body>
+</html>

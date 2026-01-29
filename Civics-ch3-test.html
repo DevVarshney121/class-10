@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 4: Gender, Religion and Caste (Civics) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(0,100,0,0.85),rgba(0,100,0,0.85)),
+  url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#006400;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#006400;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #006400;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#006400;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 4: Gender, Religion and Caste (Civics) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"What is gender division?", opts:["Biological differences between men and women","Social expectations from men and women","Only physical differences","None of the above"], ans:1},
+{q:"Feminist movements are aimed at?", opts:["Ending gender discrimination","Promoting patriarchy","Increasing gender roles","None of the above"], ans:0},
+{q:"Which of the following is a patriarchal society?", opts:["Where men dominate","Where women dominate","Where both are equal","Where no one dominates"], ans:0},
+{q:"The literacy rate among women in India is?", opts:["Lower than men","Higher than men","Equal to men","Not measured"], ans:0},
+{q:"Sex ratio in India is?", opts:["Unfavorable to women","Favorable to women","Equal","Not applicable"], ans:0},
+{q:"Caste system is based on?", opts:["Birth","Achievement","Education","Wealth"], ans:0},
+{q:"Sanskritization refers to?", opts:["Lower castes adopting upper caste practices","Upper castes adopting lower caste practices","No such term","Religious conversion"], ans:0},
+{q:"Communalism arises from?", opts:["Belief that one religion is superior","Equality among religions","Secularism","Democracy"], ans:0},
+{q:"The Mandal Commission recommended?", opts:["Reservation for OBCs","Reservation for women","Reservation for minorities","No reservation"], ans:0},
+{q:"What is secularism?", opts:["No official religion","State promotes one religion","Religious freedom","None of the above"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Gender roles are?", opts:["Socially constructed","Biologically fixed","Only for men","Only for women"], ans:0},
+{q:"Which movement fought for women's suffrage?", opts:["Women's rights movement","Caste reform movement","Religious reform movement","Environmental movement"], ans:0},
+{q:"In India, the caste system leads to?", opts:["Social inequality","Economic equality","Political equality","Cultural unity"], ans:0},
+{q:"The term 'Dalit' refers to?", opts:["Oppressed castes","Upper castes","Religious minorities","Women"], ans:0},
+{q:"Communal violence is often due to?", opts:["Religious differences","Gender differences","Caste differences","Economic differences"], ans:0},
+{q:"The Preamble of the Indian Constitution promotes?", opts:["Equality of all citizens","Inequality","Patriarchy","Communalism"], ans:0},
+{q:"Reservation in jobs and education is for?", opts:["Uplifting backward classes","Punishing upper castes","Promoting inequality","None of the above"], ans:0},
+{q:"Which of the following is a religious minority in India?", opts:["Muslims","Hindus","Christians","Sikhs"], ans:0},
+{q:"Feminism seeks?", opts:["Gender equality","Gender superiority","Patriarchal norms","Caste hierarchy"], ans:0},
+{q:"The caste hierarchy is maintained by?", opts:["Endogamy","Exogamy","Inter-caste marriages","Religious conversions"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"What is the main issue with gender division?", opts:["Unequal opportunities","Equal opportunities","No division","Biological equality"], ans:0},
+{q:"The Women's Reservation Bill aims at?", opts:["33% reservation for women in Parliament","No reservation","Reservation for men","Reservation for castes"], ans:0},
+{q:"Caste-based discrimination is?", opts:["Unconstitutional","Constitutional","Promoted by law","None of the above"], ans:0},
+{q:"Religious diversity in India includes?", opts:["Hinduism, Islam, Christianity, Sikhism, Buddhism","Only Hinduism","Only Islam","Only Christianity"], ans:0},
+{q:"Secular democracy means?", opts:["Equal treatment of all religions","State religion","Religious discrimination","None of the above"], ans:0},
+{q:"The Mandal Commission's report led to?", opts:["Implementation of OBC reservations","Abolition of castes","Increase in communalism","Women's rights"], ans:0},
+{q:"Gender stereotypes lead to?", opts:["Bias in education and jobs","Equality","Freedom","Democracy"], ans:0},
+{q:"Which caste is considered the highest in the hierarchy?", opts:["Brahmin","Kshatriya","Vaishya","Shudra"], ans:0},
+{q:"Communalism can be countered by?", opts:["Promoting secularism","Encouraging divisions","Ignoring minorities","Patriarchy"], ans:0},
+{q:"The Indian Constitution prohibits?", opts:["Untouchability","Equality","Freedom","Justice"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+
+    let isCorrect = false;
+    if(sel && sel.value==ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>Your Answer: <b>${textAns || 'No answer provided'}</b><br>✔ Correct Answer: <b>${correctText}</b>`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

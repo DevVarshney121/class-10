@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 4 – A Question of Trust| Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter 4 – A Question of Trust (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+
+<script>
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"Who wrote 'A Question of Trust'?",opts:["Victor Canning","Ruskin Bond","R.K. Narayan","James Herriot"],ans:0},
+ {q:"Who is Horace Danby?",opts:["A thief","A doctor","A lawyer","A teacher"],ans:0},
+ {q:"Horace Danby’s profession was?",opts:["Lock maker","Engineer","Writer","Clerk"],ans:0},
+ {q:"Why did Horace steal every year?",opts:["To buy rare books","To become rich","To gamble","To help poor"],ans:0},
+ {q:"Where did Horace plan his robbery?",opts:["Shotover Grange","A bank","A shop","A museum"],ans:0},
+ {q:"How often did Horace steal?",opts:["Once a year","Every month","Daily","Once a week"],ans:0},
+ {q:"What mistake did Horace make?",opts:["Trusted a stranger","Used violence","Got greedy","Left clues"],ans:0},
+ {q:"Who was the lady in red actually?",opts:["A thief","The owner","A police officer","A servant"],ans:0},
+ {q:"What did the lady demand?",opts:["Jewels","Money","Keys","Papers"],ans:0},
+ {q:"Theme of the story?",opts:["Crime and trust","Adventure","Love","Fear"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"Why did Horace not want to hurt anyone?",opts:["He was non-violent","He was weak","He was afraid","He was lazy"],ans:0},
+ {q:"What trick did the lady use?",opts:["Pretended to be owner","Threatened police","Used gun","Locked him"],ans:0},
+ {q:"What did Horace believe about the lady?",opts:["She was the owner","She was a guest","She was a servant","She was rich"],ans:0},
+ {q:"Why did Horace open the safe?",opts:["To save himself","For love","Out of fear","For money"],ans:0},
+ {q:"What did Horace forget to do?",opts:["Wear gloves","Lock door","Escape early","Count jewels"],ans:0},
+ {q:"What was Horace arrested for?",opts:["A robbery he didn’t commit","Murder","Cheating","Fraud"],ans:0},
+ {q:"Why couldn’t Horace defend himself?",opts:["No proof","No witnesses","No lawyer","No money"],ans:0},
+ {q:"What quality led to Horace’s downfall?",opts:["Trust","Greed","Anger","Violence"],ans:0},
+ {q:"The lady was cleverer than Horace because?",opts:["She tricked him","She fought","She ran","She threatened"],ans:0},
+ {q:"The story shows criminals can be?",opts:["Tricked","Honest","Brave","Kind"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"Horace considered himself?",opts:["Respectable","Dangerous","Brave","Rich"],ans:0},
+ {q:"What did Horace love the most?",opts:["Rare books","Money","Power","Jewels"],ans:0},
+ {q:"What lesson does the story teach?",opts:["Do not trust appearances","Crime pays","Violence wins","Fear rules"],ans:0},
+ {q:"Why is the title appropriate?",opts:["Trust leads to trouble","Crime is easy","Love fails","Justice wins"],ans:0},
+ {q:"The lady represents?",opts:["Cunning","Kindness","Justice","Fear"],ans:0},
+ {q:"Horace’s punishment shows?",opts:["Crime never pays","Smartness wins","Trust fails","Luck matters"],ans:0},
+ {q:"Why did Horace steal only once a year?",opts:["To avoid suspicion","He was lazy","He was rich","He was busy"],ans:0},
+ {q:"What mistake should Horace have avoided?",opts:["Trusting strangers","Stealing","Reading","Planning"],ans:0},
+ {q:"The story is best described as?",opts:["Ironical","Romantic","Tragic","Historical"],ans:0},
+ {q:"Overall message of the story?",opts:["Crime and trust don’t mix","Money is power","Cleverness wins","Justice fails"],ans:0}
+]
+
+];
+
+let currentTest=0;
+
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+
+</script>
+
+<!--  -->
+
+</body>
+</html>

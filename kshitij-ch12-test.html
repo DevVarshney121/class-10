@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 12 – आत्मकथ्य - जयशंकर प्रसाद | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  12 – आत्मकथ्य - जयशंकर प्रसाद(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘आत्मकथ्य’ पाठ के लेखक कौन हैं?",opts:["जयशंकर प्रसाद","सूरदास","तुलसीदास","अज्ञेय"],ans:0},
+ {q:"यह पाठ किस विधा से संबंधित है?",opts:["आत्मकथा","कविता","निबंध","कहानी"],ans:0},
+ {q:"लेखक की जन्मभूमि कौन सी है?",opts:["वाराणसी","लखनऊ","दिल्ली","मथुरा"],ans:0},
+ {q:"आत्मकथ्य में लेखक किस विषय पर ध्यान केंद्रित करते हैं?",opts:["स्वयं के जीवन अनुभव","इतिहास","राजनीति","सामाजिक बदलाव"],ans:0},
+ {q:"जयशंकर प्रसाद किस युग के प्रमुख लेखक हैं?",opts:["आधुनिक हिंदी साहित्य","भक्ति काल","रीति काल","आधुनिक कविता"],ans:0},
+ {q:"इस आत्मकथा में लेखक किस भाव का वर्णन करते हैं?",opts:["संवेदनशील और चिंतनशील","क्रोधपूर्ण","व्यंग्यात्मक","हास्यपूर्ण"],ans:0},
+ {q:"लेखक की भाषा शैली कैसी है?",opts:["सरल, प्रवाहपूर्ण और भावपूर्ण","कठिन और जटिल","संक्षिप्त","व्यंग्यात्मक"],ans:0},
+ {q:"आत्मकथ्य में कौन-सा दृष्टिकोण प्रमुख है?",opts:["स्वयं का अनुभव और जीवन दर्शन","इतिहास","राजनीति","धार्मिक दृष्टिकोण"],ans:0},
+ {q:"लेखक की प्राथमिक रुचि किसमें थी?",opts:["साहित्य और कविता","राजनीति","विज्ञान","धार्मिक कर्म"],ans:0},
+ {q:"यह पाठ हमें क्या सिखाता है?",opts:["जीवन के अनुभव और सोच को महत्व देना","धन का महत्व","सत्ता का महत्व","यात्रा का महत्व"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"जयशंकर प्रसाद ने अपने बाल्यकाल का वर्णन किस प्रकार किया?",opts:["सजीव और भावपूर्ण","साधारण","संक्षिप्त","व्यंग्यात्मक"],ans:0},
+ {q:"लेखक की शिक्षा किस प्रकार की थी?",opts:["गुणात्मक और संस्कारपूर्ण","आधुनिक","अल्पकालीन","व्यावसायिक"],ans:0},
+ {q:"आत्मकथा में लेखक का उद्देश्य क्या है?",opts:["जीवन अनुभव साझा करना","धन कमाना","राजनीतिक संदेश देना","मनोरंजन"],ans:0},
+ {q:"लेखक ने अपनी प्रतिभा का परिचय किस रूप में दिया?",opts:["कविता और साहित्य","शास्त्र","संगीत","कला"],ans:0},
+ {q:"इस आत्मकथा में जीवन का कौन-सा पक्ष प्रमुख है?",opts:["साहित्यिक और संवेदनशील पक्ष","धन और शक्ति","राजनीतिक","सामाजिक"],ans:0},
+ {q:"जयशंकर प्रसाद की काव्य शैली कैसी है?",opts:["भावपूर्ण और मधुर","क्रोधित","व्यंग्यात्मक","साधारण"],ans:0},
+ {q:"लेखक की सोच किस प्रकार की है?",opts:["दार्शनिक और चिंतनशील","संकीर्ण","क्रोधी","उदास"],ans:0},
+ {q:"आत्मकथा में लेखक किस भाव को प्रमुख रखते हैं?",opts:["जीवन और अनुभव की संवेदनशीलता","राजनीति","धन","शक्ति"],ans:0},
+ {q:"लेखक की आत्मकथा किस दृष्टि से महत्वपूर्ण है?",opts:["व्यक्तित्व और जीवन दर्शन की दृष्टि से","इतिहास","राजनीति","धर्म"],ans:0},
+ {q:"यह पाठ हमें किस दिशा में सोचने को प्रेरित करता है?",opts:["अपने जीवन अनुभवों और सोच पर","धन और शक्ति","सत्ता","यात्रा"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"जयशंकर प्रसाद की आत्मकथा किस रूप में लिखी गई है?",opts:["सजीव और वर्णात्मक","संक्षिप्त","कवितात्मक","व्यंग्यात्मक"],ans:0},
+ {q:"लेखक ने अपने जीवन के किस पक्ष को अधिक महत्व दिया?",opts:["साहित्यिक विकास और अनुभव","राजनीति","धन","सामाजिक प्रतिष्ठा"],ans:0},
+ {q:"आत्मकथा में कौन-सा भाव प्रमुख है?",opts:["संवेदनशील और दार्शनिक","क्रोध","हास्य","अहंकार"],ans:0},
+ {q:"इस पाठ से विद्यार्थियों को क्या सीख मिलती है?",opts:["जीवन के अनुभव और आत्मचिंतन का महत्व","धन संग्रह","सत्ता","प्रतिस्पर्धा"],ans:0},
+ {q:"जयशंकर प्रसाद किस भाषा और शैली के लेखक हैं?",opts:["आधुनिक हिंदी और भावपूर्ण","ब्रजभाषा","संस्कृत","अवधी"],ans:0},
+ {q:"आत्मकथा में लेखक का दृष्टिकोण किस प्रकार का है?",opts:["दार्शनिक और चिंतनशील","व्यंग्यात्मक","क्रोधित","साधारण"],ans:0},
+ {q:"इस पाठ में लेखक की कौन-सी प्रवृत्ति दिखती है?",opts:["सृजनात्मक और संवेदनशील","क्रोधी","अहंकारी","उदास"],ans:0},
+ {q:"लेखक किसका उदाहरण प्रस्तुत करते हैं?",opts:["साहित्य और जीवन के संतुलन का","राजनीति","धन और शक्ति","यात्रा"],ans:0},
+ {q:"यह आत्मकथा विद्यार्थियों के लिए क्यों महत्वपूर्ण है?",opts:["जीवन अनुभव और साहित्यिक समझ विकसित करने के लिए","राजनीति सीखने के लिए","धन कमाने के लिए","सत्ता पाने के लिए"],ans:0},
+ {q:"इस पाठ का केंद्रीय संदेश क्या है?",opts:["जीवन अनुभव और संवेदनशीलता का महत्व","धन और शक्ति","राजनीति","यात्रा"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

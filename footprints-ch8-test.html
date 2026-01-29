@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter  8 – The Hack Driver| Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  8 – The Hack Driver (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"Who wrote 'The Hack Driver'?",opts:["R.L. Stevenson","Ruskin Bond","H.G. Wells","Robert W. Peterson"],ans:0},
+ {q:"Who is the main character?",opts:["Stevenson","The hack driver","The narrator","Mr. Loisel"],ans:0},
+ {q:"Where is the story set?",opts:["United States","India","England","France"],ans:0},
+ {q:"Why did the narrator hire the hack driver?",opts:["To go to his hotel","To buy food","To deliver letters","To meet friends"],ans:0},
+ {q:"How is the hack driver described?",opts:["Kind and clever","Rude","Lazy","Greedy"],ans:0},
+ {q:"What lesson does the narrator learn?",opts:["Appearances can be deceptive","Trust everyone","Drive carefully","Money is power"],ans:0},
+ {q:"Why is the hack driver clever?",opts:["He cleverly solves problems","He studies hard","He reads books","He is rich"],ans:0},
+ {q:"What is the story’s genre?",opts:["Humorous anecdote","Tragedy","Science fiction","Romance"],ans:0},
+ {q:"The narrator’s attitude is?",opts:["Curious and observant","Careless","Angry","Lazy"],ans:0},
+ {q:"Theme of the story?",opts:["Perception and judgment","Adventure","Love","Friendship"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"What does the narrator notice about the hack driver’s habits?",opts:["He is shrewd and alert","He sleeps","He is clumsy","He is slow"],ans:0},
+ {q:"What does the hack driver show to the narrator?",opts:["His wit and intelligence","Magic","Money","Weapons"],ans:0},
+ {q:"How does the hack driver earn respect?",opts:["By cleverness and honesty","By wealth","By violence","By boasting"],ans:0},
+ {q:"What surprises the narrator?",opts:["Hack driver’s clever solutions","Driver’s anger","Driver’s laziness","Driver’s money"],ans:0},
+ {q:"Why is the story humorous?",opts:["Because of the driver’s clever tricks","Because of a fight","Because of a robbery","Because of travel"],ans:0},
+ {q:"What moral does the story teach?",opts:["Do not judge by appearance","Always trust strangers","Money solves problems","Adventure is fun"],ans:0},
+ {q:"How is the hack driver skilled?",opts:["Problem-solving and wit","Driving fast","Playing music","Cooking"],ans:0},
+ {q:"The narrator admires the driver because?",opts:["He is smart and helpful","He is rich","He is famous","He is strong"],ans:0},
+ {q:"Story reflects which human quality?",opts:["Resourcefulness","Greed","Anger","Carelessness"],ans:0},
+ {q:"Overall message?",opts:["Appearances can be misleading","Wealth is power","Adventure is life","Love conquers all"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"The hack driver is a symbol of?",opts:["Practical wisdom","Greed","Carelessness","Power"],ans:0},
+ {q:"How does the narrator feel at the end?",opts:["Impressed and amused","Angry","Sad","Confused"],ans:0},
+ {q:"The story teaches us to?",opts:["Value intelligence and cleverness","Avoid strangers","Earn money","Be rude"],ans:0},
+ {q:"Why is the story considered an anecdote?",opts:["Because it narrates a personal experience","Because it’s fictional","Because it is magical","Because it is a play"],ans:0},
+ {q:"Hack driver shows his cleverness through?",opts:["Quick thinking","Strength","Wealth","Knowledge of books"],ans:0},
+ {q:"The story is primarily about?",opts:["Human intelligence and judgment","Crime","Adventure","Travel"],ans:0},
+ {q:"Narrator’s profession is?",opts:["Writer","Scientist","Teacher","Doctor"],ans:0},
+ {q:"How does the hack driver handle unexpected situations?",opts:["With wit and resourcefulness","With anger","With luck","With wealth"],ans:0},
+ {q:"Story is set in?",opts:["A small town","A big city","A forest","A desert"],ans:0},
+ {q:"The lesson of the story?",opts:["Cleverness is valuable in everyday life","Money brings happiness","Appearance is all","Travel teaches lessons"],ans:0}
+]
+
+];
+
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

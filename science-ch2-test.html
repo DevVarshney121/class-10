@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 10 - The Book That Saved the Earth | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 2: Acids, Bases & Salts (Chemistry) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"Which of the following is a strong acid?", opts:["HCl","CH₃COOH","H₂CO₃","H₂O"], ans:0},
+{q:"Which of the following is a weak base?", opts:["NH₄OH","NaOH","KOH","Ca(OH)₂"], ans:0},
+{q:"Litmus turns red in?", opts:["Acidic solution","Basic solution","Neutral solution","Salt solution"], ans:0},
+{q:"Which gas is liberated when acid reacts with metal?", opts:["Hydrogen","Oxygen","Nitrogen","Carbon dioxide"], ans:0},
+{q:"What is the pH of pure water?", opts:["7","0","14","1"], ans:0},
+{q:"HCl + NaOH → ?", opts:["NaCl + H₂O","NaOH + HCl","H₂ + NaCl","H₂O₂"], ans:0},
+{q:"Which is a salt?", opts:["NaCl","HCl","NaOH","H₂O"], ans:0},
+{q:"Phenolphthalein turns pink in?", opts:["Basic solution","Acidic solution","Neutral solution","Salt solution"], ans:0},
+{q:"Acid + Metal carbonate → ?", opts:["Salt + CO₂ + H₂O","Salt + H₂","Salt + O₂","Salt + H₂O₂"], ans:0},
+{q:"NaHCO₃ is an example of?", opts:["Basic salt","Acidic salt","Neutral salt","Hydrate"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Which acid is present in lemon?", opts:["Citric acid","Sulfuric acid","HCl","Acetic acid"], ans:0},
+{q:"Which base is used in soap making?", opts:["NaOH","NH₄OH","Ca(OH)₂","KOH"], ans:0},
+{q:"Indicators are used to determine?", opts:["Acidic or basic nature","Strength of salt","Reaction type","Color of solution"], ans:0},
+{q:"Strong base has pH close to?", opts:["14","0","7","1"], ans:0},
+{q:"Which salt is formed by reaction of NaOH and H₂SO₄?", opts:["Na₂SO₄","NaCl","NaHCO₃","Na₂CO₃"], ans:0},
+{q:"Na₂CO₃ solution is?", opts:["Basic","Acidic","Neutral","None"], ans:0},
+{q:"Alkaline solution turns red litmus to?", opts:["Blue","Red","Green","Yellow"], ans:0},
+{q:"Reaction of HCl with Na₂CO₃ releases?", opts:["CO₂","H₂","O₂","N₂"], ans:0},
+{q:"Acid + Base → ?", opts:["Salt + Water","Salt + Hydrogen","Salt + Oxygen","Salt + CO₂"], ans:0},
+{q:"Which acid is present in vinegar?", opts:["Acetic acid","HCl","Citric acid","H₂SO₄"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"Which salt is acidic?", opts:["NH₄Cl","NaCl","K₂SO₄","Na₂CO₃"], ans:0},
+{q:"Which salt is basic?", opts:["Na₂CO₃","NH₄Cl","KCl","NaCl"], ans:0},
+{q:"Which salt is neutral?", opts:["NaCl","NH₄Cl","Na₂CO₃","K₂CO₃"], ans:0},
+{q:"Which indicator turns color in basic solution?", opts:["Phenolphthalein","Methyl orange","Litmus in red","None"], ans:0},
+{q:"Blue litmus turns red in?", opts:["Acidic solution","Basic solution","Neutral solution","Salt solution"], ans:0},
+{q:"Acid + Metal → ?", opts:["Salt + Hydrogen","Salt + Oxygen","Salt + CO₂","Salt + Water"], ans:0},
+{q:"Ca(OH)₂ is commonly called?", opts:["Slaked lime","Quick lime","Lime water","Limestone"], ans:0},
+{q:"H₂SO₄ + NaOH → ?", opts:["Na₂SO₄ + H₂O","NaCl + H₂O","NaOH + H₂SO₄","Na₂CO₃"], ans:0},
+{q:"Which gas is released when HCl reacts with NaHCO₃?", opts:["CO₂","H₂","O₂","N₂"], ans:0},
+{q:"Which salt is formed from a strong acid and strong base?", opts:["NaCl","NH₄Cl","Na₂CO₃","K₂CO₃"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}" data-img="${item.img}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+    const imgUrl = q.dataset.img;
+
+    let isCorrect = false;
+    if(sel && sel.value===ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct<br><img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b><br>
+      <img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 2 – बालगोबिन भगत - रामवृक्ष बेनीपुरी | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  2 – बालगोबिन भगत - रामवृक्ष बेनीपुरी(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘बालगोबिन भगत’ पाठ के लेखक कौन हैं?",opts:["रामवृक्ष बेनीपुरी","फणीश्वरनाथ रेणु","प्रेमचंद","शिवपूजन सहाय"],ans:0},
+ {q:"‘बालगोबिन भगत’ किस विधा की रचना है?",opts:["रेखाचित्र","कहानी","संस्मरण","निबंध"],ans:0},
+ {q:"बालगोबिन भगत किस प्रकार के व्यक्ति थे?",opts:["संत स्वभाव के","धनवान","क्रूर","आलसी"],ans:0},
+ {q:"बालगोबिन भगत का मुख्य गुण क्या था?",opts:["भक्ति और सादगी","चतुराई","धनलोलुपता","अहंकार"],ans:0},
+ {q:"भगत किसका गायन करते थे?",opts:["भजन","लोकगीत","कव्वाली","ठुमरी"],ans:0},
+ {q:"बालगोबिन भगत का जीवन कैसा था?",opts:["सरल और त्यागपूर्ण","आडंबरपूर्ण","ऐश्वर्यपूर्ण","संघर्षशील"],ans:0},
+ {q:"लेखक बालगोबिन भगत को क्यों याद करता है?",opts:["उनकी सच्ची भक्ति के कारण","उनकी प्रसिद्धि के कारण","उनकी संपत्ति के कारण","उनकी शक्ति के कारण"],ans:0},
+ {q:"बालगोबिन भगत समाज के लिए क्या थे?",opts:["प्रेरणा स्रोत","समस्या","भय","बोझ"],ans:0},
+ {q:"पाठ का मुख्य भाव क्या है?",opts:["भक्ति और मानवता","हास्य","व्यंग्य","संघर्ष"],ans:0},
+ {q:"बालगोबिन भगत का आचरण कैसा था?",opts:["निष्कलंक और ईमानदार","कपटपूर्ण","दिखावटी","स्वार्थी"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"बालगोबिन भगत किस समय भजन गाते थे?",opts:["प्रातः और संध्या","दोपहर","रात","केवल पर्व पर"],ans:0},
+ {q:"भगत की भक्ति किस प्रकार की थी?",opts:["निस्वार्थ","दिखावटी","आडंबरी","औपचारिक"],ans:0},
+ {q:"बालगोबिन भगत का पहनावा कैसा था?",opts:["साधारण","आडंबरपूर्ण","आधुनिक","भड़कीला"],ans:0},
+ {q:"लेखक भगत को किस रूप में प्रस्तुत करता है?",opts:["आदर्श मनुष्य","साधारण व्यक्ति","कट्टर व्यक्ति","रूढ़िवादी"],ans:0},
+ {q:"भगत की दिनचर्या कैसी थी?",opts:["नियमित और अनुशासित","अव्यवस्थित","आलसी","अस्थिर"],ans:0},
+ {q:"बालगोबिन भगत की भक्ति किस पर आधारित थी?",opts:["कर्म और आस्था","डर","लालच","दिखावा"],ans:0},
+ {q:"भगत के भजन का प्रभाव कैसा होता था?",opts:["शांत और भक्तिमय","उत्तेजक","हास्यपूर्ण","उदास"],ans:0},
+ {q:"पाठ में लेखक का दृष्टिकोण कैसा है?",opts:["श्रद्धापूर्ण","आलोचनात्मक","व्यंग्यात्मक","तटस्थ"],ans:0},
+ {q:"भगत का जीवन किस मूल्य को दर्शाता है?",opts:["सादगी","भोग","प्रतिस्पर्धा","सत्ता"],ans:0},
+ {q:"बालगोबिन भगत किस प्रकार की भक्ति के प्रतीक हैं?",opts:["लोकभक्ति","शास्त्रीय भक्ति","आडंबर भक्ति","दिखावटी भक्ति"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"‘बालगोबिन भगत’ का केंद्रीय विचार क्या है?",opts:["सच्ची भक्ति का महत्त्व","धन का महत्व","सत्ता की शक्ति","ज्ञान का प्रभाव"],ans:0},
+ {q:"बालगोबिन भगत का जीवन किसके लिए प्रेरणादायक है?",opts:["सामान्य जन के लिए","केवल साधुओं के लिए","केवल लेखकों के लिए","केवल विद्यार्थियों के लिए"],ans:0},
+ {q:"लेखक बालगोबिन भगत के माध्यम से क्या संदेश देता है?",opts:["भक्ति में दिखावा नहीं होना चाहिए","भक्ति कठिन है","भक्ति से धन मिलता है","भक्ति से शक्ति मिलती है"],ans:0},
+ {q:"भगत का समाज से संबंध कैसा था?",opts:["सहज और आत्मीय","कटु","औपचारिक","संघर्षपूर्ण"],ans:0},
+ {q:"पाठ में कौन-सा रस प्रमुख है?",opts:["शांत रस","हास्य रस","वीर रस","करुण रस"],ans:0},
+ {q:"रामवृक्ष बेनीपुरी किस शैली के लेखक हैं?",opts:["यथार्थवादी और भावपूर्ण","रोमांटिक","व्यंग्यात्मक","दार्शनिक"],ans:0},
+ {q:"बालगोबिन भगत का जीवन किस सिद्धांत पर आधारित था?",opts:["कर्म और भक्ति","भोग और विलास","सत्ता","ज्ञान"],ans:0},
+ {q:"पाठ की भाषा शैली कैसी है?",opts:["सरल और आत्मीय","कठिन","आडंबरपूर्ण","शुष्क"],ans:0},
+ {q:"भगत का चरित्र क्या सिखाता है?",opts:["सादगी और सच्चाई","चालाकी","प्रतिस्पर्धा","प्रसिद्धि"],ans:0},
+ {q:"इस पाठ से हमें क्या शिक्षा मिलती है?",opts:["सच्ची भक्ति जीवन को श्रेष्ठ बनाती है","धन सर्वोपरि है","आडंबर आवश्यक है","सत्ता ही सब कुछ है"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

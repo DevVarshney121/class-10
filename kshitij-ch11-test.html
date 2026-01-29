@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 11 – सवैये और कवित्त - देव | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  11 – सवैये और कवित्त - देव(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘सवैये और कवित्त’ के लेखक कौन हैं?",opts:["देव","सूरदास","तुलसीदास","अज्ञेय"],ans:0},
+ {q:"सवैये और कवित्त किस काव्यकाल के हैं?",opts:["रीति काल","भक्ति काल","आधुनिक काल","सतकाल"],ans:0},
+ {q:"सवैये का मुख्य उद्देश्य क्या है?",opts:["भावों की प्रस्तुति और शृंगार रस","धर्म प्रचार","इतिहास वर्णन","राजनीतिक संदेश"],ans:0},
+ {q:"कवित्त किस छंद का रूप हैं?",opts:["वर्णिक छंद","मात्रिक छंद","दोहे","चौपाई"],ans:0},
+ {q:"देव के काव्य में कौन-सा रस प्रमुख है?",opts:["शृंगार रस","वीर रस","करुण रस","हास्य रस"],ans:0},
+ {q:"देव की भाषा किस प्रकार की है?",opts:["ब्रजभाषा","संस्कृत","खड़ी बोली","अवधी"],ans:0},
+ {q:"सवैये और कवित्त में किस प्रकार के अलंकार मिलते हैं?",opts:["उपमा, रूपक, अनुप्रास","व्यंग्य","सादगी","निर्मलता"],ans:0},
+ {q:"सवैये और कवित्त का विषय क्या है?",opts:["नारी-सौंदर्य और भाव","राजनीति","धर्म","इतिहास"],ans:0},
+ {q:"देव की रचनाएँ किस युग की पहचान हैं?",opts:["रीति काल","भक्ति काल","आधुनिक काल","सतकाल"],ans:0},
+ {q:"सवैये और कवित्त में वर्णन का स्वर किस प्रकार का है?",opts:["भावपूर्ण और माधुर्यपूर्ण","क्रोधपूर्ण","व्यंग्यपूर्ण","तार्किक"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"सवैये और कवित्त में नायिका का रूप किस रूप में चित्रित है?",opts:["सौंदर्य और माधुर्यपूर्ण","क्रोधित","वीर","शांत"],ans:0},
+ {q:"देव के पदों में नारी का क्या महत्व है?",opts:["काव्य का केन्द्र और सौंदर्य का प्रतीक","विपरीत","कम महत्व","साधन मात्र"],ans:0},
+ {q:"कवित्त और सवैये में अंतर क्या है?",opts:["सवैये मात्रिक, कवित्त वर्णिक","दोनों समान हैं","सवैये वर्णिक, कवित्त मात्रिक","दोनों अप्रचलित हैं"],ans:0},
+ {q:"देव की शैली कैसी है?",opts:["अलंकारिक, माधुर्यपूर्ण और भावपूर्ण","साधारण","कठोर","व्यंग्यात्मक"],ans:0},
+ {q:"सवैये में भाव किस प्रकार प्रस्तुत होते हैं?",opts:["सरल और प्रभावशाली","भयंकर","क्रोधित","उदास"],ans:0},
+ {q:"कवित्त में अलंकार की प्रधानता क्यों है?",opts:["भाव की गहनता और काव्य सौंदर्य बढ़ाने के लिए","मनोरंजन के लिए","राजनीतिक संदेश देने के लिए","शिक्षा देने के लिए"],ans:0},
+ {q:"देव का काव्य किस रस से भरा है?",opts:["शृंगार रस","करुण रस","वीर रस","हास्य रस"],ans:0},
+ {q:"सवैये और कवित्त में किस पर विशेष ध्यान है?",opts:["भाव और अलंकार पर","धन और शक्ति पर","इतिहास पर","धर्म पर"],ans:0},
+ {q:"देव का काव्य किस युग की परंपरा दिखाता है?",opts:["रीति कालीन परंपरा","भक्ति कालीन परंपरा","आधुनिक युग","प्राचीन काल"],ans:0},
+ {q:"सवैये और कवित्त का अध्ययन क्यों आवश्यक है?",opts:["काव्य सौंदर्य और भाषा सौंदर्य समझने के लिए","इतिहास के लिए","राजनीति के लिए","धार्मिक शिक्षा के लिए"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"सवैये और कवित्त में नायक/नायिका का क्या चित्रण है?",opts:["भावपूर्ण और सुंदर","क्रोधित","शांत","वीर"],ans:0},
+ {q:"देव की रचनाओं की भाषा किसके अनुरूप है?",opts:["ब्रजभाषा","संस्कृत","खड़ी बोली","अवधी"],ans:0},
+ {q:"सवैये और कवित्त का मुख्य उद्देश्य क्या है?",opts:["काव्य की सुंदरता और रसाभिव्यक्ति","धन अर्जन","राजनीतिक संदेश","युद्ध कौशल"],ans:0},
+ {q:"इस पाठ से कौन-सा मूल्य मिलता है?",opts:["सौंदर्य और भाव का अनुभव","सत्ता","शक्ति","धन"],ans:0},
+ {q:"देव के काव्य में कौन-सा रस प्रधान है?",opts:["शृंगार","वीर","करुण","हास्य"],ans:0},
+ {q:"सवैये और कवित्त में अलंकारों का क्या महत्व है?",opts:["काव्य सौंदर्य बढ़ाना","मनोरंजन","इतिहास बताना","शिक्षा देना"],ans:0},
+ {q:"देव किस काल के प्रमुख कवि हैं?",opts:["रीति काल","भक्ति काल","आधुनिक काल","सतकाल"],ans:0},
+ {q:"सवैये और कवित्त की शैली कैसी है?",opts:["भावपूर्ण, माधुर्यपूर्ण और अलंकारयुक्त","क्रोधित","उदास","साधारण"],ans:0},
+ {q:"सवैये और कवित्त हमें क्या सिखाते हैं?",opts:["काव्य और रस का अनुभव","राजनीति","धन और शक्ति","भौतिक विकास"],ans:0},
+ {q:"इस पाठ का केंद्र बिंदु क्या है?",opts:["काव्य सौंदर्य और शृंगार रस","वीरता","धर्म","इतिहास"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

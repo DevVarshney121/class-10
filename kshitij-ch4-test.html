@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 4 – मानवीय करुणा की दिव्य चमक - सर्वेश्वर दयाल सक्सेना | Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter  4 – मानवीय करुणा की दिव्य चमक - सर्वेश्वर दयाल सक्सेना(MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"‘मानवीय करुणा की दिव्य चमक’ पाठ के लेखक कौन हैं?",opts:["सर्वेश्वर दयाल सक्सेना","अज्ञेय","धर्मवीर भारती","निराला"],ans:0},
+ {q:"यह पाठ किस विधा से संबंधित है?",opts:["निबंध","कविता","कहानी","रेखाचित्र"],ans:0},
+ {q:"पाठ का केंद्रीय भाव क्या है?",opts:["मानवीय करुणा","देशभक्ति","प्रकृति प्रेम","वीरता"],ans:0},
+ {q:"लेखक के अनुसार करुणा किसका गुण है?",opts:["सच्चे मनुष्य का","केवल संत का","कमज़ोर व्यक्ति का","गरीब का"],ans:0},
+ {q:"करुणा को ‘दिव्य चमक’ क्यों कहा गया है?",opts:["यह मनुष्य को ऊँचा उठाती है","यह दुर्लभ है","यह चकाचौंध करती है","यह दिखावे की चीज़ है"],ans:0},
+ {q:"लेखक किस प्रवृत्ति की आलोचना करता है?",opts:["संवेदनहीनता","करुणा","सहानुभूति","दयालुता"],ans:0},
+ {q:"पाठ में करुणा का संबंध किससे जोड़ा गया है?",opts:["मानवता से","धर्म से","सत्ता से","ज्ञान से"],ans:0},
+ {q:"लेखक के अनुसार करुणा का अभाव किसका संकेत है?",opts:["अमानवीयता का","आधुनिकता का","बुद्धिमत्ता का","स्वतंत्रता का"],ans:0},
+ {q:"निबंध की भाषा शैली कैसी है?",opts:["सरल और भावपूर्ण","कठिन","आक्रामक","शुष्क"],ans:0},
+ {q:"यह पाठ हमें किस दिशा में सोचने को प्रेरित करता है?",opts:["मानवता अपनाने की","संघर्ष करने की","धन कमाने की","सत्ता पाने की"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"लेखक के अनुसार करुणा का वास्तविक रूप क्या है?",opts:["दूसरे के दुःख को समझना","दान देना","उपदेश देना","सहानुभूति दिखाना"],ans:0},
+ {q:"पाठ में करुणा को किससे श्रेष्ठ बताया गया है?",opts:["बुद्धि से","धन से","शक्ति से","ज्ञान से"],ans:0},
+ {q:"करुणा मनुष्य को क्या बनाती है?",opts:["महान","निर्बल","डरपोक","आलसी"],ans:0},
+ {q:"लेखक किस समाज की कल्पना करता है?",opts:["करुणामय समाज","भोगवादी समाज","सत्तावादी समाज","भयग्रस्त समाज"],ans:0},
+ {q:"निबंध में करुणा का विरोध किससे है?",opts:["क्रूरता से","प्रेम से","सहयोग से","न्याय से"],ans:0},
+ {q:"करुणा किस भावना का विस्तार है?",opts:["मानव प्रेम का","स्वार्थ का","अहंकार का","भय का"],ans:0},
+ {q:"लेखक के अनुसार केवल नियमों से समाज कैसा बनता है?",opts:["निर्दयी","सुसंस्कृत","आदर्श","सुखी"],ans:0},
+ {q:"पाठ में किस बात पर विशेष ज़ोर दिया गया है?",opts:["संवेदनशील बनने पर","धन संग्रह पर","शिक्षा पर","अनुशासन पर"],ans:0},
+ {q:"लेखक का दृष्टिकोण कैसा है?",opts:["मानवतावादी","निराशावादी","कट्टर","तटस्थ"],ans:0},
+ {q:"यह निबंध किस प्रकार का प्रभाव डालता है?",opts:["संवेदनशील बनाता है","उदास करता है","डराता है","क्रोधित करता है"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"‘दिव्य चमक’ से लेखक का क्या आशय है?",opts:["आत्मिक उजास","धार्मिक चमत्कार","बाहरी सौंदर्य","भौतिक तेज"],ans:0},
+ {q:"लेखक के अनुसार सच्ची करुणा कहाँ से आती है?",opts:["हृदय से","मस्तिष्क से","शिक्षा से","अनुशासन से"],ans:0},
+ {q:"करुणा रहित मनुष्य कैसा हो जाता है?",opts:["संवेदनहीन","महान","सशक्त","आदर्श"],ans:0},
+ {q:"निबंध में मानवता की रक्षा किससे होती है?",opts:["करुणा से","कानून से","शक्ति से","धन से"],ans:0},
+ {q:"लेखक किस बात के प्रति चेतावनी देता है?",opts:["मानवीय संवेदना के लोप की","आलस्य की","अशिक्षा की","गरीबी की"],ans:0},
+ {q:"यह पाठ आज के समय में क्यों प्रासंगिक है?",opts:["संवेदनहीनता बढ़ रही है","समाज आदर्श हो गया है","करुणा समाप्त हो गई है","मनुष्य बदल गया है"],ans:0},
+ {q:"लेखक का मुख्य उद्देश्य क्या है?",opts:["करुणा का महत्व बताना","धर्म प्रचार","सामाजिक आलोचना","राजनीति"],ans:0},
+ {q:"निबंध की अभिव्यक्ति कैसी है?",opts:["भावनात्मक और विचारोत्तेजक","तार्किक","कठोर","व्यंग्यात्मक"],ans:0},
+ {q:"करुणा किसका आधार है?",opts:["मानव जीवन का","सत्ता का","भोग का","ज्ञान का"],ans:0},
+ {q:"इस पाठ से हमें क्या सीख मिलती है?",opts:["मनुष्य बनना ही सबसे बड़ी उपलब्धि है","धन सर्वोपरि है","बुद्धि ही सब कुछ है","शक्ति ही सत्य है"],ans:0}
+]
+
+];
+
+//
+let currentTest=0;
+
+//
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

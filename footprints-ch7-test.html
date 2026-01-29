@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 7 – The Necklace| Class 10</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:70vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+  margin:50px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;} .wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Chapter 7 – The Necklace (MCQ Tests)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+<!--  -->
+<script>
+//
+
+const tests=[
+
+/* ================= TEST 1 ================= */
+[
+ {q:"Who wrote 'The Necklace'?",opts:["Guy de Maupassant","H.G. Wells","Ruskin Bond","Victor Canning"],ans:0},
+ {q:"Who is the main character?",opts:["Mathilde Loisel","Ebright","Griffin","Lomov"],ans:0},
+ {q:"Mathilde dreams of?",opts:["A wealthy and luxurious life","Travelling","Adventure","Studying"],ans:0},
+ {q:"Who is Mathilde’s husband?",opts:["Monsieur Loisel","Ebright","Griffin","Chubukov"],ans:0},
+ {q:"What did Mathilde borrow for the ball?",opts:["A diamond necklace","Money","Clothes","Shoes"],ans:0},
+ {q:"Why did she want to go to the ball?",opts:["To appear rich and beautiful","To meet friends","To dance","To escape home"],ans:0},
+ {q:"What happened to the necklace?",opts:["It was lost","It was stolen","It was broken","It was sold"],ans:0},
+ {q:"How did they repay the necklace?",opts:["By working for 10 years","By selling another necklace","By stealing","By borrowing money"],ans:0},
+ {q:"What is the irony in the story?",opts:["The necklace was fake","Mathilde became rich","She found another necklace","She married a prince"],ans:0},
+ {q:"Theme of the story?",opts:["Vanity and consequences","Adventure","Greed","Honesty"],ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+ {q:"How did Mathilde feel about her life initially?",opts:["Unhappy and discontent","Happy","Excited","Proud"],ans:0},
+ {q:"Why did Mathilde borrow a necklace?",opts:["She wanted to look rich at the ball","She needed it for work","She liked jewelry","For her mother"],ans:0},
+ {q:"Who lent Mathilde the necklace?",opts:["Madame Forestier","Her friend","Her sister","A shopkeeper"],ans:0},
+ {q:"How did Mathilde and her husband repay the debt?",opts:["By living frugally and working","By winning lottery","By selling land","By stealing"],ans:0},
+ {q:"How long did it take them to repay?",opts:["10 years","5 years","1 year","2 years"],ans:0},
+ {q:"What does the lost necklace symbolize?",opts:["Vanity and materialism","Love","Courage","Honesty"],ans:0},
+ {q:"How does Mathilde change?",opts:["Becomes humble and hard-working","Becomes richer","Becomes careless","Becomes greedy"],ans:0},
+ {q:"What lesson does the story teach?",opts:["Vanity leads to suffering","Money brings happiness","Luck is important","Adventure is fun"],ans:0},
+ {q:"The ending is an example of?",opts:["Situational irony","Dramatic irony","Verbal irony","Comedy"],ans:0},
+ {q:"Overall message?",opts:["Value honesty and humility","Be ambitious","Trust strangers","Seek wealth"],ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+ {q:"Mathilde wanted to be admired because?",opts:["She desired a luxurious lifestyle","She loved parties","She wanted friends","She loved dancing"],ans:0},
+ {q:"Monsieur Loisel’s character shows?",opts:["Devotion and patience","Laziness","Wealth","Pride"],ans:0},
+ {q:"Madame Forestier was?",opts:["A friend and generous","A stranger","A servant","A relative"],ans:0},
+ {q:"The necklace was actually?",opts:["Fake and worthless","Real diamond","Gold","Pearl"],ans:0},
+ {q:"What kind of story is this?",opts:["Realistic short story","Science fiction","Adventure","Romance"],ans:0},
+ {q:"Mathilde’s attitude teaches us?",opts:["Avoid vanity and greed","Be ambitious","Be careless","Seek riches"],ans:0},
+ {q:"The plot twist is?",opts:["Necklace was fake","She finds fortune","She marries rich","She becomes famous"],ans:0},
+ {q:"What did they lose besides money?",opts:["10 years of happiness","Love","Friendship","Family"],ans:0},
+ {q:"Mathilde’s suffering is due to?",opts:["Her own desires and pride","Others’ actions","Luck","Accident"],ans:0},
+ {q:"Overall moral of the story?",opts:["Contentment is better than vanity","Luck brings happiness","Greed pays","Power matters"],ans:0}
+]
+
+];
+
+let currentTest=0;
+
+
+//
+
+
+function loadTest(i){
+ currentTest=i;
+ result.textContent="";
+ mcqForm.innerHTML="";
+ qCircles.innerHTML="";
+
+ document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+  b.classList.toggle("active",i===j);
+ });
+
+ tests[i].forEach((item,index)=>{
+  qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+  mcqForm.innerHTML+=`
+   <div class="question" data-answer="${item.ans}">
+    <p>Q${index+1}. ${item.q}</p>
+    ${item.opts.map((o,j)=>`
+     <label>
+      <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+      ${o}
+     </label>`).join("")}
+    <div class="feedback"></div>
+   </div>`;
+ });
+}
+
+function markFilled(i){
+ document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+ let score=0;
+ document.querySelectorAll(".question").forEach(q=>{
+  const sel=q.querySelector("input:checked");
+  const fb=q.querySelector(".feedback");
+  const ans=q.dataset.answer;
+  const correct=q.querySelector(`input[value="${ans}"]`).parentElement.textContent.trim();
+
+  if(sel && sel.value===ans){
+   score++; fb.innerHTML="✔ Correct"; fb.className="feedback correct";
+  }else if(sel){
+   fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }else{
+   fb.innerHTML=`⚠ Not Attempted<br>✔ Correct Answer: <b>${correct}</b>`; fb.className="feedback wrong";
+  }
+ });
+ result.textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+/* ===== REST OF YOUR JS REMAINS SAME ===== */
+</script>
+
+<!--  -->
+
+
+</body>
+</html>

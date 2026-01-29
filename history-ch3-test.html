@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 3: The Making of a Global World (History) | Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(0,100,0,0.45),rgba(0,100,0,0.65)),
+  url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#006400;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#006400;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #006400;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#006400;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 3: The Making of a Global World (History) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"The pre-modern world saw globalization through?", opts:["Trade and migration","Only wars","Only technology","Only religion"], ans:0},
+{q:"The silk routes connected?", opts:["Asia and Europe","Only Europe","Only Asia","Africa and America"], ans:0},
+{q:"The Industrial Revolution began in?", opts:["Britain","India","China","Russia"], ans:0},
+{q:"Indentured labour was a system where?", opts:["Workers were contracted for overseas work","Workers were free","Workers owned land","Workers were slaves"], ans:0},
+{q:"The Opium Wars were fought between?", opts:["Britain and China","Britain and India","China and Japan","Russia and China"], ans:0},
+{q:"The Great Depression started in?", opts:["1929","1914","1939","1945"], ans:0},
+{q:"The Bretton Woods system established?", opts:["IMF and World Bank","United Nations","NATO","WTO"], ans:0},
+{q:"Multinational corporations emerged after?", opts:["World War II","World War I","Industrial Revolution","Colonial era"], ans:0},
+{q:"The term 'globalization' refers to?", opts:["Integration of economies and cultures","Isolation of countries","Only trade","Only migration"], ans:0},
+{q:"The Rinderpest disease affected?", opts:["Cattle in Africa","Humans in Europe","Plants in Asia","Birds in America"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"The Corn Laws were repealed in Britain in?", opts:["1846","1830","1850","1860"], ans:0},
+{q:"The food crisis in Europe in the 1840s was due to?", opts:["Potato blight","Industrial pollution","Wars","Overpopulation"], ans:0},
+{q:"The indentured labourers from India went to?", opts:["Caribbean, Africa, and Southeast Asia","Europe","America","Australia only"], ans:0},
+{q:"The Boxer Rebellion was in?", opts:["China","India","Japan","Russia"], ans:0},
+{q:"The First World War led to?", opts:["Economic devastation and rise of USA","Peace in Europe","Colonial expansion","End of globalization"], ans:0},
+{q:"The Great Depression caused?", opts:["Unemployment and fall in production","Boom in economy","Rise in wages","Increase in trade"], ans:0},
+{q:"The post-war international economic system was based on?", opts:["Free trade and capital movement","Protectionism","Isolationism","Colonialism"], ans:0},
+{q:"The role of technology in globalization is?", opts:["To connect the world faster","To isolate countries","To promote wars","To reduce trade"], ans:0},
+{q:"The impact of globalization on culture is?", opts:["Spread of ideas and goods","Loss of local cultures","No change","Only negative"], ans:0},
+{q:"The Suez Canal was opened in?", opts:["1869","1850","1875","1880"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"The triangular slave trade involved?", opts:["Europe, Africa, and Americas","Only Europe","Only Africa","Asia and Europe"], ans:0},
+{q:"The British conquest of India led to?", opts:["Deindustrialization","Industrialization","Agricultural boom","Technological advancement"], ans:0},
+{q:"The famine in Ireland in 1845 was caused by?", opts:["Potato failure","War","Drought","Flood"], ans:0},
+{q:"The Chinese economy was affected by?", opts:["Opium trade","Tea trade","Silk trade","Spice trade"], ans:0},
+{q:"The economic nationalism after World War I included?", opts:["Tariffs and quotas","Free trade","Global markets","No restrictions"], ans:0},
+{q:"The Marshall Plan was for?", opts:["Rebuilding Europe","Colonizing Asia","Waging war","Promoting isolation"], ans:0},
+{q:"Globalization in the 19th century was driven by?", opts:["Industrialization and imperialism","Peace","Religion","Agriculture"], ans:0},
+{q:"The impact of World War II on globalization was?", opts:["Strengthening of international institutions","Weakening of trade","End of empires","No change"], ans:0},
+{q:"The flow of capital in the global world includes?", opts:["Investments and loans","Only goods","Only services","Only labour"], ans:0},
+{q:"The environmental impact of globalization is?", opts:["Pollution and resource depletion","Conservation","No impact","Positive only"], ans:0}
+]
+
+];
+
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+
+    let isCorrect = false;
+    if(sel && sel.value==ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>Your Answer: <b>${textAns || 'No answer provided'}</b><br>✔ Correct Answer: <b>${correctText}</b>`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chapter 11: Electricity (Physics)| Class 10</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  background:linear-gradient(rgba(30,60,90,0.85),rgba(30,60,90,0.85)),
+  url("https://images.unsplash.com/photo-1581091012184-d6e83d0e8b5b");
+  background-size:cover;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+.container{
+  background:#fff;
+  max-width:900px;
+  width:100%;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+h2{text-align:center;color:#0d47a1;margin-bottom:15px;}
+.test-buttons{text-align:center;margin-bottom:15px;}
+.test-buttons button{
+  margin:5px;padding:8px 14px;border:none;
+  border-radius:6px;cursor:pointer;background:#ddd;
+}
+.test-buttons button.active{background:#0d47a1;color:#fff;}
+.q-circles{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:10px;margin-bottom:20px;
+}
+.q-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid #0d47a1;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:bold;background:#f2f2f2;
+}
+.q-circle.filled{background:#4caf50;color:#fff;border-color:#4caf50;}
+.question{
+  border:1px solid #ddd;padding:15px;
+  border-radius:8px;margin-bottom:18px;
+}
+.question p{font-weight:bold;margin-bottom:10px;}
+label{display:block;margin-bottom:8px;cursor:pointer;}
+input[type=text]{width:100%;padding:6px;margin-bottom:8px;}
+.submit-btn{
+  width:100%;padding:12px;background:#0d47a1;
+  color:#fff;border:none;border-radius:8px;
+  font-size:16px;cursor:pointer;
+}
+.feedback{margin-top:8px;font-weight:bold;}
+.correct{color:green;}
+.wrong{color:red;}
+#result{text-align:center;font-size:20px;font-weight:bold;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Chapter 11: Electricity (Physics) (MCQ + Written)</h2>
+
+<div class="test-buttons">
+  <button onclick="loadTest(0)" class="active">Test 1</button>
+  <button onclick="loadTest(1)">Test 2</button>
+  <button onclick="loadTest(2)">Test 3</button>
+</div>
+
+<div class="q-circles" id="qCircles"></div>
+<form id="mcqForm"></form>
+
+<button class="submit-btn" onclick="submitTest()">Submit Test</button>
+<div id="result"></div>
+</div>
+
+<script>
+//
+
+const tests = [
+
+/* ================= TEST 1 ================= */
+[
+{q:"Unit of electric current is?", opts:["Ampere","Volt","Ohm","Watt"], ans:0},
+{q:"Unit of potential difference is?", opts:["Volt","Ampere","Ohm","Watt"], ans:0},
+{q:"Unit of resistance is?", opts:["Ohm","Ampere","Volt","Watt"], ans:0},
+{q:"Ohm's law states?", opts:["V = IR","I = VR","R = VI","P = VI"], ans:0},
+{q:"Series circuit has?", opts:["Same current through all components","Same voltage across all components","Current divides","Voltage divides"], ans:0},
+{q:"Parallel circuit has?", opts:["Same voltage across all branches","Same current through all branches","Voltage divides","Current zero"], ans:0},
+{q:"Resistances in series add as?", opts:["R = R1 + R2 + ...","1/R = 1/R1 + 1/R2 + ...","R = R1*R2","None"], ans:0},
+{q:"Resistances in parallel add as?", opts:["1/R = 1/R1 + 1/R2 + ...","R = R1 + R2 + ...","R = R1*R2","None"], ans:0},
+{q:"Electric power formula?", opts:["P = VI","P = I/V","P = V/I","P = I+V"], ans:0},
+{q:"Energy consumed formula?", opts:["E = P × t","E = V × I","E = I × R","E = V/I"], ans:0}
+],
+
+/* ================= TEST 2 ================= */
+[
+{q:"Ohm's law is valid for?", opts:["Ohmic conductors","Non-ohmic conductors","All conductors","Semiconductors only"], ans:0},
+{q:"Which material has very low resistance?", opts:["Conductor","Insulator","Semiconductor","None"], ans:0},
+{q:"Which material has very high resistance?", opts:["Insulator","Conductor","Semiconductor","None"], ans:0},
+{q:"The slope of V-I graph gives?", opts:["Resistance","Current","Voltage","Power"], ans:0},
+{q:"Current in metallic conductor is due to?", opts:["Flow of electrons","Flow of protons","Flow of neutrons","None"], ans:0},
+{q:"Effect of increasing temperature on resistance of metals?", opts:["Resistance increases","Resistance decreases","No change","Depends on voltage"], ans:0},
+{q:"Effect of increasing temperature on resistance of semiconductors?", opts:["Resistance decreases","Resistance increases","No change","Depends on voltage"], ans:0},
+{q:"Which circuit is used in houses?", opts:["Parallel","Series","Both","None"], ans:0},
+{q:"Fuses are used to?", opts:["Protect circuits from overcurrent","Increase current","Reduce voltage","Store energy"], ans:0},
+{q:"Earth wire provides?", opts:["Safety from electric shock","Current flow","Voltage supply","None"], ans:0}
+],
+
+/* ================= TEST 3 ================= */
+[
+{q:"Resistance of a wire depends on?", opts:["Length, Area, Material","Only Length","Only Area","Voltage"], ans:0},
+{q:"Resistivity is?", opts:["R × A / L","R × L / A","R / (L × A)","None"], ans:1},
+{q:"Which device measures current?", opts:["Ammeter","Voltmeter","Galvanometer","Wattmeter"], ans:0},
+{q:"Which device measures voltage?", opts:["Voltmeter","Ammeter","Galvanometer","Wattmeter"], ans:0},
+{q:"Commercial unit of electrical energy?", opts:["Kilowatt-hour","Joule","Ampere","Volt"], ans:0},
+{q:"Electric power in terms of resistance?", opts:["P = I²R","P = V²/I","P = VI","P = I/R"], ans:0},
+{q:"Short circuit means?", opts:["Current bypasses load","Current stops","Voltage drops","Energy stored"], ans:0},
+{q:"Lightning is a form of?", opts:["Electric discharge","Current flow","Resistance","None"], ans:0},
+{q:"High resistance wires are used in?", opts:["Heating devices","Transmission lines","Switches","Meters"], ans:0},
+{q:"Current is dangerous because it?", opts:["Can cause shocks or burns","Generates light","Generates sound","Reduces voltage"], ans:0}
+]
+
+];
+
+//
+let currentTest = 0;
+
+function loadTest(i){
+  currentTest=i;
+  document.getElementById("result").textContent="";
+  mcqForm.innerHTML="";
+  qCircles.innerHTML="";
+
+  document.querySelectorAll(".test-buttons button").forEach((b,j)=>{
+    b.classList.toggle("active",i===j);
+  });
+
+  tests[i].forEach((item,index)=>{
+    qCircles.innerHTML+=`<div class="q-circle" id="c${index}">${index+1}</div>`;
+    mcqForm.innerHTML+=`
+      <div class="question" data-answer="${item.ans}" data-img="${item.img}">
+        <p>Q${index+1}. ${item.q}</p>
+        ${item.opts.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${index}" value="${j}" onchange="markFilled(${index})">
+            ${o}
+          </label>`).join("")}
+        <label>Or write your answer:</label>
+        <input type="text" name="textq${index}" placeholder="Type your answer here">
+        <div class="feedback"></div>
+      </div>`;
+  });
+}
+
+function markFilled(i){
+  document.getElementById("c"+i).classList.add("filled");
+}
+
+function submitTest(){
+  let score=0;
+  document.querySelectorAll(".question").forEach(q=>{
+    const sel = q.querySelector("input[type=radio]:checked");
+    const textAns = q.querySelector("input[type=text]").value.trim().toLowerCase();
+    const fb = q.querySelector(".feedback");
+    const ansIndex = q.dataset.answer;
+    const correctText = q.querySelector(`input[value="${ansIndex}"]`).parentElement.textContent.trim();
+    const imgUrl = q.dataset.img;
+
+    let isCorrect = false;
+    if(sel && sel.value===ansIndex) isCorrect = true;
+    else if(textAns && textAns===correctText.toLowerCase()) isCorrect = true;
+
+    if(isCorrect){
+      score++;
+      fb.innerHTML=`✔ Correct<br><img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback correct";
+    } else{
+      fb.innerHTML=`✖ Wrong<br>✔ Correct Answer: <b>${correctText}</b><br>
+      <img src="${imgUrl}" style="max-width:120px;margin-top:5px;">`;
+      fb.className="feedback wrong";
+    }
+  });
+
+  document.getElementById("result").textContent=`Score: ${score} / ${tests[currentTest].length}`;
+}
+
+loadTest(0);
+</script>
+
+</body>
+</html>
